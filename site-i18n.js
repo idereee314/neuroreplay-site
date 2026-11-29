@@ -21,9 +21,9 @@ NRI18n.addTranslations({
     ru: "NeuroReplay — Многокамерный Instant Replay и видеоразбор",
     uz: "NeuroReplay — Ko‘p kamerali Instant Replay va video tahlil"
   },
-  "NeuroReplay — multi-camera instant replay software for Windows. Record USB and RTSP/IP cameras at once with live DVR rewind, slow motion, frame stepping, tagging and MP4 export; the Analyze module adds drawing, comparison and stats. For combat sports, competitions, coaching and VR training.": {
-    ru: "NeuroReplay — многокамерная программа instant replay для Windows. Одновременная запись USB- и RTSP/IP-камер, live DVR-перемотка, замедление, покадровый шаг, теги и экспорт в MP4; модуль Analyze добавляет рисование, сравнение и статистику. Для единоборств, соревнований, тренеров и VR-тренировок.",
-    uz: "NeuroReplay — Windows uchun ko‘p kamerali instant replay dasturi. USB va RTSP/IP kameralarni bir vaqtda yozish, jonli DVR, sekinlashtirish, kadrma-kadr qadam, teglar va MP4 eksporti; Analyze moduli chizish, solishtirish va statistikani qo‘shadi. Yakkakurashlar, musobaqalar, murabbiylar va VR mashg‘ulotlari uchun."
+  "NeuroReplay — multi-camera instant replay software for Windows and Mac. Record USB and RTSP/IP cameras at once with live DVR rewind, slow motion, frame stepping, tagging and MP4 export; the Analyze module adds drawing, comparison and stats. For combat sports, competitions, coaching and VR training.": {
+    ru: "NeuroReplay — многокамерная программа instant replay для Windows и Mac. Одновременная запись USB и RTSP/IP-камер с живой DVR-перемоткой, замедлением, покадровым шагом, метками и экспортом в MP4; модуль Analyze добавляет рисование, сравнение и статистику. Для единоборств, соревнований, тренировок и VR-обучения.",
+    uz: "NeuroReplay — Windows va Mac uchun ko‘p kamerali instant replay dasturi. USB va RTSP/IP kameralarni bir vaqtda yozish, jonli DVR orqaga qaytarish, sekin ijro, kadrma-kadr qadam, teglar va MP4 eksport; Analyze moduli chizish, solishtirish va statistikani qo‘shadi. Yakkakurashlar, musobaqalar, murabbiylik va VR mashg‘ulotlari uchun."
   },
 
   // ── Nav / common
@@ -693,9 +693,9 @@ NRI18n.addTranslations({
     ru: "Что входит →",
     uz: "Nimalar kiradi →"
   },
-  "The package includes Windows 10/11, the multilingual interface (MN·EN·RU·UZ) and offline operation.": {
-    ru: "Пакет включает работу на Windows 10/11, многоязычный интерфейс (MN·EN·RU·UZ) и офлайн-режим.",
-    uz: "Paketga Windows 10/11 da ishlash, ko‘p tilli interfeys (MN·EN·RU·UZ) va oflayn rejim kiradi."
+  "The package includes Windows 10/11 and macOS 12+, the multilingual interface (MN·EN·RU·UZ) and offline operation.": {
+    ru: "Пакет включает работу на Windows 10/11 и macOS 12+, многоязычный интерфейс (MN·EN·RU·UZ) и офлайн-режим.",
+    uz: "Paketga Windows 10/11 va macOS 12+ da ishlash, ko‘p tilli interfeys (MN·EN·RU·UZ) va oflayn rejim kiradi."
   },
 
   // ── Download
@@ -823,9 +823,9 @@ NRI18n.addTranslations({
     ru: "На каком компьютере работает",
     uz: "Qanday kompyuterda ishlaydi"
   },
-  "Three tiers depending on camera count and workload. Windows 10/11 (64-bit) required.": {
-    ru: "Три уровня в зависимости от числа камер и нагрузки. Требуется Windows 10/11 (64-bit).",
-    uz: "Kameralar soni va yuklamaga qarab uch daraja. Windows 10/11 (64-bit) talab qilinadi."
+  "Three tiers depending on camera count and workload. Windows 10/11 (64-bit) or macOS 12+ required.": {
+    ru: "Три уровня в зависимости от числа камер и нагрузки. Требуется Windows 10/11 (64-bit) или macOS 12+.",
+    uz: "Kameralar soni va yuklamaga qarab 3 daraja. Windows 10/11 (64-bit) yoki macOS 12+ talab qilinadi."
   },
   "Minimum": {
     ru: "Минимум",
@@ -885,13 +885,13 @@ NRI18n.addTranslations({
     ru: "Любая USB-камера, которую видит Windows, а также сетевые камеры с потоком RTSP/IP (через FFmpeg). USB- и IP-камеры можно использовать одновременно.",
     uz: "Windows taniydigan har qanday USB kamera, shuningdek RTSP/IP oqimini beradigan tarmoq kameralari (FFmpeg orqali). USB va IP kameralarni birga ishlatish mumkin."
   },
-  "Does it require Windows?": {
-    ru: "Нужен ли Windows?",
-    uz: "Windows shartmi?"
+  "Which operating systems does it run on?": {
+    ru: "На каких операционных системах работает?",
+    uz: "Qaysi operatsion tizimlarda ishlaydi?"
   },
-  "Yes. NeuroReplay is Windows 10/11 desktop software. There is no macOS or Linux build at this time.": {
-    ru: "Да. NeuroReplay — настольная программа для Windows 10/11. Версий для macOS и Linux пока нет.",
-    uz: "Ha. NeuroReplay — Windows 10/11 uchun desktop dastur. Hozircha macOS va Linux versiyalari yo‘q."
+  "Windows 10/11 (64-bit) and macOS 12+. There are Mac installers for both Apple Silicon and Intel. There is no Linux build at this time.": {
+    ru: "Windows 10/11 (64-bit) и macOS 12+. Для Mac есть установщики под Apple Silicon и Intel. Версии для Linux пока нет.",
+    uz: "Windows 10/11 (64-bit) va macOS 12+. Mac uchun Apple Silicon va Intel o‘rnatuvchilari bor. Linux versiyasi hozircha yo‘q."
   },
   "How does license activation work?": {
     ru: "Как активируется лицензия?",
@@ -959,9 +959,9 @@ NRI18n.addTranslations({
     ru: "Купите лицензию и запускайте NeuroReplay со своими камерами и на своей площадке.",
     uz: "Litsenziya sotib oling va NeuroReplay’ni o‘z kameralaringiz va sozlamalaringiz bilan ishlating."
   },
-  "Multi-camera instant replay & video review software for Windows. For combat-sport competitions, gyms, coaching and VR training.": {
-    ru: "Многокамерная программа instant replay и видеоразбора для Windows. Для соревнований и клубов единоборств, тренеров и VR-тренировок.",
-    uz: "Windows uchun ko‘p kamerali instant replay va video tahlil dasturi. Yakkakurash musobaqalari, klublar, murabbiylar va VR mashg‘ulotlari uchun."
+  "Multi-camera instant replay & video review software for Windows and Mac. For combat-sport competitions, gyms, coaching and VR training.": {
+    ru: "Многокамерная программа instant replay и видеоразбора для Windows и Mac. Для соревнований по единоборствам, клубов, тренеров и VR-обучения.",
+    uz: "Windows va Mac uchun ko‘p kamerali instant replay va video tahlil dasturi. Yakkakurash musobaqalari, klublar, murabbiylar va VR mashg‘ulotlari uchun."
   },
   "Links": {
     ru: "Ссылки",
