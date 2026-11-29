@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="mn" data-copy="mn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n-en="Try NeuroReplay in your browser — instant replay demo">NeuroReplay-г браузер дээрээ турших — instant replay demo</title>
+<meta name="description" data-i18n-en="Try NeuroReplay's instant replay in your browser with your own camera: rewind, slow down, step frame by frame and draw on the video. Nothing is uploaded." content="NeuroReplay-ийн instant replay-г өөрийн камераар браузер дээрээ туршаад үз: буцааж, удаашруулж, кадр кадраар үзэж, дээр нь зур. Юу ч илгээгдэхгүй." />
+<meta name="theme-color" content="#060912" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .try { padding-top: 36px; padding-bottom: 80px; }
+  .try__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .try__head h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.08; margin: 14px 0 0; }
+  .try__head p { color: var(--muted); margin: 10px 0 0; max-width: 42em; }
+  .try__keys { font: 400 12.5px var(--mono); color: var(--faint); line-height: 2; }
+  .try__keys kbd { font: 500 11.5px var(--mono); color: var(--ink); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: rgba(255,255,255,.05); }
+
+  /* ════ App shell — mirrors the NeuroReplay desktop UI ════ */
+  .nr { --a: #ffb02e; --g: #34d27b; --r: #ff4b5c; --p: #b083ff; --panel: #0d1119; --edge: #1d2330;
+        position: relative; background: #05070b; border: 1px solid var(--edge); border-radius: 16px; overflow: hidden;
+        box-shadow: var(--sh-3); user-select: none; -webkit-user-select: none; font-family: var(--sans); }
+  .nr button { font-family: inherit; }
+  .nr-top { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-bottom: 1px solid var(--edge); background: #070a10; }
+  .nr-brand { display: flex; align-items: center; gap: 8px; font: 700 14.5px var(--sans); color: #fff; letter-spacing: -.01em; }
+  .nr-brand svg { width: 21px; height: 21px; }
+  .nr-brand span { color: #9aa3b8; font-weight: 500; }
+  .nr-pill { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; border-radius: 999px; font: 700 12px var(--sans); letter-spacing: .1em; }
+  .nr-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .nr-pill--live { color: var(--g); background: rgba(52,210,123,.1); border: 1px solid rgba(52,210,123,.35); }
+  .nr-pill--replay { color: #1c1404; background: var(--a); box-shadow: 0 0 0 3px rgba(255,176,46,.18); }
+  .nr-pill--replay i { background: #1c1404; }
+  .nr-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .nr-seg { display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 3px 4px 3px 10px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+  .nr-seg > span { font-size: 12px; color: #9aa3b8; margin-right: 6px; }
+  .nr-seg button { width: 28px; height: 26px; border: 0; border-radius: 7px; background: none; color: #5d6578; font: 600 12px var(--sans); cursor: pointer; }
+  .nr-seg button.on { background: #fff; color: #111; }
+  .nr-seg button:not(.on):not([disabled]) { color: #c9cfdc; }
+  .nr-seg button[disabled] { cursor: default; }
+  .nr-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); color: #fff; font: 600 13px var(--sans); cursor: pointer; }
+  .nr-btn svg { width: 16px; height: 16px; }
+  .nr-btn--icon { width: 34px; padding: 0; justify-content: center; }
+  .nr-btn:hover { border-color: #2e3646; }
+
+  .nr-tiles { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 8px; }
+  .nr-tiles[data-count="2"] { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  @media (max-width: 760px) { .nr-tiles[data-count="2"] { grid-template-columns: minmax(0,1fr); } }
+  .nt { display: flex; flex-direction: column; background: #000; border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+  [data-mode="replay"] .nt { border: 2px solid var(--a); }
+  .nt__head { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 10px; }
+  .nt__name { font: 700 12px var(--sans); color: #c9cfdc; letter-spacing: .04em; }
+  .nt__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--g); box-shadow: 0 0 6px var(--g); }
+  .nt__sel { max-width: 60%; height: 30px; padding: 0 28px 0 11px; border: 1px solid var(--edge); border-radius: 8px; background: #0d1119 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center / 12px; color: #fff; font: 600 12.5px var(--sans); appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis; }
+  .nt__sel:disabled { cursor: default; opacity: 1; }
+  .nt__grow { flex: 1; }
+  .nt__ibtn { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 8px; background: #0d1119; color: #fff; cursor: pointer; padding: 0; }
+  .nt__ibtn svg { width: 14px; height: 14px; }
+  .nt__tag { font: 700 11px var(--sans); letter-spacing: .06em; color: #1c1404; background: var(--a); padding: 5px 10px; border-radius: 999px; }
+  .nt__video { position: relative; aspect-ratio: 16 / 9; max-height: max(220px, calc(100vh - 400px)); background: #000; }
+  .nt__video canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .nt__video .ink { touch-action: none; }
+  [data-mode="replay"] .nt__video .ink { cursor: crosshair; }
+  .nt__clock { position: absolute; right: 2%; top: 3%; font: 600 11px var(--mono); color: #fff; background: rgba(0,0,0,.72); padding: 3px 8px; pointer-events: none; letter-spacing: .02em; }
+  .nt__foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 44px; padding: 6px 10px; flex-wrap: wrap; }
+  .nt__fps { font: 600 11px var(--mono); color: var(--g); border: 1px solid rgba(52,210,123,.4); border-radius: 7px; padding: 4px 9px; }
+  .nt__fps.paused { color: #9aa3b8; border-color: var(--edge); }
+  .nt__tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-right: auto; }
+  .nt__lbl { font: 600 9.5px var(--sans); letter-spacing: .12em; color: #5d6578; margin: 0 2px; }
+  .nt__tbtn { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 7px; background: #0d1119; color: #c9cfdc; cursor: pointer; padding: 0; }
+  .nt__tbtn svg { width: 14px; height: 14px; }
+  .nt__tbtn[aria-pressed="true"] { border-color: var(--a); color: var(--a); background: rgba(255,176,46,.12); }
+  .nt__sw { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; }
+  .nt__sw[aria-pressed="true"] { border-color: #fff; }
+  .nt__sep { width: 1px; height: 18px; background: var(--edge); margin: 0 3px; }
+
+  /* live action dock */
+  .nr-dock { display: flex; justify-content: center; padding: 4px 10px 12px; }
+  .nr-dock__in { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; border: 1px solid var(--edge); border-radius: 18px; background: #0a0d14; }
+  .nr-act { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; min-width: 150px; padding: 0 22px; border-radius: 12px; font: 700 14.5px var(--sans); letter-spacing: .06em; cursor: pointer; border: 1px solid; background: none; }
+  .nr-act svg { width: 18px; height: 18px; }
+  .nr-act kbd { font: 600 10px var(--sans); padding: 2px 6px; border: 1px solid currentColor; border-radius: 5px; opacity: .75; }
+  .nr-act--stop { color: var(--g); border-color: rgba(52,210,123,.55); background: rgba(52,210,123,.08); }
+  .nr-act--stop svg { color: #9aa3b8; }
+  .nr-act--rec { color: var(--r); border-color: rgba(255,75,92,.4); background: rgba(255,75,92,.06); }
+  .nr-act--rec .recdot { width: 13px; height: 13px; border-radius: 50%; background: var(--r); }
+  .nr-act--rec.on { background: rgba(255,75,92,.16); border-color: var(--r); }
+  .nr-act--rec.on .recdot { animation: blink 1.2s infinite; box-shadow: 0 0 10px var(--r); }
+  .rec-time { font: 700 13px var(--mono); letter-spacing: 0; color: #fff; }
+  .rec-time[hidden], .nr-recbadge[hidden] { display: none; }
+  .nr-recbadge { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 7px; background: rgba(255,75,92,.14); border: 1px solid rgba(255,75,92,.5); color: #ff6b78; font: 700 11.5px var(--mono); margin-left: 6px; }
+  .nr-recbadge i { width: 8px; height: 8px; border-radius: 50%; background: var(--r); animation: blink 1.2s infinite; }
+  .nr-recbar { height: 3px; background: rgba(255,75,92,.2); border-radius: 2px; overflow: hidden; width: 60px; }
+  .nr-recbar b { display: block; height: 100%; width: 0; background: var(--r); }
+  .nr-act--replay { color: #1c1404; background: linear-gradient(180deg, #ffc04d, #ffa618); border-color: #ffb02e; min-width: 210px; box-shadow: 0 8px 28px rgba(255,176,46,.28); }
+  .nr-act--replay.nudge { animation: nudge 1.6s ease-in-out infinite; }
+  .nr-act--tag { color: var(--p); border-color: rgba(176,131,255,.4); background: rgba(176,131,255,.06); }
+  @keyframes blink { 50% { opacity: .3; } }
+  @keyframes nudge { 0%,100% { box-shadow: 0 8px 28px rgba(255,176,46,.28), 0 0 0 0 rgba(255,176,46,.55); } 50% { box-shadow: 0 8px 28px rgba(255,176,46,.28), 0 0 0 12px rgba(255,176,46,0); } }
+  @media (prefers-reduced-motion: reduce) { .nr-act--rec.on .recdot, .nr-act--replay.nudge { animation: none; } }
+  @media (max-width: 760px) { .nr-act { min-width: 0; flex: 1 1 40%; height: 50px; padding: 0 12px; font-size: 13px; } .nr-act--replay { min-width: 0; } .nr-dock__in { width: 100%; } }
+
+  /* replay bar */
+  .nr-rbar { margin: 4px 8px 8px; border: 1px solid var(--edge); border-radius: 16px; background: #0a0d14; overflow: hidden; }
+  .nr-tl { display: block; width: 100%; height: 46px; cursor: pointer; touch-action: none; border-bottom: 1px solid var(--edge); }
+  .nr-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px 11px; }
+  .nr-tb { width: 42px; height: 40px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 10px; background: #0d1119; color: #fff; cursor: pointer; padding: 0; }
+  .nr-tb svg { width: 16px; height: 16px; }
+  .nr-tb.on { border-color: var(--a); color: var(--a); }
+  .nr-tb--play { background: var(--a); border-color: var(--a); color: #1c1404; }
+  .nr-time { font: 700 15px var(--mono); color: #fff; margin: 0 6px; white-space: nowrap; }
+  .nr-time span { color: #c9cfdc; font-weight: 500; }
+  .nr-auto { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 5px 0 12px; border: 1px solid rgba(255,176,46,.45); border-radius: 10px; background: rgba(255,176,46,.06); color: var(--a); font: 700 13px var(--sans); white-space: nowrap; }
+  .nr-auto button { height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--a); color: #1c1404; font: 700 12.5px var(--sans); cursor: pointer; }
+  .nr-auto.held { color: #c9cfdc; border-color: var(--edge); background: #0d1119; }
+  .nr-speeds { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--edge); border-radius: 10px; background: #0d1119; }
+  .nr-speeds button { height: 30px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: #9aa3b8; font: 600 12.5px var(--sans); cursor: pointer; }
+  .nr-speeds button[aria-pressed="true"] { background: #fff; color: #111; }
+  .nr-golive { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--g); color: #03150b; font: 700 13px var(--sans); letter-spacing: .06em; cursor: pointer; }
+  .nr-golive i { width: 7px; height: 7px; border-radius: 50%; background: #03150b; }
+
+  [data-mode="live"] .only-replay, [data-mode="intro"] .only-replay { display: none !important; }
+  [data-mode="replay"] .only-live { display: none !important; }
+  [data-mode="intro"] .nr-dock { visibility: hidden; }
+  .nr[data-mode="intro"] { min-height: 620px; }
+  @media (max-width: 760px) { .nr-seg, .nr-hide-sm { display: none !important; } .nr-brand b { display: none; } }
+
+  /* start screen */
+  .nr-start { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(12,16,26,.94), rgba(5,7,11,.98)); }
+  .nr-start[hidden] { display: none; }
+  .nr-start__card { max-width: 560px; text-align: center; }
+  .nr-start__card h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.15; margin: 14px 0 10px; }
+  .nr-start__card p { color: var(--muted); margin: 0 auto; max-width: 34em; }
+  .nr-steps { list-style: none; padding: 0; margin: 22px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .nr-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 6px 12px 6px 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); }
+  .nr-steps b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--mono); color: #111; background: #ffb02e; }
+  .nr-start .btn--cam { background: linear-gradient(180deg, #ffc04d, #ffa618); color: #1c1404; box-shadow: 0 10px 30px rgba(255,176,46,.3); font-size: 16px; padding: 15px 26px; }
+  .nr-start .btn--cam:hover { transform: translateY(-2px); }
+  .nr-err { margin: 18px auto 0; max-width: 34em; text-align: left; border-left: 3px solid #ff4b5c; background: rgba(255,75,92,.1); color: var(--ink); padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 14px; }
+  .nr-err[hidden], .nr-wait[hidden], .nr-demo[hidden] { display: none; }
+  .nr-wait { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+  .nr-demo { display: inline-block; margin-top: 12px; background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13.5px; }
+  .nr-privacy { display: flex; gap: 8px; justify-content: center; align-items: flex-start; font-size: 12.5px; color: var(--faint); }
+  .nr-start__card .nr-privacy { margin-top: 18px; }
+  .nr-privacy svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+
+  .nr-toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 6; max-width: calc(100% - 40px); background: #1b2133; color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; box-shadow: var(--sh-2); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .nr-toast.on { opacity: 1; }
+
+  .try-cta { margin-top: 44px; display: grid; grid-template-columns: minmax(0,1.3fr) auto; gap: 24px; align-items: center; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); }
+  @media (max-width: 760px) { .try-cta { grid-template-columns: minmax(0,1fr); } }
+  .try-cta h2 { font-size: 24px; margin: 0 0 8px; }
+  .try-cta p { color: var(--muted); margin: 0; }
+  .try-cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 560px) { .nav__links { display: none; } }
+</style>
+</head>
+<body>
+<nav class="nav scrolled" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.png" alt="" width="55" height="30" /><span>Neuro<em>Replay</em></span></a>
+    <div class="nav__spacer"></div>
+    <div class="nav__links">
+      <a href="index.html#features"><span data-mn>Боломжууд</span><span data-en>Features</span></a>
+      <a href="index.html#pricing"><span data-mn>Үнэ</span><span data-en>Pricing</span></a>
+      <a href="index.html#download"><span data-mn>Татах</span><span data-en>Download</span></a>
+    </div>
+    <div class="nav__tools">
+      <div data-lang-switch></div>
+      <a class="btn btn--primary" href="index.html#order"><span data-mn>License худалдаж авах</span><span data-en>Buy a license</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap try">
+  <div class="try__head">
+    <div>
+      <span class="kicker"><span data-mn>Браузер дээр турших</span><span data-en>Try it in your browser</span></span>
+      <h1><span data-mn>NeuroReplay-г өөрийн камераар туршаад үз</span><span data-en>Try NeuroReplay with your own camera</span></h1>
+      <p><span data-mn>Программын Live, Replay дэлгэц яг ийм. Камераа асаагаад хөдөлгөөн хий, ДАХИН ҮЗЭХ дарж буцааж, удаашруулж, кадраар алхаж, дээр нь зур.</span><span data-en>This is the app's Live and Replay screen. Turn on your camera, move, press REPLAY, then rewind, slow down, step frame by frame and draw on it.</span></p>
+    </div>
+    <div class="try__keys" aria-hidden="true"><kbd>T</kbd> replay · <kbd>Space</kbd> tag / ▶❚❚ · <kbd>←</kbd><kbd>→</kbd> <span data-mn>кадр</span><span data-en>frame</span> · <kbd>L</kbd> live</div>
+  </div>
+
+  <div class="nr" id="app" data-mode="intro">
+    <div class="nr-top">
+      <div class="nr-brand"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.3v7.4l5.8-3.7z" fill="#fff" stroke="none"/></svg><b>Neuro<span>Replay</span></b><span class="nr-recbadge" id="recBadge" hidden><i></i>REC <span id="recBadgeTime">00:00</span><span class="nr-recbar"><b id="recBar"></b></span></span></div>
+      <div class="nr-pill nr-pill--live only-live" aria-live="polite"><i></i><span data-mn>ШУУД</span><span data-en>LIVE</span></div>
+      <div class="nr-pill nr-pill--replay only-replay"><i></i>REPLAY</div>
+      <div class="nr-right">
+        <div class="nr-seg only-live" role="group" aria-label="Cameras">
+          <span><span data-mn>Камер</span><span data-en>Cameras</span></span>
+          <button type="button" data-cams="1" class="on">1</button>
+          <button type="button" data-cams="2">2</button>
+          <button type="button" data-cams="4" disabled>4</button>
+          <button type="button" data-cams="6" disabled>6</button>
+          <button type="button" data-cams="8" disabled>8</button>
+        </div>
+        <button class="nr-btn nr-hide-sm" type="button" data-full><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-mn>Бичлэгүүд</span><span data-en>Recordings</span></button>
+        <button class="nr-btn nr-btn--icon" type="button" data-full aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      </div>
+    </div>
+
+    <div class="nr-tiles" id="tiles" data-count="1"></div>
+
+    <!-- live: action dock -->
+    <div class="nr-dock only-live">
+      <div class="nr-dock__in">
+        <button class="nr-act nr-act--stop" type="button" id="stopBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span data-mn>ЗОГСООХ</span><span data-en>STOP</span></button>
+        <button class="nr-act nr-act--rec" type="button" id="recBtn" aria-pressed="false"><i class="recdot"></i><span data-mn>БИЧИХ</span><span data-en>RECORD</span><span class="rec-time" id="recTime" hidden>00:00 / 00:20</span><kbd>R</kbd></button>
+        <button class="nr-act nr-act--replay" type="button" id="replayBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg><span data-mn>ДАХИН ҮЗЭХ</span><span data-en>REPLAY</span><kbd>T</kbd></button>
+        <button class="nr-act nr-act--tag" type="button" id="tagBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span data-mn>TAG</span><span data-en>TAG</span><kbd>Space</kbd></button>
+      </div>
+    </div>
+
+    <!-- replay: timeline + transport -->
+    <div class="nr-rbar only-replay">
+      <canvas class="nr-tl" id="tl" aria-label="Timeline"></canvas>
+      <div class="nr-ctrl">
+        <button class="nr-tb" type="button" id="back5" data-title="back5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+        <button class="nr-tb" type="button" id="prevF" data-title="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="nr-tb" type="button" id="rev" data-title="rev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg></button>
+        <button class="nr-tb nr-tb--play" type="button" id="play" data-title="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="playIco"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button class="nr-tb" type="button" id="nextF" data-title="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="nr-tb" type="button" id="fwd5" data-title="fwd5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
+        <div class="nr-time" id="rtime">--:--:-- <span>−00:00</span></div>
+        <div class="nr-auto" id="auto"><span id="autoTxt">AUTO 0.5×</span><button type="button" id="holdBtn"></button></div>
+        <div class="nr-speeds" role="group" aria-label="Speed">
+          <button type="button" data-speed="0.25" aria-pressed="false">0.25×</button>
+          <button type="button" data-speed="0.5" aria-pressed="true">0.5×</button>
+          <button type="button" data-speed="1" aria-pressed="false">1×</button>
+        </div>
+        <button class="nr-golive" type="button" id="liveBtn"><i></i><span data-mn>ШУУД РУУ БУЦАХ</span><span data-en>BACK TO LIVE</span></button>
+      </div>
+    </div>
+
+    <div class="nr-start" id="start">
+      <div class="nr-start__card">
+        <span class="kicker"><span data-mn>20 секундийн туршилт</span><span data-en>A 20-second test drive</span></span>
+        <h2><span data-mn>Өөрийн камераа асаагаад, хөдөлгөөн хийгээд, ДАХИН ҮЗЭХ дар</span><span data-en>Turn on your own camera, move, then press REPLAY</span></h2>
+        <p><span data-mn>Гараа даллах, үсрэх, бөмбөг шидэх гээд ямар ч хөдөлгөөн болно. Тэмцээн дээр маргаантай оноог яг ингэж шалгадаг.</span><span data-en>Wave, jump, toss a ball — any movement works. This is exactly how a disputed score gets checked at an event.</span></p>
+        <ol class="nr-steps">
+          <li><b>1</b><span data-mn>Камераа асаа</span><span data-en>Turn on your camera</span></li>
+          <li><b>2</b><span data-mn>Хөдөлгөөн хий</span><span data-en>Move in front of it</span></li>
+          <li><b>3</b><span data-mn>ДАХИН ҮЗЭХ дар</span><span data-en>Press REPLAY</span></li>
+        </ol>
+        <button class="btn btn--cam" type="button" id="startCam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+          <span data-mn>Камераа асаах</span><span data-en>Turn on my camera</span>
+        </button>
+        <p class="nr-wait" id="camWait" hidden><span data-mn>Браузер камерын зөвшөөрөл асууж байна. "Зөвшөөрөх" дээр дарна уу.</span><span data-en>Your browser is asking for camera permission. Click "Allow".</span></p>
+        <p class="nr-err" id="camErr" role="alert" hidden></p>
+        <button class="nr-demo" type="button" id="startDemo" hidden><span data-mn>Камергүйгээр demo бичлэгээр үзэх</span><span data-en>Watch with a demo feed instead</span></button>
+        <p class="nr-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span><span data-mn>Бичлэг таны төхөөрөмжөөс гарахгүй, хаана ч илгээгдэхгүй. Хуудсыг хаахад устана.</span><span data-en>Video never leaves your device and is not uploaded anywhere. It's gone when you close the page.</span></span></p>
+      </div>
+    </div>
+
+    <div class="nr-toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <section class="try-cta" aria-labelledby="ctaTitle">
+    <div>
+      <h2 id="ctaTitle"><span data-mn>Тэмцээн дээрээ бүтэн хувилбараар</span><span data-en>The full version, at your event</span></h2>
+      <p><span data-mn>Бүтэн NeuroReplay-д 4 хүртэл USB ба RTSP/IP камер, tag, Library, MP4 экспорт, Analyze модуль бий. Windows, Mac дээр ажиллана.</span><span data-en>Full NeuroReplay adds up to 4 USB and RTSP/IP cameras, tags, the Library, MP4 export and the Analyze module, on Windows and Mac.</span></p>
+    </div>
+    <div class="try-cta__btns">
+      <a class="btn btn--primary" href="index.html#order"><span data-mn>License худалдаж авах</span><span data-en>Buy a license</span></a>
+      <a class="btn btn--ghost" href="index.html#download"><span data-mn>Татаж авах</span><span data-en>Download</span></a>
+    </div>
+  </section>
+</main>
+
+<script src="i18n.js" defer></script>
+<script src="try-i18n.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  // ── Settings ─────────────────────────────────────────────────────────
+  var FPS = 30;                 // DVR capture rate
+  var BUF_MS = 20000;           // how far back you can rewind
+  var CAP_W = 640;              // stored frame width (JPEG in memory)
+  var JPEG_Q = 0.72;
+  var INSTANT_BACK_MS = 4000;   // REPLAY starts this far back, like the app's auto replay
+  var AUTO_LIVE_S = 10;         // after the auto replay ends, return to live after this many seconds
+
+  // ── Runtime copy (static copy lives in the markup / try-i18n.js) ─────
+  var COPY = {
+    insecure: { mn: 'Камер зөвхөн https:// эсвэл localhost хаягаар ажиллана. Сайтыг https хаягаар нь нээнэ үү.', en: 'The camera only works over https:// or on localhost. Open the site through its https address.', ru: 'Камера работает только по https:// или на localhost. Откройте сайт по адресу https.', uz: 'Kamera faqat https:// yoki localhost orqali ishlaydi. Saytni https manzili orqali oching.' },
+    denied:   { mn: 'Камерын зөвшөөрөл хаалттай байна. Хаягийн мөрний зүүн талын 🔒 / камерын тэмдэг дээр дарж Camera-г "Allow / Зөвшөөрөх" болгоод дахин дарна уу.', en: 'Camera access is blocked. Click the 🔒 / camera icon on the left of the address bar, set Camera to "Allow", then press the button again.', ru: 'Доступ к камере заблокирован. Нажмите на значок 🔒 / камеры слева в адресной строке, разрешите камеру и нажмите кнопку снова.', uz: 'Kameraga kirish bloklangan. Manzil satridagi 🔒 / kamera belgisini bosing, kamerani "Ruxsat berish"ga o‘zgartiring va tugmani qayta bosing.' },
+    busy:     { mn: 'Камерыг өөр программ (Zoom, Teams, OBS, NeuroReplay гэх мэт) ашиглаж байна. Тэр программыг хаагаад дахин оролдоно уу.', en: 'Another app (Zoom, Teams, OBS, NeuroReplay…) is using the camera. Close it and try again.', ru: 'Камера занята другой программой (Zoom, Teams, OBS, NeuroReplay…). Закройте её и попробуйте снова.', uz: 'Kamerani boshqa dastur (Zoom, Teams, OBS, NeuroReplay…) ishlatmoqda. Uni yoping va qayta urinib ko‘ring.' },
+    notFound: { mn: 'Камер олдсонгүй. Вэбкамераа холбоод дахин оролдоно уу.', en: 'No camera found. Plug in a webcam and try again.', ru: 'Камера не найдена. Подключите веб-камеру и попробуйте снова.', uz: 'Kamera topilmadi. Veb-kamerani ulang va qayta urinib ko‘ring.' },
+    noCam:    { mn: 'Камерыг асааж чадсангүй.', en: "Couldn't start the camera.", ru: 'Не удалось включить камеру.', uz: 'Kamerani yoqib bo‘lmadi.' },
+    cam2Fail: { mn: 'Энэ төхөөрөмж хоёр камерыг зэрэг ажиллуулж чадсангүй.', en: "This device couldn't run two cameras at once.", ru: 'Это устройство не может работать с двумя камерами одновременно.', uz: 'Bu qurilma ikki kamerani bir vaqtda ishlata olmadi.' },
+    oneCam:   { mn: 'Нэг л камер олдлоо. CAM 2-т хоёр дахь камер (USB вэбкамер) холбоно уу.', en: 'Only one camera found. Plug in a second (USB) webcam for CAM 2.', ru: 'Найдена только одна камера. Для CAM 2 подключите вторую (USB) веб-камеру.', uz: 'Faqat bitta kamera topildi. CAM 2 uchun ikkinchi (USB) veb-kamerani ulang.' },
+    full:     { mn: 'Энэ боломж бүтэн программд бий.', en: 'This is available in the full app.', ru: 'Это доступно в полной версии программы.', uz: 'Bu imkoniyat to‘liq dasturda mavjud.' },
+    wait:     { mn: 'Буфер дөнгөж бөглөгдөж байна, нэг секунд хүлээнэ үү.', en: 'The buffer is still filling, give it a second.', ru: 'Буфер ещё заполняется, подождите секунду.', uz: 'Bufer hali to‘lmoqda, bir soniya kuting.' },
+    tagged:   { mn: 'Tag нэмэгдлээ — replay-ийн timeline дээр нил ягаан тэмдэг болж харагдана.', en: 'Tag added — it shows as a purple mark on the replay timeline.', ru: 'Тег добавлен — он виден фиолетовой меткой на шкале повтора.', uz: 'Teg qo‘shildi — u takrorlash shkalasida binafsha belgi bo‘lib ko‘rinadi.' },
+    recDone:  { mn: '20 секундийн туршилт дууслаа — бичлэгээ replay-ээр үзээрэй.', en: 'The 20-second test is done — watch your recording in replay.', ru: '20-секундный тест закончен — смотрите запись в режиме повтора.', uz: '20 soniyalik sinov tugadi — yozuvingizni takrorlashda ko‘ring.' },
+    hold:     { mn: 'Барих', en: 'Hold', ru: 'Удержать', uz: 'Ushlash' },
+    release:  { mn: 'Суллах', en: 'Release', ru: 'Отпустить', uz: 'Qo‘yib yuborish' },
+    liveIn:   { mn: '{n}с-д live', en: 'live in {n}s', ru: 'эфир через {n}с', uz: '{n}s dan keyin jonli' },
+    held:     { mn: 'HOLD', en: 'HOLD', ru: 'HOLD', uz: 'HOLD' },
+    paused:   { mn: 'PAUSED', en: 'PAUSED', ru: 'PAUSED', uz: 'PAUSED' },
+    demoA:    { mn: 'Demo мат A', en: 'Demo mat A', ru: 'Демо ковёр A', uz: 'Demo gilam A' },
+    demoB:    { mn: 'Demo мат B', en: 'Demo mat B', ru: 'Демо ковёр B', uz: 'Demo gilam B' },
+    pen:      { mn: 'Үзэг', en: 'Pen', ru: 'Перо', uz: 'Qalam' },
+    line:     { mn: 'Шулуун', en: 'Line', ru: 'Линия', uz: 'Chiziq' },
+    arrow:    { mn: 'Сум', en: 'Arrow', ru: 'Стрелка', uz: 'Strelka' },
+    rect:     { mn: 'Тэгш өнцөгт', en: 'Rectangle', ru: 'Прямоугольник', uz: 'To‘rtburchak' },
+    circle:   { mn: 'Дугуй', en: 'Circle', ru: 'Круг', uz: 'Doira' },
+    undo:     { mn: 'Буцаах', en: 'Undo', ru: 'Отменить', uz: 'Bekor qilish' },
+    clear:    { mn: 'Арилгах', en: 'Clear', ru: 'Очистить', uz: 'Tozalash' },
+    fs:       { mn: 'Бүтэн дэлгэц', en: 'Full screen', ru: 'Во весь экран', uz: 'To‘liq ekran' },
+    more:     { mn: 'Бусад', en: 'More', ru: 'Ещё', uz: 'Yana' },
+    back5:    { mn: '5 сек буцах', en: 'Back 5 s', ru: 'Назад 5 с', uz: '5 s orqaga' },
+    fwd5:     { mn: '5 сек урагш', en: 'Forward 5 s', ru: 'Вперёд 5 с', uz: '5 s oldinga' },
+    prev:     { mn: 'Өмнөх кадр', en: 'Previous frame', ru: 'Предыдущий кадр', uz: 'Oldingi kadr' },
+    next:     { mn: 'Дараах кадр', en: 'Next frame', ru: 'Следующий кадр', uz: 'Keyingi kadr' },
+    rev:      { mn: 'Ухраан тоглуулах', en: 'Play backwards', ru: 'Воспроизвести назад', uz: 'Orqaga ijro' },
+    play:     { mn: 'Тоглуулах / зогсоох', en: 'Play / pause', ru: 'Воспроизвести / пауза', uz: 'Ijro / pauza' }
+  };
+  function tr(k, n) { var s = window.NRI18n ? NRI18n.pick(COPY[k]) : COPY[k].en; return n == null ? s : s.replace('{n}', n); }
+
+  var ICON = {
+    pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+    line: '<path d="M5 19L19 5"/>',
+    arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
+    circle: '<circle cx="12" cy="12" r="8"/>',
+    undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    clear: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    fs: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    more: '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>'
+  };
+  var COLORS = ['#ff3b3b', '#ffd23e', '#34d27b', '#2f8cff', '#ffffff', '#000000'];
+  function svg(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' + ICON[name] + '</svg>'; }
+
+  // ── DOM / state ──────────────────────────────────────────────────────
+  var $ = function (id) { return document.getElementById(id); };
+  var app = $('app'), tilesEl = $('tiles'), tl = $('tl'), toastEl = $('toast'), replayBtn = $('replayBtn');
+  var mode = 'intro';           // intro | live | replay
+  var cams = [];
+  var recording = false, recStart = 0;
+  var REC_MAX = 20000;          // the trial records at most 20 s (= the whole DVR buffer)
+  var lastCap = 0, liveSince = 0, lastTs = 0, looping = false;
+  var tags = [];                // performance.now() timestamps
+  var R = { snap: null, t0: 0, t1: 0, t: 0, dir: 1, playing: false, speed: 0.5, held: false, endAt: 0, dragging: false };
+  var tool = 'pen', color = COLORS[0];
+  var camBusy = false;
+
+  function setMode(m) {
+    mode = m;
+    app.setAttribute('data-mode', m);
+    if (m === 'live') { liveSince = performance.now(); replayBtn.classList.remove('nudge'); }
+    requestAnimationFrame(sizeCanvases);
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 4200);
+  }
+
+  // ── Tiles ────────────────────────────────────────────────────────────
+  // Each cam captures its source (webcam <video>, or the demo mat) into a ring buffer of
+  // { t, wall, blob } JPEG frames: the same idea as the app's live DVR.
+  function makeCam(source) {
+    var n = cams.length + 1;
+    var el = document.createElement('div');
+    el.className = 'nt';
+    var tools = '<span class="nt__lbl">DRAW</span>' +
+      ['pen', 'line', 'arrow', 'rect', 'circle'].map(function (k) { return '<button class="nt__tbtn" type="button" data-tool="' + k + '" data-title="' + k + '" aria-pressed="' + (k === tool) + '">' + svg(k) + '</button>'; }).join('') +
+      '<span class="nt__sep"></span>' +
+      COLORS.map(function (c) { return '<button class="nt__sw" type="button" data-color="' + c + '" style="background:' + c + (c === '#000000' ? ';box-shadow:inset 0 0 0 1px #3a4152' : '') + '" aria-label="' + c + '" aria-pressed="' + (c === color) + '"></button>'; }).join('') +
+      '<span class="nt__sep"></span>' +
+      '<button class="nt__tbtn" type="button" data-act="undo" data-title="undo">' + svg('undo') + '</button>' +
+      '<button class="nt__tbtn" type="button" data-act="clear" data-title="clear">' + svg('clear') + '</button>';
+    el.innerHTML =
+      '<div class="nt__head">' +
+        '<span class="nt__name only-live">CAM ' + n + '</span><i class="nt__dot only-live"></i>' +
+        '<select class="nt__sel only-live" aria-label="CAM ' + n + '"></select>' +
+        '<span class="nt__tag only-replay">CAM ' + n + '</span>' +
+        '<span class="nt__grow"></span>' +
+        '<button class="nt__ibtn only-live" type="button" data-act="fs" data-title="fs">' + svg('fs') + '</button>' +
+        '<button class="nt__ibtn only-live" type="button" data-act="more" data-title="more">' + svg('more') + '</button>' +
+      '</div>' +
+      '<div class="nt__video"><canvas class="view"></canvas><canvas class="ink"></canvas><span class="nt__clock"></span></div>' +
+      '<div class="nt__foot"><div class="nt__tools only-replay">' + tools + '</div><span class="nt__fps only-live">LIVE • 0 fps</span></div>';
+    tilesEl.appendChild(el);
+    var cam = {
+      n: n, source: source, el: el,
+      view: el.querySelector('.view'), ink: el.querySelector('.ink'), clock: el.querySelector('.nt__clock'),
+      sel: el.querySelector('.nt__sel'), fps: el.querySelector('.nt__fps'), video: el.querySelector('.nt__video'),
+      cap: document.createElement('canvas'), buf: [], pending: 0,
+      bmp: null, shownIdx: -1, wantIdx: -1, decoding: false, shownWall: 0, liveWall: 0,
+      strokes: [], drawing: null
+    };
+    cam.capCtx = cam.cap.getContext('2d');
+    cam.sel.addEventListener('change', function () { switchCamera(cam, cam.sel.value); });
+    bindTile(cam);
+    cams.push(cam);
+    layoutChanged();
+    applyTitles();
+    return cam;
+  }
+
+  function removeCam(cam) {
+    if (cam.source.stream) cam.source.stream.getTracks().forEach(function (t) { t.stop(); });
+    cam.el.remove();
+    cams.splice(cams.indexOf(cam), 1);
+    cams.forEach(function (c, i) { c.n = i + 1; });
+    layoutChanged();
+  }
+
+  function layoutChanged() {
+    tilesEl.setAttribute('data-count', String(Math.min(2, cams.length)));
+    [].forEach.call(document.querySelectorAll('[data-cams]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-cams') === cams.length); });
+    requestAnimationFrame(sizeCanvases);
+  }
+
+  function sourceSize(src) {
+    if (src.kind === 'video') return { w: src.video.videoWidth, h: src.video.videoHeight };
+    return { w: 1280, h: 720 };
+  }
+
+  function captureFrame(cam, now) {
+    var s = sourceSize(cam.source);
+    if (!s.w || !s.h) return;
+    var w = Math.min(CAP_W, s.w), h = Math.round(w * s.h / s.w);
+    if (cam.cap.width !== w || cam.cap.height !== h) { cam.cap.width = w; cam.cap.height = h; }
+    if (cam.source.kind === 'video') cam.capCtx.drawImage(cam.source.video, 0, 0, w, h);
+    else drawScene(cam.capCtx, w, h, now, cam.source.angle);
+    cam.liveWall = Date.now();
+    if (cam.pending > 3) return;               // encoder is behind: keep showing live, skip storing
+    cam.pending++;
+    var wall = cam.liveWall;
+    cam.cap.toBlob(function (blob) {
+      cam.pending--;
+      if (!blob) return;
+      var f = { t: now, wall: wall, blob: blob }, b = cam.buf;
+      if (!b.length || b[b.length - 1].t <= now) b.push(f);
+      else { var i = b.length; while (i > 0 && b[i - 1].t > now) i--; b.splice(i, 0, f); }
+    }, 'image/jpeg', JPEG_Q);
+  }
+  function evict(cam, now) {
+    var b = cam.buf, cut = now - BUF_MS, i = 0;
+    while (i < b.length && b[i].t < cut) i++;
+    if (i) b.splice(0, i);
+  }
+
+  // ── Camera access ────────────────────────────────────────────────────
+  // On failure the start screen stays up with the reason and a retry. The demo feed is only
+  // offered after that, never swapped in silently: the point is to try it with your own camera.
+  async function startCamera() {
+    if (camBusy) return;
+    $('camErr').hidden = true;
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return showCamError(window.isSecureContext === false ? 'insecure' : 'noCam');
+    }
+    camBusy = true; $('startCam').disabled = true; $('camWait').hidden = false;
+    var stream = null, lastErr = null;
+    var tries = [
+      { audio: false, video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: { ideal: 'environment' } } },
+      { audio: false, video: true }          // some webcams reject the size/facing hints
+    ];
+    for (var i = 0; i < tries.length && !stream; i++) {
+      try { stream = await navigator.mediaDevices.getUserMedia(tries[i]); }
+      catch (e) { lastErr = e; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; }
+    }
+    camBusy = false; $('startCam').disabled = false; $('camWait').hidden = true;
+    if (!stream) return showCamError(camErrorKey(lastErr), lastErr);
+    cams.slice().forEach(removeCam);             // drop any demo feed
+    await addVideoCam(stream);
+    beginLive();
+  }
+
+  function camErrorKey(e) {
+    var n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'denied';
+    if (n === 'NotReadableError' || n === 'AbortError' || n === 'TrackStartError') return 'busy';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError' || n === 'DevicesNotFoundError') return 'notFound';
+    return 'noCam';
+  }
+  function showCamError(key, e) {
+    var err = $('camErr');
+    err.textContent = tr(key) + (key === 'noCam' && e && e.name ? ' (' + e.name + ')' : '');
+    err.hidden = false;
+    $('startDemo').hidden = false;
+    $('start').hidden = false;
+  }
+
+  async function addVideoCam(stream) {
+    var v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
+    v.srcObject = stream;
+    try { await v.play(); } catch (e) { /* muted streams may autoplay; frames still arrive */ }
+    var cam = makeCam({ kind: 'video', video: v, stream: stream });
+    // Keep the element in the document: some browsers stop decoding detached or hidden videos.
+    v.style.cssText = 'position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+    cam.video.appendChild(v);
+    await refreshDeviceLists();
+    return cam;
+  }
+
+  function trackId(cam) {
+    var t = cam.source.stream && cam.source.stream.getVideoTracks()[0];
+    return t && t.getSettings ? t.getSettings().deviceId : '';
+  }
+  var videoDevs = [];
+  async function refreshDeviceLists() {
+    try { videoDevs = (await navigator.mediaDevices.enumerateDevices()).filter(function (d) { return d.kind === 'videoinput'; }); } catch (e) { videoDevs = []; }
+    cams.forEach(function (cam) {
+      var sel = cam.sel; sel.innerHTML = '';
+      if (cam.source.kind !== 'video') {
+        var o = document.createElement('option'); o.textContent = tr(cam.source.angle ? 'demoB' : 'demoA'); sel.appendChild(o); sel.disabled = true; return;
+      }
+      var cur = trackId(cam);
+      videoDevs.forEach(function (d, i) {
+        var o = document.createElement('option');
+        o.value = d.deviceId; o.textContent = cleanLabel(d.label) || ('Camera ' + (i + 1));
+        if (d.deviceId === cur) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.disabled = videoDevs.length < 2;
+    });
+    var two = document.querySelector('[data-cams="2"]');
+    two.disabled = !(cams.length && cams[0].source.kind === 'video' && videoDevs.length > 1) && cams.length < 2;
+  }
+  function cleanLabel(s) { return String(s || '').replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i, ''); }
+
+  async function switchCamera(cam, deviceId) {
+    if (cam.source.kind !== 'video' || !deviceId || deviceId === trackId(cam)) return;
+    cam.source.stream.getTracks().forEach(function (t) { t.stop(); });   // many laptops can't open two at once
+    try {
+      var s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      cam.source.stream = s; cam.source.video.srcObject = s;
+      cam.source.video.play().catch(function () {});
+      cam.buf = [];
+    } catch (e) {
+      toast(tr(camErrorKey(e)));
+    }
+    refreshDeviceLists();
+  }
+
+  async function setCamCount(n) {
+    if (mode !== 'live') return;
+    if (n === 1 && cams.length > 1) { removeCam(cams[1]); return refreshDeviceLists(); }
+    if (n !== 2 || cams.length > 1) return;
+    var first = cams[0];
+    if (!first || first.source.kind !== 'video') return;
+    var others = videoDevs.filter(function (d) { return d.deviceId !== trackId(first); });
+    if (!others.length) { toast(tr('oneCam')); return; }
+    var firstTrack = first.source.stream.getVideoTracks()[0];
+    try {
+      var s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { deviceId: { exact: others[0].deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      var cam2 = await addVideoCam(s);
+      setTimeout(function () {                    // phones stop the first camera when a second opens
+        if (firstTrack.readyState === 'ended') { removeCam(cam2); switchCamera(first, others[0].deviceId); toast(tr('cam2Fail')); }
+      }, 700);
+    } catch (e) { toast(tr('cam2Fail')); }
+  }
+
+  function startDemo() {
+    cams.slice().forEach(removeCam);
+    makeCam({ kind: 'demo', angle: 0 });
+    makeCam({ kind: 'demo', angle: 1 });
+    refreshDeviceLists();
+    beginLive();
+  }
+
+  function beginLive() {
+    $('start').hidden = true;
+    setMode('live');
+    if (!looping) { looping = true; requestAnimationFrame(loop); }
+  }
+
+  function stopAll() {
+    if (mode === 'replay') backToLive();
+    setRec(false);
+    cams.slice().forEach(removeCam);
+    tags = [];
+    setMode('intro');
+    $('camErr').hidden = true;
+    $('start').hidden = false;
+  }
+
+  // ── Replay ───────────────────────────────────────────────────────────
+  function enterReplay() {
+    if (mode !== 'live') return;
+    var snap = cams.map(function (c) { return c.buf.slice(); });
+    if (!snap.some(function (b) { return b.length > FPS / 2; })) { toast(tr('wait')); return; }
+    var t0 = Infinity, t1 = -Infinity;
+    snap.forEach(function (b) { if (b.length) { t0 = Math.min(t0, b[0].t); t1 = Math.max(t1, b[b.length - 1].t); } });
+    R.snap = snap; R.t0 = t0; R.t1 = t1;
+    R.t = Math.max(t0, t1 - INSTANT_BACK_MS);
+    R.dir = 1; R.playing = true; R.held = false; R.endAt = 0;
+    cams.forEach(function (c) { c.shownIdx = -1; c.wantIdx = -1; });
+    setMode('replay');
+    syncTransport();
+  }
+
+  function backToLive() {
+    if (mode !== 'replay') return;
+    R.snap = null; R.playing = false;
+    cams.forEach(function (c) { c.strokes = []; c.drawing = null; renderInk(c); if (c.bmp && c.bmp.close) c.bmp.close(); c.bmp = null; c.shownIdx = -1; });
+    setMode('live');
+  }
+
+  function idxAt(frames, t) {
+    var lo = 0, hi = frames.length - 1, ans = 0;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (frames[mid].t <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans;
+  }
+  function refFrames() { return (R.snap || []).filter(function (b) { return b.length; })[0] || []; }
+
+  function requestFrame(cam, frames, idx) {
+    cam.wantIdx = idx;
+    if (cam.decoding || idx === cam.shownIdx || !frames[idx]) return;
+    cam.decoding = true;
+    var f = frames[idx];
+    createImageBitmap(f.blob).then(function (bmp) {
+      cam.decoding = false;
+      if (mode !== 'replay') { if (bmp.close) bmp.close(); return; }
+      if (cam.bmp && cam.bmp.close) cam.bmp.close();
+      cam.bmp = bmp; cam.shownIdx = idx; cam.shownWall = f.wall;
+      if (cam.wantIdx !== idx) requestFrame(cam, frames, cam.wantIdx);
+    }, function () { cam.decoding = false; });
+  }
+
+  // Any hands-on control holds the replay, so it never jumps back to live under the user.
+  function hold() { if (!R.held) { R.held = true; syncTransport(); } }
+  function seek(t) { R.t = Math.min(R.t1, Math.max(R.t0, t)); R.endAt = 0; }
+  function step(dir) {
+    if (mode !== 'replay') return;
+    R.playing = false; hold();
+    var ref = refFrames(), i = Math.max(0, Math.min(ref.length - 1, idxAt(ref, R.t) + dir));
+    if (ref[i]) seek(ref[i].t);
+    syncTransport();
+  }
+  function play(dir) {
+    if (mode !== 'replay') return;
+    if (R.playing && R.dir === dir) { R.playing = false; }
+    else {
+      R.dir = dir; R.playing = true;
+      if (dir > 0 && R.t >= R.t1 - 1) R.t = R.t0;
+      if (dir < 0 && R.t <= R.t0 + 1) R.t = R.t1;
+    }
+    R.endAt = 0;
+    syncTransport();
+  }
+  function syncTransport() {
+    $('playIco').innerHTML = R.playing && R.dir > 0 ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>';
+    $('rev').classList.toggle('on', R.playing && R.dir < 0);
+    $('auto').classList.toggle('held', R.held);
+    $('holdBtn').textContent = tr(R.held ? 'release' : 'hold');
+  }
+
+  // ── Frame loop ───────────────────────────────────────────────────────
+  function loop(ts) {
+    var dt = lastTs ? Math.min(100, ts - lastTs) : 16;
+    lastTs = ts;
+    var now = performance.now();
+
+    if (now - lastCap >= 1000 / FPS - 2) {        // the DVR keeps recording in both modes, like the app
+      lastCap = now;
+      cams.forEach(function (c) { captureFrame(c, now); });
+    }
+    cams.forEach(function (c) { evict(c, now); });
+    if (recording) {
+      var el = Math.min(REC_MAX, now - recStart), sec = Math.floor(el / 1000);
+      $('recTime').textContent = mmss(sec) + ' / ' + mmss(REC_MAX / 1000);
+      $('recBadgeTime').textContent = mmss(sec);
+      $('recBar').style.width = (100 * el / REC_MAX) + '%';
+      if (el >= REC_MAX) finishRec();
+    }
+
+    if (mode === 'live') {
+      cams.forEach(function (c) {
+        paint(c, c.cap);
+        c.clock.textContent = 'CAM ' + c.n + '  ' + hms(c.liveWall);
+        var n = 0; for (var i = c.buf.length - 1; i >= 0 && c.buf[i].t > now - 1000; i--) n++;
+        c.fps.textContent = 'LIVE • ' + n + ' fps';
+      });
+      if (!replayBtn.classList.contains('nudge') && now - liveSince > 5000) replayBtn.classList.add('nudge');
+    } else if (mode === 'replay') {
+      if (R.playing && !R.dragging) {
+        R.t += dt * R.speed * R.dir;
+        if (R.t >= R.t1) { R.t = R.t1; R.playing = false; R.endAt = now; syncTransport(); }
+        if (R.t <= R.t0) { R.t = R.t0; R.playing = false; syncTransport(); }
+      }
+      cams.forEach(function (c, i) {
+        var frames = R.snap[i];
+        if (frames && frames.length) requestFrame(c, frames, idxAt(frames, R.t));
+        if (c.bmp) paint(c, c.bmp);
+        c.clock.textContent = 'CAM ' + c.n + '  ' + hms(c.shownWall);
+      });
+      var ref = refFrames(), cur = cams[0] && cams[0].shownWall;
+      $('rtime').innerHTML = hms(cur) + ' <span>−' + mmss((R.t1 - R.t) / 1000) + '</span>';
+      var txt = 'AUTO ' + R.speed + '× · 1/1';
+      if (R.held) txt = tr('held') + ' · ' + R.speed + '×';
+      else if (R.endAt) {
+        var left = Math.ceil(AUTO_LIVE_S - (now - R.endAt) / 1000);
+        if (left <= 0) { backToLive(); requestAnimationFrame(loop); return; }
+        txt += ' · ' + tr('liveIn', left);
+      }
+      $('autoTxt').textContent = txt;
+      drawTimeline(ref);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function paint(cam, img) {
+    var cv = cam.view, ctx = cv.getContext('2d'), iw = img.width, ih = img.height;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+    if (!iw || !ih) return;
+    var s = Math.min(cv.width / iw, cv.height / ih), w = iw * s, h = ih * s;
+    ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+  }
+
+  // Timeline like the app: frame numbers every 25 frames, amber playhead with its frame number.
+  function drawTimeline(ref) {
+    var ctx = tl.getContext('2d'), W = tl.width, H = tl.height, dpr = W / Math.max(1, tl.clientWidth);
+    ctx.clearRect(0, 0, W, H);
+    if (!ref.length) return;
+    var pad = 14 * dpr, span = Math.max(1, R.t1 - R.t0);
+    var x = function (t) { return pad + (W - 2 * pad) * (t - R.t0) / span; };
+    ctx.font = 500 * 1 + ' ' + Math.round(10 * dpr) + 'px IBM Plex Mono, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    var stepN = ref.length > 450 ? 50 : 25;
+    for (var i = 0; i < ref.length; i += 5) {
+      var xx = Math.round(x(ref[i].t)) + .5, major = i % stepN === 0;
+      ctx.strokeStyle = major ? '#3a4255' : '#232a38'; ctx.lineWidth = 1 * dpr;
+      ctx.beginPath(); ctx.moveTo(xx, H - (major ? 12 : 7) * dpr); ctx.lineTo(xx, H); ctx.stroke();
+      if (major) { ctx.fillStyle = '#7d869b'; ctx.fillText(String(i + 1), xx, H - 27 * dpr); }
+    }
+    tags.forEach(function (tt) {
+      if (tt < R.t0 || tt > R.t1) return;
+      var tx = x(tt); ctx.fillStyle = '#b083ff';
+      ctx.beginPath(); ctx.moveTo(tx - 5 * dpr, 2 * dpr); ctx.lineTo(tx + 5 * dpr, 2 * dpr); ctx.lineTo(tx, 10 * dpr); ctx.closePath(); ctx.fill();
+    });
+    var px = x(R.t), idx = idxAt(ref, R.t) + 1;
+    ctx.fillStyle = '#ffb02e'; ctx.fillRect(px - 1 * dpr, 12 * dpr, 2 * dpr, H - 12 * dpr);
+    ctx.font = 700 + ' ' + Math.round(10 * dpr) + 'px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
+    ctx.fillText(String(idx), Math.min(px + 4 * dpr, W - 30 * dpr), 2 * dpr);
+  }
+  function tlSeek(e) {
+    var r = tl.getBoundingClientRect(), pad = 14, f = (e.clientX - r.left - pad) / Math.max(1, r.width - 2 * pad);
+    seek(R.t0 + (R.t1 - R.t0) * Math.max(0, Math.min(1, f)));
+  }
+  tl.addEventListener('pointerdown', function (e) {
+    if (mode !== 'replay') return;
+    tl.setPointerCapture(e.pointerId); R.dragging = true; R.playing = false; hold(); tlSeek(e); syncTransport();
+  });
+  tl.addEventListener('pointermove', function (e) { if (R.dragging) tlSeek(e); });
+  tl.addEventListener('pointerup', function () { R.dragging = false; });
+  tl.addEventListener('pointercancel', function () { R.dragging = false; });
+
+  function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+  function hms(ms) { if (!ms) return '--:--:--'; var d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function mmss(sec) { sec = Math.max(0, Math.round(sec)); return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60); }
+
+  function sizeCanvases() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cams.forEach(function (c) {
+      var r = c.video.getBoundingClientRect();
+      var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      [c.view, c.ink].forEach(function (cv) { if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } });
+      renderInk(c);
+    });
+    var tw = Math.max(1, Math.round(tl.clientWidth * dpr)), th = Math.max(1, Math.round(tl.clientHeight * dpr));
+    if (tl.width !== tw || tl.height !== th) { tl.width = tw; tl.height = th; }
+  }
+  window.addEventListener('resize', sizeCanvases);
+
+  // ── Per-tile controls and telestration ───────────────────────────────
+  function bindTile(cam) {
+    cam.el.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-tool')) { tool = b.getAttribute('data-tool'); syncPressed('[data-tool]', 'data-tool', tool); }
+      else if (b.hasAttribute('data-color')) { color = b.getAttribute('data-color'); syncPressed('[data-color]', 'data-color', color); }
+      else if (b.getAttribute('data-act') === 'undo') { cam.strokes.pop(); renderInk(cam); }
+      else if (b.getAttribute('data-act') === 'clear') { cam.strokes = []; renderInk(cam); }
+      else if (b.getAttribute('data-act') === 'fs') { var v = cam.video; (v.requestFullscreen || v.webkitRequestFullscreen || function () {}).call(v); }
+      else if (b.getAttribute('data-act') === 'more') toast(tr('full'));
+    });
+    var cv = cam.ink;
+    function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+    cv.addEventListener('pointerdown', function (e) {
+      if (mode !== 'replay') return;
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      R.playing = false; hold(); syncTransport();
+      cam.drawing = { tool: tool, color: color, pts: [pt(e)] };
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!cam.drawing) return;
+      var p = pt(e);
+      if (cam.drawing.tool === 'pen') cam.drawing.pts.push(p); else cam.drawing.pts[1] = p;
+      renderInk(cam);
+    });
+    function end() { if (!cam.drawing) return; if (cam.drawing.pts.length > 1) cam.strokes.push(cam.drawing); cam.drawing = null; renderInk(cam); }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+  }
+  function syncPressed(sel, attr, val) {
+    [].forEach.call(document.querySelectorAll(sel), function (o) { o.setAttribute('aria-pressed', String(o.getAttribute(attr) === val)); });
+  }
+
+  function renderInk(cam) {
+    var cv = cam.ink, ctx = cv.getContext('2d'), W = cv.width, H = cv.height, lw = Math.max(3, W / 220);
+    ctx.clearRect(0, 0, W, H);
+    cam.strokes.concat(cam.drawing ? [cam.drawing] : []).forEach(function (s) {
+      var p = s.pts.map(function (q) { return [q[0] * W, q[1] * H]; });
+      if (p.length < 2) return;
+      var a = p[0], b = p[p.length - 1];
+      ctx.strokeStyle = s.color; ctx.fillStyle = s.color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = lw;
+      ctx.beginPath();
+      if (s.tool === 'pen') { ctx.moveTo(a[0], a[1]); for (var i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.stroke(); }
+      else if (s.tool === 'line') { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      else if (s.tool === 'arrow') {
+        var ang = Math.atan2(b[1] - a[1], b[0] - a[0]), hl = lw * 4.5;
+        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(b[0], b[1]);
+        ctx.lineTo(b[0] - hl * Math.cos(ang - 0.45), b[1] - hl * Math.sin(ang - 0.45));
+        ctx.lineTo(b[0] - hl * Math.cos(ang + 0.45), b[1] - hl * Math.sin(ang + 0.45));
+        ctx.closePath(); ctx.fill();
+      }
+      else if (s.tool === 'rect') { ctx.strokeRect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])); }
+      else { ctx.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) / 2 + 1, Math.abs(b[1] - a[1]) / 2 + 1, 0, 0, Math.PI * 2); ctx.stroke(); }
+    });
+    ctx.shadowBlur = 0;
+  }
+
+  // ── Demo feed (only offered when the camera can't start): a mat seen from two corners ──
+  function drawScene(ctx, w, h, ms, angle) {
+    var t = ms / 1000;
+    ctx.fillStyle = '#0b1120'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1a2440';
+    for (var row = 0; row < 6; row++) for (var col = 0; col < 26; col++) ctx.fillRect(col * w / 26 + 2 + (row % 2) * 6, h * (0.04 + row * 0.05), w / 26 - 6, h * 0.03);
+    ctx.fillStyle = '#243154'; ctx.fillRect(0, h * 0.34, w, h * 0.055);
+    ctx.fillStyle = '#a9b6d6'; ctx.font = '600 ' + Math.round(h * 0.03) + 'px Inter, sans-serif'; ctx.textBaseline = 'middle';
+    ctx.fillText('NEUROREPLAY  ·  DEMO MAT', w * 0.03, h * 0.368);
+    ctx.fillStyle = '#121a2e'; ctx.fillRect(0, h * 0.395, w, h * 0.605);
+    var top = h * 0.44, bot = h, sk = angle ? 0.06 : -0.06;
+    function quad(i, fill) {
+      ctx.fillStyle = fill; ctx.beginPath();
+      ctx.moveTo(w * (0.16 + sk + i * 0.55), top + i * h * 0.12); ctx.lineTo(w * (0.84 + sk - i * 0.55), top + i * h * 0.12);
+      ctx.lineTo(w * (1.04 + sk * 2 - i * 1.3), bot - i * h * 0.12); ctx.lineTo(w * (-0.04 + sk * 2 + i * 1.3), bot - i * h * 0.12);
+      ctx.closePath(); ctx.fill();
+    }
+    quad(0, '#cf3c38'); quad(0.045, '#e9c240'); quad(0.07, '#e0514c');
+    var cx = w * (0.5 + sk * 1.2);
+    function proj(u, v) {
+      var y = top + h * 0.08 + v * (bot - top - h * 0.2), half = w * 0.3 + v * w * 0.18;
+      return { x: cx + u * half, y: y, s: (0.8 + v * 0.45) * h / 420 };
+    }
+    var c = t % 6, mir = angle ? -1 : 1;
+    var u0 = 0.2 * Math.sin(t * 0.7), v0 = 0.45 + 0.12 * Math.sin(t * 0.43), bob = Math.sin(t * 7) * 0.012;
+    var white = { u: u0 - 0.1, v: v0 + bob, rot: 0, gi: '#f4f4f2', step: t * 7 };
+    var blue = { u: u0 + 0.1, v: v0 - bob, rot: 0, gi: '#2f5fd8', step: t * 7 + 1.5 };
+    if (c > 4) {
+      var p = c < 4.55 ? ease((c - 4) / 0.55) : c < 5.3 ? 1 : 1 - ease((c - 5.3) / 0.7);
+      blue.rot = p * Math.PI / 2 * 0.95; blue.u = u0 + 0.1 - p * 0.05; blue.v = v0 - p * 0.08;
+      white.rot = -p * 0.25; blue.step = white.step = 0;
+    }
+    [white, blue].map(function (f) { return { f: f, q: proj(f.u * mir, f.v) }; })
+      .sort(function (a, b) { return a.q.y - b.q.y; })
+      .forEach(function (o) { figure(ctx, o.q.x, o.q.y, o.q.s, o.f.rot * mir, o.f.gi, o.f.step); });
+  }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function figure(ctx, x, y, s, rot, gi, step) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(0, 2, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(rot);
+    var l = Math.sin(step) * 4;
+    ctx.fillStyle = gi; rr(ctx, -11, -36 + l, 8, 36 - l, 3); rr(ctx, 3, -36 - l, 8, 36 + l, 3); rr(ctx, -14, -74, 28, 42, 6);
+    ctx.fillStyle = '#111'; ctx.fillRect(-14, -44, 28, 4);
+    ctx.fillStyle = gi;
+    ctx.save(); ctx.translate(-13, -70); ctx.rotate(0.5 + Math.sin(step) * 0.15); rr(ctx, -4, 0, 8, 30, 4); ctx.restore();
+    ctx.save(); ctx.translate(13, -70); ctx.rotate(-0.5 - Math.sin(step) * 0.15); rr(ctx, -4, 0, 8, 30, 4); ctx.restore();
+    ctx.fillStyle = '#d9a67f'; ctx.beginPath(); ctx.arc(0, -84, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2a1a12'; ctx.beginPath(); ctx.arc(0, -86, 10, Math.PI, 0); ctx.fill();
+    ctx.restore();
+  }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); }
+
+  // ── Global controls ──────────────────────────────────────────────────
+  function addTag() {
+    if (mode !== 'live') return;
+    tags.push(performance.now());
+    tags = tags.filter(function (t) { return t > performance.now() - BUF_MS; });
+    toast(tr('tagged'));
+  }
+  function toggleRec() {
+    if (mode !== 'live' && !recording) return;
+    setRec(!recording);
+  }
+  function setRec(on) {
+    recording = on;
+    if (on) recStart = performance.now();
+    $('recBtn').classList.toggle('on', on);
+    $('recBtn').setAttribute('aria-pressed', String(on));
+    $('recTime').hidden = !on; $('recBadge').hidden = !on;
+    if (on) { $('recTime').textContent = '00:00 / ' + mmss(REC_MAX / 1000); $('recBadgeTime').textContent = '00:00'; $('recBar').style.width = '0'; }
+  }
+  // 20 s reached: stop and play the recording back from its first frame.
+  function finishRec() {
+    var from = recStart;
+    setRec(false);
+    toast(tr('recDone'));
+    if (mode === 'live') { enterReplay(); if (mode === 'replay') { seek(from); R.endAt = 0; } }
+  }
+
+  $('startCam').addEventListener('click', startCamera);
+  $('startDemo').addEventListener('click', startDemo);
+  $('stopBtn').addEventListener('click', stopAll);
+  $('recBtn').addEventListener('click', toggleRec);
+  replayBtn.addEventListener('click', enterReplay);
+  $('tagBtn').addEventListener('click', addTag);
+  $('liveBtn').addEventListener('click', backToLive);
+  $('play').addEventListener('click', function () { play(1); });
+  $('rev').addEventListener('click', function () { play(-1); });
+  $('prevF').addEventListener('click', function () { step(-1); });
+  $('nextF').addEventListener('click', function () { step(1); });
+  $('back5').addEventListener('click', function () { if (mode === 'replay') { hold(); seek(R.t - 5000); } });
+  $('fwd5').addEventListener('click', function () { if (mode === 'replay') { hold(); seek(R.t + 5000); } });
+  $('holdBtn').addEventListener('click', function () { R.held = !R.held; if (!R.held && !R.playing) R.endAt = performance.now(); syncTransport(); });
+  [].forEach.call(document.querySelectorAll('[data-cams]'), function (b) { b.addEventListener('click', function () { setCamCount(+b.getAttribute('data-cams')); }); });
+  [].forEach.call(document.querySelectorAll('[data-full]'), function (b) { b.addEventListener('click', function () { toast(tr('full')); }); });
+  [].forEach.call(document.querySelectorAll('[data-speed]'), function (b) {
+    b.addEventListener('click', function () { R.speed = +b.getAttribute('data-speed'); syncPressed('[data-speed]', 'data-speed', b.getAttribute('data-speed')); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key.toLowerCase();
+    if (k === 't') enterReplay();
+    else if (k === 'r' && mode === 'live') toggleRec();
+    else if ((k === 'l' || k === 'escape') && mode === 'replay') backToLive();
+    else if (k === ' ' && mode !== 'intro') { e.preventDefault(); if (mode === 'live') addTag(); else play(1); }
+    else if (k === 'arrowleft' && mode === 'replay') { e.preventDefault(); step(-1); }
+    else if (k === 'arrowright' && mode === 'replay') { e.preventDefault(); step(1); }
+  });
+
+  function applyTitles() {
+    [].forEach.call(document.querySelectorAll('[data-title]'), function (b) { var s = tr(b.getAttribute('data-title')); b.title = s; b.setAttribute('aria-label', s); });
+    syncTransport();
+  }
+  document.addEventListener('DOMContentLoaded', function () { NRI18n.onChange(function () { applyTitles(); if (cams.length) refreshDeviceLists(); }); });
+  applyTitles();
+
+  window.addEventListener('pagehide', function () {
+    cams.forEach(function (c) { if (c.source.stream) c.source.stream.getTracks().forEach(function (t) { t.stop(); }); });
+  });
+})();
+</script>
+</body>
+</html>

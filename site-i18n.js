@@ -1029,6 +1029,11 @@ NRI18n.addTranslations({
     ru: "Программа NeuroReplay, её название, логотип, исходный код, интерфейс, дизайн и этот сайт защищены авторским правом; все права принадлежат Iderbat Myagmardorj. Название и логотип «NeuroReplay» являются товарными знаками их владельца. Копирование, распространение, изменение или коммерческое использование без предварительного письменного разрешения запрещены.",
     uz: "NeuroReplay dasturi, uning nomi, logotipi, manba kodi, interfeysi, dizayni va ushbu sayt mualliflik huquqi bilan himoyalangan; barcha huquqlar Iderbat Myagmardorjga tegishli. «NeuroReplay» nomi va logotipi egasining tovar belgilaridir. Oldindan yozma ruxsatsiz nusxalash, tarqatish, o‘zgartirish yoki tijorat maqsadida foydalanish taqiqlanadi."
   },
+  // ── Hero: link to try.html
+  "Try it in your browser": {
+    ru: "Попробуйте в браузере",
+    uz: "Brauzerda sinab ko‘ring"
+  },
   // ── Fair judging (#judging)
   "angles, one timeline": {
     ru: "ракурса, одна шкала времени",
