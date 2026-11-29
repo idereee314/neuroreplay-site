@@ -1028,5 +1028,82 @@ NRI18n.addTranslations({
   "The NeuroReplay software, its name, logo, source code, interface, design and this website are protected by copyright, all rights owned by Iderbat Myagmardorj. The \"NeuroReplay\" name and logo are trademarks of their owner. Reproducing, distributing, modifying or using them commercially without prior written permission is prohibited.": {
     ru: "Программа NeuroReplay, её название, логотип, исходный код, интерфейс, дизайн и этот сайт защищены авторским правом; все права принадлежат Iderbat Myagmardorj. Название и логотип «NeuroReplay» являются товарными знаками их владельца. Копирование, распространение, изменение или коммерческое использование без предварительного письменного разрешения запрещены.",
     uz: "NeuroReplay dasturi, uning nomi, logotipi, manba kodi, interfeysi, dizayni va ushbu sayt mualliflik huquqi bilan himoyalangan; barcha huquqlar Iderbat Myagmardorjga tegishli. «NeuroReplay» nomi va logotipi egasining tovar belgilaridir. Oldindan yozma ruxsatsiz nusxalash, tarqatish, o‘zgartirish yoki tijorat maqsadida foydalanish taqiqlanadi."
+  },
+  // ── Fair judging (#judging)
+  "angles, one timeline": {
+    ru: "ракурса, одна шкала времени",
+    uz: "burchak, bitta vaqt shkalasi"
+  },
+  "slow motion": {
+    ru: "замедленный повтор",
+    uz: "sekin ijro"
+  },
+  "frame steps": {
+    ru: "покадровый шаг",
+    uz: "kadrma-kadr qadam"
+  },
+  "Fair and precise judging": {
+    ru: "Честное и точное судейство",
+    uz: "Adolatli va aniq hakamlik"
+  },
+  "Settle every disputed score with evidence": {
+    ru: "Решайте каждую спорную оценку на основе фактов",
+    uz: "Har bir bahsli ochkoni dalil bilan hal qiling"
+  },
+  "Why combat sports need video replay": {
+    ru: "Зачем единоборствам видеоповтор",
+    uz: "Nega yakkakurashlarga video takrorlash kerak"
+  },
+  "Throws and takedowns happen in a fraction of a second and are easy to miss": {
+    ru: "Броски и проходы занимают доли секунды, и их легко пропустить",
+    uz: "Uloqtirish va yiqitishlar soniyaning ulushida sodir bo‘ladi va ularni o‘tkazib yuborish oson"
+  },
+  "A referee sees one angle; two cameras see from opposite corners at once": {
+    ru: "Судья видит с одного ракурса, а две камеры одновременно снимают с противоположных углов",
+    uz: "Hakam bitta burchakdan ko‘radi, ikki kamera esa qarama-qarshi burchaklardan bir vaqtda ko‘radi"
+  },
+  "Coach challenges are resolved openly, without argument": {
+    ru: "Протесты тренеров решаются открыто и без споров",
+    uz: "Murabbiy e’tirozlari ochiq va bahssiz hal qilinadi"
+  },
+  "Pin down the scoring moment with slow motion and frame stepping": {
+    ru: "Точно определяйте момент оценки с помощью <b>замедленного повтора и покадрового шага</b>",
+    uz: "Ochko berilgan lahzani <b>sekin ijro va kadrma-kadr qadam</b> bilan aniq belgilang"
+  },
+  "What NeuroReplay gives officials": {
+    ru: "Что NeuroReplay даёт судьям",
+    uz: "NeuroReplay hakamlarga nima beradi"
+  },
+  "Instant review without stopping the recording": {
+    ru: "<b>Мгновенный просмотр</b> без остановки записи",
+    uz: "Yozuvni to‘xtatmasdan <b>darhol ko‘rib chiqish</b>"
+  },
+  "Both angles in sync, side by side on one timeline": {
+    ru: "Оба ракурса синхронно, рядом на одной шкале времени",
+    uz: "Ikkala burchak sinxron, bitta vaqt shkalasida yonma-yon"
+  },
+  "Draw and measure on the frame to explain the call to the panel": {
+    ru: "Рисуйте и измеряйте на кадре, чтобы объяснить решение судейской коллегии",
+    uz: "Qarorni hakamlar hay’atiga tushuntirish uchun kadrda chizing va o‘lchang"
+  },
+  "Save the decision clip as MP4 and keep it as a record": {
+    ru: "Сохраняйте клип с решением в MP4 как <b>доказательство</b>",
+    uz: "Qaror klipini MP4 sifatida saqlab, <b>dalil</b> sifatida qoldiring"
+  },
+  "Builds trust in officiating for athletes, coaches and spectators": {
+    ru: "Повышает доверие спортсменов, тренеров и зрителей к судейству",
+    uz: "Sportchilar, murabbiylar va tomoshabinlarning hakamlikka ishonchini oshiradi"
+  },
+  "Challenge": {
+    ru: "Протест",
+    uz: "E’tiroz"
+  },
+  "Replay, 2 angles": {
+    ru: "Повтор с 2 ракурсов",
+    uz: "2 burchakdan takrorlash"
+  },
+  "Decision": {
+    ru: "Решение",
+    uz: "Qaror"
   }
 });
