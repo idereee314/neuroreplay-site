@@ -96,7 +96,7 @@ The form submission target lives in a **config variable** near the top of
       macArm:   "…/releases/latest/download/NeuroReplay-mac-arm64.dmg",
       macIntel: "…/releases/latest/download/NeuroReplay-mac-x64.dmg"
     },
-    version: "1.0.1",                               // shown under the Download buttons
+    version: "1.1.0",                               // shown under the Download buttons
     fileSize: ""                                    // e.g. "140 MB"; "" hides it
   };
 </script>
@@ -155,11 +155,12 @@ consent checkbox.
   `admin/supabase/keepalive.sql` in the SQL Editor. A failed ping fails the job,
   so GitHub emails you.
 - **`formEndpoint`** — optional fallback POST endpoint if you don't use Supabase.
-- **Pricing** — the site shows one main event-day package: **180,000 MNT per
-  event day** with the Competition licence, up to 4 cameras, and on-site technical
-  support during the event. The app has a single interface (the old Legacy /
-  Minimal / Multiview modes were removed). Add-ons (Analyze module, extra cameras
-  up to 8, multi-day package, training & setup) are listed below the card as
+- **Pricing** — two packages: **licence only, 150,000 MNT ($40) per event day**
+  (Competition licence, up to 4 cameras), and **webcam rental, +35,000 MNT ($10)
+  per camera per day** on top of the licence (up to 6 USB webcams, on-site technical
+  support during the event). The app has a single interface — the site never
+  mentions other modes. Add-ons (Analyze module, extra cameras
+  up to 8, multi-day package, training & setup) are listed below the cards as
   "on request" — fill in real add-on prices before accepting payment.
 - **Terms of service** — footer has a placeholder; link the final document.
 - **Screenshots** — the hero uses a clearly labelled interactive product mockup;

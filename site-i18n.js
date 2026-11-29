@@ -383,6 +383,10 @@ NRI18n.addTranslations({
     ru: "Пульт с iPad / телефона",
     uz: "iPad / telefondan boshqaruv"
   },
+  "New": {
+    ru: "Новое",
+    uz: "Yangi"
+  },
   "Coming soon": {
     ru: "Скоро",
     uz: "Tez orada"
@@ -1110,5 +1114,66 @@ NRI18n.addTranslations({
   "Decision": {
     ru: "Решение",
     uz: "Qaror"
+  },
+  // ── Pricing: two packages (licence only / webcam rental)
+  "Pick the package for your event": {
+    ru: "Выберите пакет для своих соревнований",
+    uz: "Musobaqangiz uchun paketni tanlang"
+  },
+  "Have your own cameras? Take the licence only. No cameras? Rent ours, per camera per day. Add Analyze and other extras below.": {
+    ru: "Есть свои камеры — берите только лицензию. Нет камер — арендуйте наши, за каждую камеру в день. Analyze и другие дополнения — ниже.",
+    uz: "O‘z kamerangiz bormi — faqat litsenziyani oling. Kamera yo‘qmi — bizning kameralarni har bir kamera uchun kunlik ijaraga oling. Analyze va boshqa qo‘shimchalar quyida."
+  },
+  "Licence only": {
+    ru: "Только лицензия",
+    uz: "Faqat litsenziya"
+  },
+  "Bring your own computer and cameras": {
+    ru: "Если у вас свой компьютер и камеры",
+    uz: "O‘z kompyuteringiz va kameralaringiz bo‘lsa"
+  },
+  "No cameras? Rent ours": {
+    ru: "Нет камер? Арендуйте наши",
+    uz: "Kamera yo‘qmi? Biznikini ijaraga oling"
+  },
+  "With webcam rental": {
+    ru: "С арендой веб-камер",
+    uz: "Veb-kamera ijarasi bilan"
+  },
+  "The licence plus webcams, rented per camera per day": {
+    ru: "Лицензия плюс веб-камеры, аренда за камеру в день",
+    uz: "Litsenziya va veb-kameralar, har bir kamera uchun kunlik ijara"
+  },
+  "per camera / day": {
+    ru: "за камеру / день",
+    uz: "kamera / kun"
+  },
+  "Everything in the licence (150,000₮)": {
+    ru: "Всё, что входит в лицензию (150,000₮)",
+    uz: "Litsenziyadagi hamma narsa (150,000₮)"
+  },
+  "USB webcams with cables — up to 6": {
+    ru: "USB веб-камеры с кабелями — до 6",
+    uz: "Kabelli USB veb-kameralar — 6 tagacha"
+  },
+  "1 camera": {
+    ru: "1 камера",
+    uz: "1 kamera"
+  },
+  "2 cameras · 1 mat": {
+    ru: "2 камеры · 1 ковёр",
+    uz: "2 kamera · 1 gilam"
+  },
+  "4 cameras": {
+    ru: "4 камеры",
+    uz: "4 kamera"
+  },
+  "6 cameras": {
+    ru: "6 камер",
+    uz: "6 kamera"
+  },
+  "Rent it": {
+    ru: "Арендовать",
+    uz: "Ijaraga olish"
   }
 });

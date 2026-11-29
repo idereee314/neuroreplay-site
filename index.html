@@ -55,7 +55,7 @@
       macArm:   "/api/download?os=mac-arm64",
       macIntel: "/api/download?os=mac-x64"
     },
-    version: "1.0.1",
+    version: "1.1.0",
     fileSize: ""     // e.g. "140 MB"
   };
 </script>
@@ -433,7 +433,7 @@
       </div>
       <div class="news">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-        <div><b><span data-mn>iPad / утсан удирдлага</span><span data-en>iPad / phone remote</span> <span class="badge badge--soon"><span data-mn>Тун удахгүй</span><span data-en>Coming soon</span></span></b><p><span data-mn>Ахлах шүүгч таблетаасаа PIN кодоор нэвтэрч replay-г удирдана — дотоод Wi-Fi-аар, интернэтгүй.</span><span data-en>The head referee controls the replay from a tablet with a PIN — over local Wi-Fi, no internet.</span></p></div>
+        <div><b><span data-mn>iPad / утсан удирдлага</span><span data-en>iPad / phone remote</span> <span class="badge badge--new"><span data-mn>Шинэ</span><span data-en>New</span></span></b><p><span data-mn>Ахлах шүүгч таблетаасаа PIN кодоор нэвтэрч replay-г удирдана — дотоод Wi-Fi-аар, интернэтгүй.</span><span data-en>The head referee controls the replay from a tablet with a PIN — over local Wi-Fi, no internet.</span></p></div>
       </div>
     </div>
   </div>
@@ -770,22 +770,22 @@
     <div class="sec-head reveal">
       <div>
         <span class="kicker"><span data-mn>Үнэ</span><span data-en>Pricing</span></span>
-        <h2><span data-mn>Тэмцээний өдрийн багц</span><span data-en>The event-day package</span></h2>
+        <h2><span data-mn>Тэмцээндээ тохирох багцаа сонго</span><span data-en>Pick the package for your event</span></h2>
       </div>
-      <p><span data-mn>Нэг тодорхой үнэ: Competition лиценз, 4 камер, тэмцээний үеийн техникийн туслалцаа багтсан. Analyze болон бусад нэмэлтийг доороос сонгоно.</span><span data-en>One clear price: the Competition licence, 4 cameras and on-site technical support during the event. Add Analyze and other extras below.</span></p>
+      <p><span data-mn>Өөрийн камертай бол зөвхөн лиценз, камергүй бол манай вэбкамерыг камер бүрээр өдрөөр түрээслээрэй. Analyze болон бусад нэмэлтийг доороос сонгоно.</span><span data-en>Have your own cameras? Take the licence only. No cameras? Rent ours, per camera per day. Add Analyze and other extras below.</span></p>
     </div>
     <!--
-      PRICING — main event-day package 180,000₮/day (Competition licence, 4 cameras, on-site support).
+      PRICING — licence only 150,000₮ ($40) per event day; webcam rental +35,000₮ ($10) per camera per day, up to 6 USB webcams.
       TODO(owner): fill real add-on prices (currently "on request").
     -->
-    <div class="pkg-wrap reveal">
-      <div class="pkg">
-        <span class="pkg__badge"><span data-mn>Санал болгох</span><span data-en>Recommended</span></span>
+    <div class="pkg-wrap pkg-wrap--2 reveal">
+      <div class="pkg pkg--plain">
         <div class="pkg__head">
-          <div class="pkg__name"><span data-mn>Тэмцээний өдөр</span><span data-en>Event day</span><span class="s"><span data-mn>Competition лиценз — live, replay, бичлэг, TAG</span><span data-en>Competition licence — live, replay, recording, TAG</span></span></div>
-          <div class="pkg__price">180,000₮ <small>/ <span data-mn>тэмцээний өдөр</span><span data-en>per event day</span></small></div>
+          <div class="pkg__name"><span data-mn>Зөвхөн лиценз</span><span data-en>Licence only</span><span class="s"><span data-mn>Өөрийн компьютер, камертай бол</span><span data-en>Bring your own computer and cameras</span></span></div>
+          <div class="pkg__price">150,000₮ <small><span class="usd">$40</span> · <span data-mn>тэмцээний өдөр</span><span data-en>per event day</span></small></div>
         </div>
         <ul class="pkg__list">
+          <li class="wide"><span data-mn>Competition лиценз — live, replay, бичлэг, TAG</span><span data-en>Competition licence — live, replay, recording, TAG</span></li>
           <li><span data-mn>4 камер хүртэл (USB/RTSP)</span><span data-en>Up to 4 cameras (USB/RTSP)</span></li>
           <li><span data-mn>Instant replay, auto replay</span><span data-en>Instant replay & auto replay</span></li>
           <li><span data-mn>Амьд DVR ухраалт, replay буфер</span><span data-en>Live DVR rewind & replay buffer</span></li>
@@ -793,9 +793,27 @@
           <li><span data-mn>TAG, CSV/HTML тайлан</span><span data-en>Tagging & CSV/HTML reports</span></li>
           <li><span data-mn>MP4 клип экспорт</span><span data-en>MP4 clip export</span></li>
           <li><span data-mn>Камерын дохиолол, гадаад дэлгэц</span><span data-en>Camera alarms & external monitor</span></li>
+        </ul>
+        <a class="btn btn--ghost" href="#order" style="width:100%"><span data-mn>License худалдаж авах</span><span data-en>Buy a license</span></a>
+      </div>
+      <div class="pkg">
+        <span class="pkg__badge"><span data-mn>Камергүй бол</span><span data-en>No cameras? Rent ours</span></span>
+        <div class="pkg__head">
+          <div class="pkg__name"><span data-mn>Вэбкамер түрээстэй</span><span data-en>With webcam rental</span><span class="s"><span data-mn>Лиценз дээр камер бүрийг өдрөөр түрээслэнэ</span><span data-en>The licence plus webcams, rented per camera per day</span></span></div>
+          <div class="pkg__price">+35,000₮ <small><span class="usd">$10</span> · <span data-mn>камер бүр / өдөр</span><span data-en>per camera / day</span></small></div>
+        </div>
+        <ul class="pkg__list">
+          <li class="wide"><span data-mn>Лицензийн бүх боломж (150,000₮)</span><span data-en>Everything in the licence (150,000₮)</span></li>
+          <li class="wide"><span data-mn>USB вэбкамер, кабельтайгаа — 6 хүртэл</span><span data-en>USB webcams with cables — up to 6</span></li>
           <li class="wide"><span data-mn>Тэмцээний үеийн техникийн туслалцаа (газар дээр нь)</span><span data-en>On-site technical support during the event</span></li>
         </ul>
-        <a class="btn btn--primary" href="#order" style="width:100%"><span data-mn>License худалдаж авах</span><span data-en>Buy a license</span></a>
+        <div class="pkg__ex">
+          <div><span data-mn>1 камер</span><span data-en>1 camera</span><b>185,000₮</b></div>
+          <div><span data-mn>2 камер · 1 мат</span><span data-en>2 cameras · 1 mat</span><b>220,000₮</b></div>
+          <div><span data-mn>4 камер</span><span data-en>4 cameras</span><b>290,000₮</b></div>
+          <div><span data-mn>6 камер</span><span data-en>6 cameras</span><b>360,000₮</b></div>
+        </div>
+        <a class="btn btn--primary" href="#order" style="width:100%"><span data-mn>Түрээслэх</span><span data-en>Rent it</span></a>
       </div>
     </div>
 
