@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title data-i18n-en="NeuroReplay — User guide">NeuroReplay — Хэрэглэгчийн гарын авлага</title>
-<meta name="description" data-i18n-en="NeuroReplay user guide: installation, licence activation, camera setup, recording, Instant Replay, tags, Library, export and keyboard shortcuts." content="NeuroReplay хэрэглэгчийн гарын авлага: суулгах, license идэвхжүүлэх, camera тохируулах, бичлэг, Instant Replay, tag, Library, export, гарын товчлуурууд." />
+<meta name="description" data-i18n-en="NeuroReplay user guide: license activation, installation, language, camera setup, recording, live timeline, Instant Replay, tags, Library, MP4 export, Analyze, iPad, menus, keyboard shortcuts and troubleshooting." content="NeuroReplay хэрэглэгчийн гарын авлага: license идэвхжүүлэх, суулгах, хэл солих, камер тохируулах, бичлэг, live timeline, Instant Replay, tag, Library, MP4 экспорт, Analyze, iPad, цэс, гарын товчлуур, асуудал шийдэх." />
 <meta name="theme-color" content="#060912" />
 <link rel="canonical" href="https://neuroreplay.vercel.app/help" />
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
@@ -15,40 +15,63 @@
 <link rel="stylesheet" href="styles.css" />
 <style>
   .help { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; padding: 56px 0 96px; align-items: start; }
-  .toc { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .help > * { min-width: 0; }
+  .toc { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
   .toc h4 { font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--brand-ink); margin-bottom: 10px; }
-  .toc a { padding: 7px 12px; border-left: 2px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s; }
+  .toc a { padding: 6px 12px; border-left: 2px solid var(--line); color: var(--muted); transition: color .15s, border-color .15s; }
   .toc a:hover, .toc a.on { color: #fff; border-left-color: var(--brand-b); }
+  .toc a .new { margin-left: 6px; }
   .doc > header { margin-bottom: 40px; }
   .doc > header h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; margin: 16px 0 14px; }
   .doc > header p { color: var(--muted); font-size: 17px; max-width: 46em; margin: 0 0 20px; }
   .doc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .doc section { padding: 0; margin-top: 56px; scroll-margin-top: 92px; }
+  .ver { display: inline-flex; gap: 8px; align-items: center; font: 500 12.5px var(--mono); color: var(--muted); margin-bottom: 18px; }
+  .ver b { color: var(--ink); }
+  .doc section { padding: 0; margin-top: 64px; scroll-margin-top: 92px; }
   .doc h2 { font-size: 28px; margin-bottom: 14px; padding-top: 8px; }
   .doc h2 .n { font: 500 13px var(--mono); color: var(--brand-ink); letter-spacing: .1em; margin-right: 10px; vertical-align: middle; }
-  .doc h3 { font-size: 18px; margin: 26px 0 8px; }
+  .doc h3 { font-size: 18px; margin: 28px 0 8px; }
   .doc p, .doc li { color: var(--muted); }
   .doc ul, .doc ol { padding-left: 22px; margin: 10px 0 14px; }
   .doc li { margin: 6px 0; }
-  .doc li b, .doc p b { color: var(--ink); font-weight: 600; }
-  .doc p a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .doc li b, .doc p b, .doc td b { color: var(--ink); font-weight: 600; }
+  .doc p a, .doc li a, .doc td a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
   code, kbd { font-family: var(--mono); font-size: .88em; }
-  code { background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; color: var(--ink); }
+  code { background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; color: var(--ink); overflow-wrap: anywhere; }
   kbd { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)); border: 1px solid var(--line-2, rgba(255,255,255,.14)); border-bottom-width: 2px; padding: 1px 7px; border-radius: 6px; color: var(--ink); white-space: nowrap; }
   figure { margin: 22px 0 8px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; }
   figure img { display: block; width: 100%; height: auto; }
+  figure.small { max-width: 560px; background: #0d0a18; }
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0 8px; }
+  .figs figure { margin: 0; background: #0d0a18; }
   figcaption { padding: 11px 16px; font-size: 13.5px; color: var(--muted); background: var(--card); border-top: 1px solid var(--line); }
   .note { border-left: 3px solid var(--amber); background: rgba(255,176,46,.08); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 16px 0; }
   .note p { margin: 0; color: var(--ink); }
+  .note.tip { border-left-color: #2fd17c; background: rgba(47,209,124,.08); }
   .tbl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
   .tbl th, .tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .tbl th { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); }
   .tbl td:first-child { white-space: nowrap; }
   .tbl td { color: var(--muted); }
-  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; overflow-x: auto; color: var(--ink); font: 400 14px var(--mono); }
+  .tbl-wrap { overflow-x: auto; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; overflow-x: auto; color: var(--ink); font: 400 14px var(--mono); white-space: pre; }
+  .new { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #0b0f1a; background: #2fd17c; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  h2 .new, h3 .new { margin-left: 10px; font-size: 11px; }
+  .path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 13.5px var(--mono); color: var(--ink); }
+  .path span { background: rgba(255,255,255,.06); border: 1px solid var(--line-2, rgba(255,255,255,.13)); border-radius: 7px; padding: 3px 9px; }
+  .path i { font-style: normal; color: var(--brand-ink); }
+  .steps { list-style: none; padding: 0 !important; margin: 18px 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; counter-reset: st; }
+  .steps li { position: relative; margin: 0 !important; padding: 16px 16px 16px 56px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); counter-increment: st; font-size: 14.5px; }
+  .steps li::before { content: counter(st); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--mono); color: #fff; background: var(--brand-grad); }
+  .steps li a { color: var(--ink); text-decoration: none; }
+  .steps li a:hover { text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+  .cards > div { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 16px 18px; }
+  .cards h4 { font-size: 15.5px; margin: 0 0 6px; color: var(--ink); }
+  .cards p { margin: 0; font-size: 14.5px; }
   @media (max-width: 900px) {
-    .help { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
-    .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .help { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 32px; }
+    .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; max-height: none; overflow: visible; }
     .toc h4 { width: 100%; }
     .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
     .tbl td:first-child { white-space: normal; }
@@ -56,17 +79,21 @@
 
   /* ── Print / PDF: light, A4, no site chrome ── */
   @media print {
-    @page { size: A4; }
+    @page { size: A4; margin: 14mm 13mm; }
     :root { color-scheme: light; --bg: #fff; --ink: #14171f; --muted: #3a4152; --card: #f3f4f8; --line: #d9dce6; --brand-ink: #5b3fd6; }
     html, body { background: #fff !important; color: #14171f; font-size: 11pt; }
     .nav, .toc, .doc-actions, footer, .skip, .noprint { display: none !important; }
     .help { display: block; padding: 0; }
     .doc section { margin-top: 22pt; break-inside: auto; }
     .doc h2 { break-after: avoid; font-size: 17pt; }
-    figure, .tbl tr, .note { break-inside: avoid; }
+    .doc h3 { break-after: avoid; }
+    figure, .tbl tr, .note, .steps li, .cards > div { break-inside: avoid; }
     figure { border-color: #c9ccd8; }
+    figure.small, .figs figure { background: #fff; }
     figcaption { background: #f3f4f8; color: #3a4152; }
-    code, kbd { background: #eceef5; border-color: #c9ccd8; color: #14171f; }
+    code, kbd, .path span { background: #eceef5; border-color: #c9ccd8; color: #14171f; }
+    .steps li, .cards > div { background: #f6f7fb; }
+    .steps li a { color: #14171f; }
     .grad { -webkit-text-fill-color: #5b3fd6; color: #5b3fd6; background: none; }
     a { color: #14171f; }
   }
@@ -93,19 +120,25 @@
 <main class="wrap help">
   <aside class="toc" aria-label="Contents">
     <h4><span data-mn>Агуулга</span><span data-en>Contents</span></h4>
+    <a href="#quick"><span data-mn>Түргэн эхлэл</span><span data-en>Quick start</span></a>
+    <a href="#license"><span data-mn>License оруулах</span><span data-en>Enter your license</span></a>
+    <a href="#new"><span data-mn>Шинэ боломжууд</span><span data-en>What’s new</span></a>
     <a href="#start"><span data-mn>Техникийн шаардлага</span><span data-en>Requirements</span></a>
     <a href="#install"><span data-mn>Суулгах</span><span data-en>Install</span></a>
-    <a href="#license"><span data-mn>License</span><span data-en>License</span></a>
-    <a href="#cameras"><span data-mn>Camera тохиргоо</span><span data-en>Camera setup</span></a>
+    <a href="#language"><span data-mn>Хэл солих</span><span data-en>Change the language</span></a>
+    <a href="#cameras"><span data-mn>Камер тохиргоо</span><span data-en>Camera setup</span></a>
     <a href="#record"><span data-mn>Бичлэг хийх</span><span data-en>Recording</span></a>
+    <a href="#timeline"><span data-mn>Live timeline</span><span data-en>Live timeline</span></a>
     <a href="#tags"><span data-mn>Tag нэмэх</span><span data-en>Tagging</span></a>
     <a href="#replay"><span data-mn>Instant Replay</span><span data-en>Instant Replay</span></a>
     <a href="#library"><span data-mn>Library</span><span data-en>Library</span></a>
+    <a href="#export"><span data-mn>MP4 болгох, export</span><span data-en>MP4 &amp; export</span></a>
     <a href="#analyze"><span data-mn>Analyze</span><span data-en>Analyze</span></a>
     <a href="#tablet"><span data-mn>iPad</span><span data-en>iPad</span></a>
-    <a href="#export"><span data-mn>Export ба highlight</span><span data-en>Export &amp; highlights</span></a>
+    <a href="#menus"><span data-mn>Цэс ба тохиргоо</span><span data-en>Menus &amp; settings</span></a>
     <a href="#keys"><span data-mn>Гарын товчлуур</span><span data-en>Keyboard shortcuts</span></a>
     <a href="#trouble"><span data-mn>Асуудал шийдэх</span><span data-en>Troubleshooting</span></a>
+    <a href="#update"><span data-mn>Шинэчлэл</span><span data-en>Updates</span></a>
     <a href="#contact"><span data-mn>Холбоо барих</span><span data-en>Contact</span></a>
   </aside>
 
@@ -113,8 +146,9 @@
     <header>
       <span class="kicker"><span data-mn>Гарын авлага</span><span data-en>User guide</span></span>
       <h1><span data-mn>NeuroReplay <span class="grad">хэрэглэгчийн гарын авлага</span></span><span data-en>NeuroReplay <span class="grad">user guide</span></span></h1>
-      <p data-mn>Олон камерын дүрсийг зэрэг бичиж, instant replay, DVR ухраалт, frame-by-frame шинжилгээ, tag болон telestration хийх Windows, Mac программын өдөр тутмын заавар.</p>
-      <p data-en>Day-to-day instructions for the Windows and Mac app that records several cameras at once and gives you instant replay, DVR rewind, frame-by-frame review, tags and telestration.</p>
+      <p data-mn>Олон камерын дүрсийг зэрэг бичиж, instant replay, live timeline, DVR ухраалт, frame-by-frame шинжилгээ, tag болон telestration хийх Windows, Mac программын бүрэн заавар — license оруулахаас эхлээд MP4 экспорт хүртэл.</p>
+      <p data-en>The complete guide to the Windows and Mac app that records several cameras at once and gives you instant replay, a live timeline, DVR rewind, frame-by-frame review, tags and telestration — from entering your license to exporting MP4.</p>
+      <div class="ver"><span data-mn>Программын хувилбар: <b>1.1.1</b> · 2026-11-30</span><span data-en>App version: <b>1.1.1</b> · 2026-11-30</span></div>
       <div class="doc-actions noprint">
         <a class="btn btn--primary" href="assets/NeuroReplay-User-Manual-mn.pdf" data-i18n-href="assets/NeuroReplay-User-Manual-{lang}.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
@@ -125,8 +159,121 @@
       </div>
     </header>
 
+    <!-- ─────────────────────────────── 01 Quick start -->
+    <section id="quick">
+      <h2><span class="n">01</span><span data-mn>Түргэн эхлэл — 6 алхам</span><span data-en>Quick start — 6 steps</span></h2>
+      <p data-mn>Анх удаа ашиглаж байгаа бол эдгээр алхмыг дарааллаар нь хийнэ. Алхам бүр доорх дэлгэрэнгүй хэсэг рүү холбогдсон.</p>
+      <p data-en>Using NeuroReplay for the first time? Follow these steps in order. Each one links to the detailed section below.</p>
+      <ol class="steps">
+        <li data-mn><a href="#install"><b>Суулгах</b></a> — вэбсайтаас Windows эсвэл Mac хувилбарыг татаж суулгана.</li>
+        <li data-en><a href="#install"><b>Install</b></a> — download the Windows or Mac version from the website and install it.</li>
+        <li data-mn><a href="#license"><b>License оруулах</b></a> — анх нээхэд гарах цонхонд <code>.lic</code> файл эсвэл license key оруулна.</li>
+        <li data-en><a href="#license"><b>Enter your license</b></a> — in the window that opens on first launch, install the <code>.lic</code> file or enter the license key.</li>
+        <li data-mn><a href="#language"><b>Хэлээ сонгох</b></a> — license цонхны баруун дээд буланд эсвэл <b>Харах → Хэл</b> цэснээс.</li>
+        <li data-en><a href="#language"><b>Pick your language</b></a> — top-right of the license window, or <b>View → Language</b> in the menu.</li>
+        <li data-mn><a href="#cameras"><b>Камер сонгох</b></a> — камерын тоог сонгоод tile бүр дээр камераа сонгож <b>АСААХ</b> дарна.</li>
+        <li data-en><a href="#cameras"><b>Pick cameras</b></a> — choose the camera count, pick a camera on each tile and press <b>START</b>.</li>
+        <li data-mn><a href="#record"><b>Бичих</b></a> — <b>БИЧИХ</b> эсвэл <kbd>R</kbd>. Бичиж эхэлмэгц live timeline гарч ирнэ.</li>
+        <li data-en><a href="#record"><b>Record</b></a> — <b>REC</b> or <kbd>R</kbd>. The live timeline appears as soon as recording starts.</li>
+        <li data-mn><a href="#timeline"><b>Дахин үзэх</b></a> — timeline дээрх агшин дээр дарж бүх камераар replay хийгээд <b>● LIVE</b>-ээр буцна.</li>
+        <li data-en><a href="#timeline"><b>Replay</b></a> — click a moment on the timeline to replay every camera, then <b>● LIVE</b> to go back.</li>
+      </ol>
+    </section>
+
+    <!-- ─────────────────────────────── 02 License -->
+    <section id="license">
+      <h2><span class="n">02</span><span data-mn>License хаана, яаж оруулах вэ</span><span data-en>Where and how to enter your license</span></h2>
+      <p data-mn>NeuroReplay-г анх нээхэд (эсвэл license дууссан үед) программын үндсэн цонхны өмнө <b>license цонх</b> гарна. Энэ цонх <b>.lic файл</b> ба <b>Лицензийн түлхүүр</b> гэсэн хоёр tab-тай — танд ирсэн зүйлээс хамаарч аль нэгийг нь ашиглана.</p>
+      <p data-en>When you first open NeuroReplay (or when your license has ended) a <b>license window</b> opens before the main window. It has two tabs, <b>.lic file</b> and <b>License key</b> — use the one that matches what you received.</p>
+
+      <h3><span data-mn>License-ээ хаанаас авах вэ?</span><span data-en>Where do I get a license?</span></h3>
+      <ul>
+        <li data-mn>Вэбсайтын <a href="index.html#order">Demo захиалах</a> маягтаар эсвэл <a href="#contact">холбоо барих</a> хэсгийн имэйл, утсаар хүсэлт илгээнэ.</li>
+        <li data-en>Send a request with the <a href="index.html#order">Request a demo</a> form on the website, or by the email or phone in <a href="#contact">Contact</a>.</li>
+        <li data-mn><b><code>.lic</code> файл</b> — имэйлээр ирдэг файл. Ямар ч компьютер дээр суулгаж болно.</li>
+        <li data-en><b><code>.lic</code> file</b> — a file you receive by email. It installs on any computer.</li>
+        <li data-mn><b>License key</b> — тухайн компьютерийн <b>Машины ID</b>-д зориулж үүсгэсэн текст. Зөвхөн тэр компьютер дээр ажиллана.</li>
+        <li data-en><b>License key</b> — a text key made for one computer’s <b>Machine ID</b>. It works only on that computer.</li>
+      </ul>
+
+      <h3><span data-mn>Арга 1: <code>.lic</code> файл суулгах</span><span data-en>Method 1: install a <code>.lic</code> file</span></h3>
+      <ol>
+        <li data-mn>Имэйлээр ирсэн <code>.lic</code> файлаа компьютер дээрээ хадгална (жишээ нь Downloads хавтас).</li>
+        <li data-en>Save the <code>.lic</code> file from the email on your computer (for example in Downloads).</li>
+        <li data-mn>License цонхны <b>.lic файл</b> tab дээр байгаа эсэхийг шалгана.</li>
+        <li data-en>Make sure the license window is on the <b>.lic file</b> tab.</li>
+        <li data-mn>Баруун доод талын <b>.lic файл суулгах</b> товчийг дарж файлаа сонгоно.</li>
+        <li data-en>Click <b>Install .lic file</b> at the bottom right and pick the file.</li>
+        <li data-mn>License хүчинтэй бол цонх дээр ногоон ✓ ба хугацаа гараад программ үндсэн цонхоо нээнэ.</li>
+        <li data-en>If the license is valid, a green ✓ with its dates appears and the app opens its main window.</li>
+      </ol>
+      <figure class="small">
+        <img src="assets/help/mn/00-license-file.png" data-i18n-src="assets/help/{lang}/00-license-file.png" alt="License window, .lic file tab" width="524" height="335" loading="lazy" />
+        <figcaption><span data-mn>License цонх, <b>.lic файл</b> tab: улаан мөрөнд одоогийн төлөв, баруун доод талд <b>.lic файл суулгах</b>.</span><span data-en>License window, <b>.lic file</b> tab: the current status in the red box and <b>Install .lic file</b> at the bottom right.</span></figcaption>
+      </figure>
+
+      <h3><span data-mn>Арга 2: License key оруулах</span><span data-en>Method 2: enter a license key</span></h3>
+      <ol>
+        <li data-mn><b>Лицензийн түлхүүр</b> tab руу орно.</li>
+        <li data-en>Open the <b>License key</b> tab.</li>
+        <li data-mn><b>Машины ID</b>-гийн хажуух <b>Хуулах</b> товчийг дарна.</li>
+        <li data-en>Click <b>Copy</b> next to the <b>Machine ID</b>.</li>
+        <li data-mn>Хуулсан Machine ID-г бидэнд (имэйл, Viber, утас) илгээж key авна.</li>
+        <li data-en>Send the copied Machine ID to us (email, Viber or phone) to receive a key.</li>
+        <li data-mn>Ирсэн key-г талбарт буулгаад (<kbd>Ctrl</kbd>+<kbd>V</kbd>) <b>Идэвхжүүлэх</b> дарна.</li>
+        <li data-en>Paste the key into the field (<kbd>Ctrl</kbd>+<kbd>V</kbd>) and click <b>Activate</b>.</li>
+      </ol>
+      <figure class="small">
+        <img src="assets/help/mn/00-license-key.png" data-i18n-src="assets/help/{lang}/00-license-key.png" alt="License window, license key tab" width="524" height="335" loading="lazy" />
+        <figcaption><span data-mn><b>Лицензийн түлхүүр</b> tab: Машины ID (зураг дээрх нь жишээ), <b>Хуулах</b>, key оруулах талбар, <b>Идэвхжүүлэх</b>.</span><span data-en><b>License key</b> tab: the Machine ID (example value shown), <b>Copy</b>, the key field and <b>Activate</b>.</span></figcaption>
+      </figure>
+
+      <h3><span data-mn>License-ээ шалгах, солих</span><span data-en>Check or replace your license</span></h3>
+      <ul>
+        <li data-mn><span class="path"><span>License</span><i>→</i><span>Одоогийн лиценз</span></span> — төрөл, тэмцээний нэр, эхлэх / дуусах огноо, идэвхтэй горимууд (Competition, Analyze).</li>
+        <li data-en><span class="path"><span>License</span><i>→</i><span>View current license</span></span> — type, event, start / end date and the modes it includes (Competition, Analyze).</li>
+        <li data-mn><span class="path"><span>License</span><i>→</i><span>Лиценз устгах</span></span> — одоогийн license-ийг устгана. Программыг дахин нээхэд license цонх гарч, шинэ license оруулна.</li>
+        <li data-en><span class="path"><span>License</span><i>→</i><span>Remove license</span></span> — removes the current license. Restart the app and the license window opens for a new one.</li>
+        <li data-mn>License нь эхлэх, дуусах огноотой. Хугацаа дуусахад программ нээгдэхдээ license цонхонд <b>“License … -нд дууссан”</b> гэж харуулна — шинэ <code>.lic</code> эсвэл key оруулахад л болно.</li>
+        <li data-en>A license has a start and an end date. When it ends, the license window says <b>“License expired on …”</b> — just install a new <code>.lic</code> or key.</li>
+        <li data-mn>License-ийн хязгаар (жишээ нь камерын дээд тоо) layout сонголтод нөлөөлнө; <b>Analyze</b> горим тусдаа license шаарддаг.</li>
+        <li data-en>License limits (for example the maximum number of cameras) affect which layouts you can pick; the <b>Analyze</b> mode needs its own license.</li>
+      </ul>
+      <div class="note">
+        <p data-mn>License идэвхжихгүй бол: компьютерийн <b>огноо, цаг</b> зөв эсэх (цаг хэдэн цагаар зөрвөл программ анхааруулна), Machine ID-г бүтнээр нь хуулсан эсэх, key-г зай нэмэлгүй буулгасан эсэхийг шалгана.</p>
+        <p data-en>If activation fails, check that the computer’s <b>date and time</b> are right (the app warns when the clock is hours off), that you copied the whole Machine ID, and that the key was pasted without extra spaces.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 03 What's new -->
+    <section id="new">
+      <h2><span class="n">03</span><span data-mn>Шинэ боломжууд (1.1.0 – 1.1.1)</span><span data-en>What’s new (1.1.0 – 1.1.1)</span></h2>
+      <div class="cards">
+        <div><h4 data-mn>Live timeline <span class="new">1.1</span></h4><h4 data-en>Live timeline <span class="new">1.1</span></h4>
+          <p data-mn>Бичиж байх үед dock-ийн дээр timeline гарна. Агшин дээр дармагц бүх камер тэндээс replay хийнэ, <b>● LIVE</b> эсвэл <kbd>Esc</kbd>-ээр буцна. <a href="#timeline">Дэлгэрэнгүй</a></p>
+          <p data-en>While recording a timeline sits above the dock. Click a moment and every camera replays from there; <b>● LIVE</b> or <kbd>Esc</kbd> returns. <a href="#timeline">Details</a></p></div>
+        <div><h4 data-mn>Камерын алдааг тайлбарлана</h4><h4 data-en>Camera problems explained</h4>
+          <p data-mn>Камер асахгүй, салсан, дүрс зогссон үед tile дээр шалтгаан ба засах арга энгийн үгээр гарна. <a href="#trouble">Дэлгэрэнгүй</a></p>
+          <p data-en>When a camera won’t start, drops or freezes, its tile says why and what to do in plain words. <a href="#trouble">Details</a></p></div>
+        <div><h4 data-mn>Шинэ license цонх</h4><h4 data-en>New license window</h4>
+          <p data-mn>NeuroReplay логотой, 4 хэлтэй, хэл сонгох dropdown-той. Сонгосон хэл программд хадгалагдана. <a href="#license">Дэлгэрэнгүй</a></p>
+          <p data-en>With the NeuroReplay logo, in four languages with a language dropdown. The chosen language is kept for the app. <a href="#license">Details</a></p></div>
+        <div><h4 data-mn>Бичлэг бүр тусдаа хавтсанд</h4><h4 data-en>One folder per recording session</h4>
+          <p data-mn><code>2026-11-29_14-30-05/CAM1.mp4</code>, <code>CAM2.mp4</code>… Library нэг бичлэгийн камеруудыг нэг гарчиг дор харуулна. <a href="#record">Дэлгэрэнгүй</a></p>
+          <p data-en><code>2026-11-29_14-30-05/CAM1.mp4</code>, <code>CAM2.mp4</code>… The Library groups a session’s cameras under one header. <a href="#record">Details</a></p></div>
+        <div><h4 data-mn>Шинэ камер сонгох цэс</h4><h4 data-en>New camera picker</h4>
+          <p data-mn>USB ба сүлжээний камер тусдаа бүлэгтэй, өөр tile-д ашиглагдаж буй камер тэмдэглэгдэнэ. <a href="#cameras">Дэлгэрэнгүй</a></p>
+          <p data-en>USB and network cameras in separate groups; a camera already used by another tile is marked. <a href="#cameras">Details</a></p></div>
+        <div><h4 data-mn>iPad: fullscreen ба зурах</h4><h4 data-en>iPad: fullscreen and drawing</h4>
+          <p data-mn>Видео дэлгэц дүүргэнэ; гараар, шугам, сум, тойрог, тэгш өнцөгт, өнцөг хэмжигч. Хоцролттой REC-ийн countdown iPad дээр ч гарна. <a href="#tablet">Дэлгэрэнгүй</a></p>
+          <p data-en>The video fills the screen; pen, line, arrow, circle, rectangle and angle tools. The delay countdown shows on the tablet too. <a href="#tablet">Details</a></p></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 04 Requirements -->
     <section id="start">
-      <h2><span class="n">01</span><span data-mn>Техникийн шаардлага</span><span data-en>System requirements</span></h2>
+      <h2><span class="n">04</span><span data-mn>Техникийн шаардлага</span><span data-en>System requirements</span></h2>
+      <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th></th><th><span data-mn>Доод шаардлага</span><span data-en>Minimum</span></th><th><span data-mn>Зөвлөмж</span><span data-en>Recommended</span></th></tr></thead>
         <tbody>
@@ -138,31 +285,29 @@
           <tr><td><span data-mn>Камер</span><span data-en>Cameras</span></td><td><span data-mn>1 USB (UVC) эсвэл RTSP/IP камер</span><span data-en>1 USB (UVC) or RTSP/IP camera</span></td><td><span data-mn>8 хүртэл; 1080p-д USB 3.0</span><span data-en>Up to 8; USB 3.0 for 1080p</span></td></tr>
           <tr><td><span data-mn>Дэлгэц</span><span data-en>Display</span></td><td><span data-mn>1366 × 768</span><span data-en>1366 × 768</span></td><td><span data-mn>1920 × 1080 буюу түүнээс дээш</span><span data-en>1920 × 1080 or higher</span></td></tr>
           <tr><td><span data-mn>iPad / утас (сонголттой)</span><span data-en>iPad / phone (optional)</span></td><td><span data-mn>Safari-тай iPad эсвэл iPhone, компьютертэй нэг Wi-Fi</span><span data-en>iPad or iPhone with Safari, on the same Wi-Fi as the computer</span></td><td><span data-mn>5 GHz Wi-Fi роутер, компьютер кабелиар холбогдсон</span><span data-en>5 GHz Wi-Fi router, computer connected by cable</span></td></tr>
-          <tr><td><span data-mn>Интернет</span><span data-en>Internet</span></td><td><span data-mn>Шаардлагагүй — бичлэг, replay, license бүгд офлайн ажиллана</span><span data-en>Not needed — recording, replay and the license all work offline</span></td><td><span data-mn>—</span><span data-en>—</span></td></tr>
+          <tr><td><span data-mn>Интернет</span><span data-en>Internet</span></td><td><span data-mn>Шаардлагагүй — бичлэг, replay, license бүгд офлайн ажиллана</span><span data-en>Not needed — recording, replay and the license all work offline</span></td><td><span data-mn>Шинэчлэл автоматаар татахад хэрэгтэй</span><span data-en>Useful for automatic updates</span></td></tr>
         </tbody>
       </table>
-      <p data-mn>4 цөмтэй эсвэл 6 GB-аас бага санах ойтой компьютер дээр NeuroReplay нягтралыг автоматаар 540p болгож, жигд ажиллахыг эрхэмлэнэ. Бичлэгийн хэмжээ чанараас хамаарна: нэг камерт цагт 0.7 GB (бага), 1.8 GB (дунд), 3.6 GB (өндөр).</p>
-      <p data-en>On a computer with 4 cores or less than 6 GB of memory NeuroReplay lowers the resolution to 540p by itself to stay smooth. Recording size depends on quality: 0.7 GB (low), 1.8 GB (medium) or 3.6 GB (high) per camera per hour.</p>
-      <p data-mn>Мөн идэвхтэй NeuroReplay лиценз хэрэгтэй (03-р хэсгийг үз).</p>
-      <p data-en>You also need an active NeuroReplay license (see section 03).</p>
+      </div>
+      <p data-mn>Hardware encoder-гүй эсвэл сул компьютер дээр NeuroReplay шинэ камерыг 540p-ээр эхлүүлж, replay буферийг санах ойд тааруулж жигд ажиллахыг эрхэмлэнэ. Компьютерийн чадлыг <b>Тохиргоо → Хадгалалт → Компьютерийн чадал</b>-аас харна. Бичлэгийн хэмжээ чанараас хамаарна: нэг камерт цагт 0.7 GB (бага), 1.8 GB (дунд), 3.6 GB (өндөр).</p>
+      <p data-en>On a computer without a hardware encoder, or a weak one, NeuroReplay starts new cameras at 540p and sizes the replay buffer to fit memory so it stays smooth. See the rating in <b>Settings → Storage → Computer performance</b>. Recording size depends on quality: 0.7 GB (low), 1.8 GB (medium) or 3.6 GB (high) per camera per hour.</p>
     </section>
 
+    <!-- ─────────────────────────────── 05 Install -->
     <section id="install">
-      <h2><span class="n">02</span><span data-mn>Суулгах ба анх нээх</span><span data-en>Install and first launch</span></h2>
+      <h2><span class="n">05</span><span data-mn>Суулгах ба анх нээх</span><span data-en>Install and first launch</span></h2>
       <h3><span data-mn>Windows</span><span data-en>Windows</span></h3>
-      <ol data-mn>
-        <li>Вэбсайтын <b>Windows-д татах</b> товчоор <code>NeuroReplay-Setup-Windows.exe</code>-г татна.</li>
-        <li>Файлыг ажиллуулаад суулгах хэлээ сонгоно: Монгол, English, Русский, Oʻzbek.</li>
-        <li>Лицензийн гэрээг зөвшөөрч, <b>зөвхөн надад</b> эсвэл <b>бүх хэрэглэгчид</b> суулгахаа сонгоно.</li>
-        <li>Суулгах хавтсаа сонгоод <b>Install</b> дарна. Дуусахад <b>Finish</b>.</li>
-        <li>Start цэс эсвэл desktop-ийн <b>NeuroReplay</b> товчоор нээнэ.</li>
-      </ol>
-      <ol data-en>
-        <li>Download <code>NeuroReplay-Setup-Windows.exe</code> with the <b>Download for Windows</b> button on the website.</li>
-        <li>Run the file and pick the installer language: Mongolian, English, Russian or Uzbek.</li>
-        <li>Accept the license agreement and choose to install <b>only for me</b> or for <b>all users</b>.</li>
-        <li>Choose the install folder and click <b>Install</b>, then <b>Finish</b>.</li>
-        <li>Open <b>NeuroReplay</b> from the Start menu or the desktop shortcut.</li>
+      <ol>
+        <li data-mn>Вэбсайтын <a href="index.html#download">Windows-д татах</a> товчоор <code>NeuroReplay-Setup-Windows.exe</code>-г татна.</li>
+        <li data-en>Download <code>NeuroReplay-Setup-Windows.exe</code> with the <a href="index.html#download">Download for Windows</a> button on the website.</li>
+        <li data-mn>Файлыг ажиллуулаад суулгагчийн хэлээ сонгоно: Монгол, English, Русский, Oʻzbek.</li>
+        <li data-en>Run the file and pick the installer language: Mongolian, English, Russian or Uzbek.</li>
+        <li data-mn>Лицензийн гэрээг зөвшөөрч, <b>зөвхөн надад</b> эсвэл <b>бүх хэрэглэгчид</b> суулгахаа сонгоно.</li>
+        <li data-en>Accept the license agreement and choose to install <b>only for me</b> or for <b>all users</b>.</li>
+        <li data-mn>Суулгах хавтсаа сонгоод <b>Install</b> дарна. Дуусахад <b>Finish</b>.</li>
+        <li data-en>Choose the install folder and click <b>Install</b>, then <b>Finish</b>.</li>
+        <li data-mn>Start цэс эсвэл desktop-ийн <b>NeuroReplay</b> товчоор нээнэ — эхлээд license цонх гарна (<a href="#license">02-р хэсэг</a>).</li>
+        <li data-en>Open <b>NeuroReplay</b> from the Start menu or the desktop shortcut — the license window opens first (<a href="#license">section 02</a>).</li>
       </ol>
       <div class="note">
         <p data-mn>Windows <b>“Windows protected your PC”</b> эсвэл <code>Unknown Publisher</code> гэж гарвал файлыг NeuroReplay-ийн вэбсайтаас татсан эсэхээ шалгаад <b>More info → Run anyway</b> дарна.</p>
@@ -172,17 +317,15 @@
       <p data-en>If no camera appears, check <b>Settings → Privacy &amp; security → Camera</b> in Windows and allow desktop apps to use the camera.</p>
 
       <h3><span data-mn>Mac (macOS)</span><span data-en>Mac (macOS)</span></h3>
-      <ol data-mn>
-        <li>Mac-аа шалгана: Apple цэс → <b>About This Mac</b> дээр <b>Chip: Apple M…</b> бол <b>Apple Silicon</b>, <b>Processor: Intel</b> бол <b>Intel</b> хувилбарыг татна.</li>
-        <li>Татсан <code>.dmg</code> файлыг нээгээд <b>NeuroReplay</b>-г <b>Applications</b> хавтас руу чирнэ.</li>
-        <li><b>Анх нээхдээ</b>: Applications доторх NeuroReplay дээр хулганы баруун товч (эсвэл Control + товшилт) → <b>Open</b> → дахин <b>Open</b>. Дараагийн удаа энгийнээр нээгдэнэ.</li>
-        <li>Камер ашиглах зөвшөөрөл асуухад <b>Allow</b> дарна. iPad ашиглах бол сүлжээний холболтыг ч зөвшөөрнө.</li>
-      </ol>
-      <ol data-en>
-        <li>Check your Mac: Apple menu → <b>About This Mac</b>. <b>Chip: Apple M…</b> means the <b>Apple Silicon</b> download, <b>Processor: Intel</b> means the <b>Intel</b> one.</li>
-        <li>Open the downloaded <code>.dmg</code> and drag <b>NeuroReplay</b> into the <b>Applications</b> folder.</li>
-        <li><b>The first time</b>: in Applications, right-click NeuroReplay (or Control-click) → <b>Open</b> → <b>Open</b> again. After that it opens normally.</li>
-        <li>When it asks for camera access, click <b>Allow</b>. If you use the iPad, allow network connections too.</li>
+      <ol>
+        <li data-mn>Mac-аа шалгана: Apple цэс → <b>About This Mac</b> дээр <b>Chip: Apple M…</b> бол <b>Apple Silicon</b>, <b>Processor: Intel</b> бол <b>Intel</b> хувилбарыг татна.</li>
+        <li data-en>Check your Mac: Apple menu → <b>About This Mac</b>. <b>Chip: Apple M…</b> means the <b>Apple Silicon</b> download, <b>Processor: Intel</b> means the <b>Intel</b> one.</li>
+        <li data-mn>Татсан <code>.dmg</code> файлыг нээгээд <b>NeuroReplay</b>-г <b>Applications</b> хавтас руу чирнэ.</li>
+        <li data-en>Open the downloaded <code>.dmg</code> and drag <b>NeuroReplay</b> into the <b>Applications</b> folder.</li>
+        <li data-mn><b>Анх нээхдээ</b>: Applications доторх NeuroReplay дээр хулганы баруун товч (эсвэл Control + товшилт) → <b>Open</b> → дахин <b>Open</b>. Дараагийн удаа энгийнээр нээгдэнэ.</li>
+        <li data-en><b>The first time</b>: in Applications, right-click NeuroReplay (or Control-click) → <b>Open</b> → <b>Open</b> again. After that it opens normally.</li>
+        <li data-mn>Камер ашиглах зөвшөөрөл асуухад <b>Allow</b> дарна. iPad ашиглах бол сүлжээний холболтыг ч зөвшөөрнө.</li>
+        <li data-en>When it asks for camera access, click <b>Allow</b>. If you use the iPad, allow network connections too.</li>
       </ol>
       <div class="note">
         <p data-mn><b>“NeuroReplay cannot be opened”</b> гэж гарвал <b>System Settings → Privacy &amp; Security</b> хэсгийн доод талд <b>Open Anyway</b> дарна. Камерын зөвшөөрлийг дараа нь <b>System Settings → Privacy &amp; Security → Camera</b>-аас өөрчилнө.</p>
@@ -194,305 +337,498 @@
       <p data-en><b>Windows</b>: Settings → Apps → NeuroReplay → <b>Uninstall</b>. <b>Mac</b>: drag NeuroReplay from Applications to the Trash. Your recordings (<code>Videos\NeuroReplay</code> / <code>Movies/NeuroReplay</code>) are kept.</p>
     </section>
 
-    <section id="license">
-      <h2><span class="n">03</span><span data-mn>License идэвхжүүлэх</span><span data-en>Activate your license</span></h2>
-      <p data-mn>Анх нээхэд license цонх гарна. Доорх хоёр аргын аль нэгийг ашиглана.</p>
-      <p data-en>A license window opens on first launch. Use either of the two methods below.</p>
-      <h3><span data-mn><code>.lic</code> файл суулгах</span><span data-en>Install a <code>.lic</code> file</span></h3>
-      <ol data-mn>
-        <li><b>Install .lic file</b> товч дар.</li>
-        <li>Имэйлээр ирсэн <code>.lic</code> файлыг сонго.</li>
-        <li>License хүчинтэй бол программ үндсэн цонхоо нээнэ.</li>
-      </ol>
-      <ol data-en>
-        <li>Click <b>Install .lic file</b>.</li>
-        <li>Pick the <code>.lic</code> file you received by email.</li>
-        <li>If the license is valid, the app opens its main window.</li>
-      </ol>
-      <h3><span data-mn>License key ашиглах</span><span data-en>Use a license key</span></h3>
-      <ol data-mn>
-        <li><b>License Key</b> tab руу ор.</li>
-        <li>Гарсан <b>Machine ID</b>-г <b>Copy</b> дарж хуул.</li>
-        <li>Machine ID-г license олгогчид илгээж key аваарай.</li>
-        <li>Key-г талбарт буулгаад <b>Activate</b> дар.</li>
-      </ol>
-      <ol data-en>
-        <li>Open the <b>License Key</b> tab.</li>
-        <li>Click <b>Copy</b> next to your <b>Machine ID</b>.</li>
-        <li>Send the Machine ID to your license provider to receive a key.</li>
-        <li>Paste the key into the field and click <b>Activate</b>.</li>
-      </ol>
-      <p data-mn>License нь эхлэх, дуусах огноотой байж болно, мөн таны license-ийн хязгаар (жишээ нь camera-ийн дээд тоо) layout сонголтод нөлөөлнө. Идэвхжихгүй бол компьютерийн огноо, цаг, Machine ID болон key-г дахин шалга.</p>
-      <p data-en>A license can have start and end dates, and its limits (for example the maximum number of cameras) affect which layouts you can pick. If activation fails, re-check the computer's date and time, the Machine ID and the key.</p>
-    </section>
-
-    <section id="cameras">
-      <h2><span class="n">04</span><span data-mn>Camera тохиргоо</span><span data-en>Camera setup</span></h2>
-      <ol data-mn>
-        <li>USB camera-уудаа холбоно, эсвэл RTSP/IP camera-гаа сүлжээнд бэлэн болгоно.</li>
-        <li>Доод самбарын <b>1 / 2 / 4 / 6 / 8</b> товчоор camera-ийн тоог (layout) сонгоно. <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd> товчоор ч болно.</li>
-        <li>Slot бүр дээрх selector-оос camera, resolution-оо сонгоно.</li>
-        <li><b>START</b> дарж бүх сонгосон camera-г нэг дор асаана, эсвэл slot бүрийн <b>Start</b> товчийг тусад нь ашиглана.</li>
-      </ol>
-      <ol data-en>
-        <li>Connect your USB cameras, or make your RTSP/IP camera reachable on the network.</li>
-        <li>Pick the camera count (layout) with the <b>1 / 2 / 4 / 6 / 8</b> buttons in the bottom bar, or use <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd>.</li>
-        <li>Choose the camera and resolution in each slot's selectors.</li>
-        <li>Press <b>START</b> to start every selected camera at once, or use each slot's own <b>Start</b> button.</li>
-      </ol>
-      <p data-mn>Layout-ийг camera ажиллаж эсвэл бичиж байх үед солих боломжгүй — эхлээд <b>STOP</b> дарна.</p>
-      <p data-en>You can't change the layout while cameras are running or recording — press <b>STOP</b> first.</p>
-      <figure>
-        <img src="assets/help/mn/01-live.png" data-i18n-src="assets/help/{lang}/01-live.png" alt="NeuroReplay with two live cameras" loading="lazy" />
-        <figcaption><span data-mn>2 camera-ийн layout: slot бүрт camera-ийн сонголт, дээд мөрөнд camera-ийн тоо, доор START / REC / REPLAY / TAG самбар.</span><span data-en>Two-camera layout: a camera selector in each slot, the camera count in the top bar, and the START / REC / REPLAY / TAG bar below.</span></figcaption>
+    <!-- ─────────────────────────────── 06 Language -->
+    <section id="language">
+      <h2><span class="n">06</span><span data-mn>Хэл хэрхэн солих вэ</span><span data-en>How to change the language</span></h2>
+      <p data-mn>Программ <b>Монгол, English, Русский, Oʻzbekcha</b> гэсэн 4 хэлтэй. Хэлийг гурван газраас сольж болно:</p>
+      <p data-en>The app speaks <b>Mongolian, English, Russian and Uzbek</b>. You can change the language in three places:</p>
+      <h3><span data-mn>1. Программ дотроос (үндсэн арга)</span><span data-en>1. Inside the app (the usual way)</span></h3>
+      <p><span class="path"><span data-mn>Харах</span><span data-en>View</span><i>→</i><span data-mn>Хэл</span><span data-en>Language</span><i>→</i><span>Монгол (MN) · English (EN) · Русский (RU) · Oʻzbekcha (UZ)</span></span></p>
+      <ul>
+        <li data-mn>Windows дээр цэс программын цонхны дээд мөрөнд, Mac дээр дэлгэцийн хамгийн дээд мөрөнд байна.</li>
+        <li data-en>On Windows the menu bar is at the top of the app window; on a Mac it is at the very top of the screen.</li>
+        <li data-mn>Сонгомогц бүх товч, тохиргоо, цэс шууд солигдоно — программыг дахин нээх шаардлагагүй. Сонголт хадгалагдана.</li>
+        <li data-en>Every button, setting and menu changes at once — no restart needed. The choice is remembered.</li>
+      </ul>
+      <h3><span data-mn>2. License цонхноос</span><span data-en>2. In the license window</span></h3>
+      <p data-mn>License цонхны баруун дээд буланд байгаа 🌐 товчийг дарж хэлээ сонгоно. Энд сонгосон хэл программын үндсэн хэл болж хадгалагдана.</p>
+      <p data-en>Click the 🌐 button in the top-right corner of the license window and pick a language. The language chosen there is kept for the whole app.</p>
+      <figure class="small">
+        <img src="assets/help/mn/00-license-lang.png" data-i18n-src="assets/help/{lang}/00-license-lang.png" alt="Language dropdown in the license window" width="524" height="335" loading="lazy" />
+        <figcaption><span data-mn>License цонхны хэл сонгох цэс.</span><span data-en>The language dropdown in the license window.</span></figcaption>
       </figure>
-      <p data-mn>RTSP camera ашиглах бол IP address, stream URL болон нэвтрэх мэдээллийг зөв оруулна. Нэвтрэх мэдээллийг нийтийн screenshot, log, website-д бүү оруул.</p>
-      <p data-en>For RTSP cameras, enter the IP address, stream URL and credentials correctly. Never put credentials in public screenshots, logs or websites.</p>
+      <h3><span data-mn>3. Суулгагч ба энэ вэбсайт</span><span data-en>3. The installer and this website</span></h3>
+      <ul>
+        <li data-mn>Windows суулгагч эхлэхдээ хэл асууна — суулгагч, устгагч, лицензийн гэрээ тэр хэлээр гарна.</li>
+        <li data-en>The Windows installer asks for a language at the start — the installer, uninstaller and license agreement use it.</li>
+        <li data-mn>Энэ гарын авлагын хэлийг хуудасны дээд талын туг бүхий товчоор сольно; PDF ч мөн тэр хэлээр татагдана.</li>
+        <li data-en>Change this guide’s language with the flag button at the top of the page; the PDF downloads in that language too.</li>
+      </ul>
     </section>
 
-    <section id="record">
-      <h2><span class="n">05</span><span data-mn>Бичлэг хийх</span><span data-en>Recording</span></h2>
-      <p data-mn>Camera ажиллаж байх үед slot дээр шууд дүрс, доод талд <b>LIVE</b> төлөв болон fps харагдана.</p>
-      <p data-en>While a camera is running its slot shows the live picture, with a <b>LIVE</b> badge and fps readout.</p>
-      <ul data-mn>
-        <li><b>Нэг camera:</b> тухайн slot-ийн <b>Rec</b> товч дарж эхлүүлж, дахин дарж зогсооно.</li>
-        <li><b>Бүх camera:</b> <b>REC</b> товч эсвэл <kbd>R</kbd> дарж бүх асаалттай camera-г зэрэг эхлүүлж / зогсооно.</li>
-      </ul>
-      <ul data-en>
-        <li><b>One camera:</b> press that slot's <b>Rec</b> button to start, press again to stop.</li>
-        <li><b>All cameras:</b> press <b>REC</b> or <kbd>R</kbd> to start or stop every running camera together.</li>
-      </ul>
-      <p data-mn>Бичлэг зогсоход файл автоматаар Library-д нэмэгдэнэ. Урт бичлэгийн өмнө дискний сул зайг шалгаарай.</p>
-      <p data-en>When a recording stops, the file is added to the Library automatically. Check free disk space before long sessions.</p>
-    </section>
-
-    <section id="tags">
-      <h2><span class="n">06</span><span data-mn>Tag нэмэх</span><span data-en>Tagging a moment</span></h2>
-      <p data-mn>Бичлэг хийж байх үед <kbd>Space</kbd> (эсвэл <b>TAG</b> товч) дарахад tag popup гарна.</p>
-      <p data-en>While recording, press <kbd>Space</kbd> (or the <b>TAG</b> button) to open the tag popup.</p>
+    <!-- ─────────────────────────────── 07 Cameras -->
+    <section id="cameras">
+      <h2><span class="n">07</span><span data-mn>Камер тохиргоо</span><span data-en>Camera setup</span></h2>
+      <ol>
+        <li data-mn>USB камеруудаа холбоно, эсвэл RTSP/IP камераа сүлжээнд бэлэн болгоно.</li>
+        <li data-en>Connect your USB cameras, or make your RTSP/IP camera reachable on the network.</li>
+        <li data-mn>Дээд мөрний <b>Камер 1 / 2 / 4 / 6 / 8</b> товчоор камерын тоог (layout) сонгоно. <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd> товчоор ч болно.</li>
+        <li data-en>Pick the camera count (layout) with the <b>Cameras 1 / 2 / 4 / 6 / 8</b> buttons in the top bar, or <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd>.</li>
+        <li data-mn>Tile бүрийн зүүн дээд буланд байгаа камерын нэр дээр дарж <b>камер сонгох цэс</b>-ийг нээгээд камераа сонгоно.</li>
+        <li data-en>Click the camera name in the top-left of each tile to open the <b>camera picker</b> and choose a camera.</li>
+        <li data-mn>Доод самбарын <b>АСААХ</b> товчоор бүх камерыг нэг дор асаана, эсвэл tile дээрх “Дарж камераа асаана уу” товчоор тус тусад нь асаана.</li>
+        <li data-en>Press <b>START</b> in the bottom bar to start every camera at once, or click “Click to start this camera” on a single tile.</li>
+      </ol>
       <figure>
-        <img src="assets/help/mn/02-tag.png" data-i18n-src="assets/help/{lang}/02-tag.png" alt="The tag window while recording" loading="lazy" />
+        <img src="assets/help/mn/09-camera-picker.png" data-i18n-src="assets/help/{lang}/09-camera-picker.png" alt="Camera picker on a tile" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Камер сонгох цэс: <b>Камер</b> (USB) ба <b>Сүлжээ</b> (IP камер) тусдаа. Өөр tile-д ашиглагдаж буй камер “ашиглагдаж байна · CAM 2” гэж тэмдэглэгдэнэ. <b>Камергүй</b> — tile-ийг хоосон үлдээнэ.</span><span data-en>Camera picker: <b>Camera</b> (USB) and <b>Network</b> (IP camera) groups. A camera used by another tile is marked “in use · CAM 2”. <b>No camera</b> leaves the tile empty.</span></figcaption>
+      </figure>
+      <h3><span data-mn>Tile-ийн товчнууд</span><span data-en>Tile buttons</span></h3>
+      <ul>
+        <li data-mn><b>⛶</b> — тухайн камерыг бүтэн дэлгэцээр харах.</li>
+        <li data-en><b>⛶</b> — show that camera fullscreen.</li>
+        <li data-mn><b>⋯ (Камерын тохиргоо)</b> — <b>Нягтрал</b> (жишээ нь 1920×1080, 1280×720), <b>гадаад дэлгэц рүү гаргах</b>.</li>
+        <li data-en><b>⋯ (Camera options)</b> — <b>Resolution</b> (for example 1920×1080, 1280×720) and <b>send to the external monitor</b>.</li>
+        <li data-mn>Бичиж байх үед камер эсвэл нягтралыг солиход бичлэг тасраад шинэ файл эхэлнэ — программ эхлээд асууна.</li>
+        <li data-en>Changing a camera or its resolution while recording cuts the recording and starts a new file — the app asks first.</li>
+        <li data-mn>Layout-ийг камер ажиллаж байх үед солих боломжгүй — эхлээд <b>ЗОГСООХ</b> дарна.</li>
+        <li data-en>You can’t change the layout while cameras are running — press <b>STOP</b> first.</li>
+      </ul>
+      <h3><span data-mn>IP / RTSP камер нэмэх</span><span data-en>Adding an IP / RTSP camera</span></h3>
+      <ol>
+        <li data-mn>Камер сонгох цэсний <b>Сүлжээ → IP камер (RTSP)…</b>-г сонгоно.</li>
+        <li data-en>In the camera picker choose <b>Network → IP Camera (RTSP)…</b>.</li>
+        <li data-mn>Хаягийг <code>rtsp://хэрэглэгч:нууцүг@IP:554/зам</code> хэлбэрээр оруулаад <b>Холбох</b> дарна (жишээ нь <code>rtsp://admin:pass@192.168.1.20:554/Streaming/Channels/101</code>).</li>
+        <li data-en>Enter the address as <code>rtsp://user:password@IP:554/path</code> and click <b>Connect</b> (for example <code>rtsp://admin:pass@192.168.1.20:554/Streaming/Channels/101</code>).</li>
+      </ol>
+      <p data-mn>IP камерын нууц үг log, “Дэлгэрэнгүй” мэдээлэл, бичлэгийн metadata-д хэзээ ч харагдахгүй. Гэхдээ нууц үгээ нийтийн screenshot, вэбсайтад бүү оруул.</p>
+      <p data-en>An IP camera’s password never appears in logs, “Details” or recording metadata. Still, never put it in public screenshots or websites.</p>
+      <figure>
+        <img src="assets/help/mn/01-live.png" data-i18n-src="assets/help/{lang}/01-live.png" alt="NeuroReplay with two live cameras" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>2 камерын layout: дээд мөрөнд камерын тоо, <b>Бичлэгүүд</b>, тохиргоо; доор АСААХ / БИЧИХ / ДАХИН ҮЗЭХ / TAG самбар.</span><span data-en>Two-camera layout: the camera count, <b>Recordings</b> and settings in the top bar, and the START / REC / REPLAY / TAG bar below.</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ─────────────────────────────── 08 Recording -->
+    <section id="record">
+      <h2><span class="n">08</span><span data-mn>Бичлэг хийх</span><span data-en>Recording</span></h2>
+      <p data-mn>Камер ажиллаж байх үед tile дээр шууд дүрс, баруун доод буланд <b>LIVE</b> төлөв болон fps харагдана.</p>
+      <p data-en>While a camera is running its tile shows the live picture, with a <b>LIVE</b> badge and the fps in the bottom-right corner.</p>
+      <ul>
+        <li data-mn><b>Бүх камер:</b> <b>БИЧИХ</b> товч эсвэл <kbd>R</kbd> дарж асаалттай бүх камерыг зэрэг эхлүүлж / зогсооно. Товч дээр бичлэгийн хугацаа (жишээ нь <code>00:25</code>) гүйнэ.</li>
+        <li data-en><b>All cameras:</b> press <b>REC</b> or <kbd>R</kbd> to start or stop every running camera together. The button shows the running time (for example <code>00:25</code>).</li>
+        <li data-mn>Бичиж байх үед tile бүр улаан хүрээтэй, зүүн доод буланд <b>● REC</b>, дээд мөрөнд <b>БИЧЛЭГ</b> гэж гарна.</li>
+        <li data-en>While recording every tile gets a red frame with <b>● REC</b> in its corner, and the top bar says <b>REC</b>.</li>
+        <li data-mn><b>Дэлгэц хоцролт</b> асаалттай үед REC дарахад дүрс хоцролтоо гүйцэх хүртэл countdown гарна (<a href="#replay">11-р хэсэг</a>).</li>
+        <li data-en>With a <b>display delay</b> set, pressing REC shows a countdown while the delayed picture catches up (<a href="#replay">section 11</a>).</li>
+      </ul>
+      <h3><span data-mn>Файлууд хаана хадгалагдах вэ?</span><span data-en>Where are the files saved?</span></h3>
+      <p data-mn>Бичлэг бүр эхэлсэн цагаараа нэрлэгдсэн тусдаа хавтастай, камер бүр дугаараараа нэрлэгдэнэ:</p>
+      <p data-en>Every recording session gets its own folder named after its start time, and each camera’s file is named after its slot:</p>
+<pre>Videos\NeuroReplay\
+└── 2026-11-29_14-30-05\
+    ├── CAM1.mp4
+    ├── CAM1.mp4.meta.json
+    ├── CAM2.mp4
+    └── CAM2.mp4.meta.json</pre>
+      <ul>
+        <li data-mn>Анхдагч хавтас: Windows — <code>Videos\NeuroReplay</code>, Mac — <code>Movies/NeuroReplay</code>. Солих бол <b>Тохиргоо → Хадгалалт → Бичлэг хадгалах хавтас → Солих…</b></li>
+        <li data-en>Default folder: Windows — <code>Videos\NeuroReplay</code>, Mac — <code>Movies/NeuroReplay</code>. To change it: <b>Settings → Storage → Recordings folder → Change…</b></li>
+        <li data-mn><code>.meta.json</code> — бичлэгийн яг эхэлсэн / дууссан цаг, камер, нягтрал, fps (IP камерын зөвхөн хаяг, нууц үг биш).</li>
+        <li data-en><code>.meta.json</code> — the exact start / stop time, camera, resolution and frame rate (an IP camera’s host only, never its password).</li>
+        <li data-mn>Нэг бичлэгт нэг камер дахин бичигдвэл <code>CAM1-2.mp4</code> болно — өмнөх файл хэзээ ч дарагдахгүй. Хуучин хувилбарын бичлэгүүд (<code>…-slot1.webm</code>) байрандаа үлдэж, ердийнхөөрөө тоглогдоно.</li>
+        <li data-en>A second take of a camera in the same session becomes <code>CAM1-2.mp4</code> — an earlier file is never overwritten. Recordings from older versions (<code>…-slot1.webm</code>) stay where they are and still play.</li>
+        <li data-mn>Диск дээр 10 GB-аас бага зай үлдвэл программ анхааруулна. Урт бичлэгийн өмнө сул зайг шалгаарай.</li>
+        <li data-en>The app warns when less than 10 GB of disk is left. Check free space before long sessions.</li>
+      </ul>
+    </section>
+
+    <!-- ─────────────────────────────── 09 Live timeline -->
+    <section id="timeline">
+      <h2><span class="n">09</span><span data-mn>Live timeline</span><span data-en>Live timeline</span><span class="new">1.1</span></h2>
+      <p data-mn>Бичлэг хийж байх үед доод самбарын дээр <b>live timeline</b> гарна. Баруун зах нь “одоо”, зүүн зах нь replay санах ойд байгаа хамгийн хуучин секунд. Дэлгэц өөр цонх руу шилжихгүй — live layout хэвээрээ байж, бүх камер зэрэг ухарна.</p>
+      <p data-en>While recording, a <b>live timeline</b> appears above the bottom bar. Its right edge is “now”, its left edge the oldest second held in replay memory. The screen doesn’t jump to a separate replay view — the live layout stays and every camera goes back together.</p>
+      <figure>
+        <img src="assets/help/mn/10-live-timeline.png" data-i18n-src="assets/help/{lang}/10-live-timeline.png" alt="Live timeline while recording" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Бичиж байх үеийн live timeline: зүүн талд <b>● REC</b>, баруун талд ногоон шугам ба <b>● LIVE</b> — одоо байгаа агшин.</span><span data-en>The live timeline while recording: <b>● REC</b> on the left, the green line and <b>● LIVE</b> on the right — that is “now”.</span></figcaption>
+      </figure>
+      <h3><span data-mn>Ашиглах нь</span><span data-en>How to use it</span></h3>
+      <ul>
+        <li data-mn><b>Агшин дээр дарах</b> — бүх камер тэр агшнаас replay хийж эхэлнэ.</li>
+        <li data-en><b>Click a moment</b> — every camera replays from there.</li>
+        <li data-mn><b>Чирэх</b> — timeline дээгүүр чирж гүйлгэнэ (replay dock шиг жигд).</li>
+        <li data-en><b>Drag</b> — scrub along the timeline (as smooth as the replay dock).</li>
+        <li data-mn>Хулганаа timeline дээр аваачихад тэр агшин хэдэн секундын өмнө, ямар цагт байсныг харуулна.</li>
+        <li data-en>Hovering shows how many seconds back that moment is and its clock time.</li>
+        <li data-mn>Live үед <kbd>←</kbd> дарвал бүх камер сүүлийн кадр дээр зогсож, кадраар ухарна.</li>
+        <li data-en>Press <kbd>←</kbd> while live to stop every camera on the newest frame and step back frame by frame.</li>
+        <li data-mn><b>● LIVE</b> товч эсвэл <kbd>Esc</kbd> — шууд дүрс рүү буцна.</li>
+        <li data-en><b>● LIVE</b> or <kbd>Esc</kbd> — back to live.</li>
+      </ul>
+      <figure>
+        <img src="assets/help/mn/11-timeline-replay.png" data-i18n-src="assets/help/{lang}/11-timeline-replay.png" alt="Replaying from a moment on the live timeline" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Timeline дээр дарсны дараа: tile-ууд шар хүрээтэй (REPLAY), заагч дээр <code>−18s · 20:15:02</code> гэж хэр хол ухарсныг харуулна, баруун талд <b>● LIVE</b> — буцах товч. Бичлэг энэ хооронд үргэлжилсээр байна.</span><span data-en>After clicking the timeline: the tiles get a yellow frame (REPLAY), the marker shows how far back you are (<code>−18s · 20:15:02</code>), and <b>● LIVE</b> on the right takes you back. Recording keeps going meanwhile.</span></figcaption>
+      </figure>
+      <h3><span data-mn>Анхаарах зүйлс</span><span data-en>Good to know</span></h3>
+      <ul>
+        <li data-mn>Timeline болон replay буфер <b>зөвхөн REC хийж байх үед</b> ажиллана — камер асаахад юу ч санах ойд бичигдэхгүй.</li>
+        <li data-en>The timeline and the replay buffer work <b>only while recording</b> — switching a camera on buffers nothing.</li>
+        <li data-mn>Timeline асаалттай үед <b>ДАХИН ҮЗЭХ</b> товч нуугдана; <kbd>T</kbd> товч автомат slow-motion replay-г нээсэн хэвээр.</li>
+        <li data-en>While the timeline is on, the <b>REPLAY</b> button is hidden; <kbd>T</kbd> still opens the automatic slow-motion replay.</li>
+        <li data-mn>Санах ойд хэдэн минут хадгалахыг <b>Тохиргоо → Replay → Instant replay (санах ойд) → Хадгалах хугацаа</b>-аас сонгоно. Хуучирсан агшин руу дарвал “Тэр агшин replay санах ойд байхгүй” гэж гарна — тэр үед Library-ээс бүтэн бичлэгийг нээнэ.</li>
+        <li data-en>Choose how many minutes stay in memory in <b>Settings → Replay → Instant replay buffer → Keep last</b>. An older moment shows “That moment is no longer in replay memory” — open the full recording from the Library instead.</li>
+      </ul>
+      <h3><span data-mn>Асаах / унтраах</span><span data-en>Turn it on or off</span></h3>
+      <p><span class="path"><span data-mn>Тохиргоо</span><span data-en>Settings</span><i>→</i><span>Replay</span><i>→</i><span>Live timeline</span></span></p>
+      <p data-mn>Унтраавал хуучин аргаар ажиллана: <b>ДАХИН ҮЗЭХ</b> товч зөвхөн бичлэгийн үед харагдаж, тусдаа replay дэлгэц нээнэ.</p>
+      <p data-en>When it’s off the app works the classic way: the <b>REPLAY</b> button shows only while recording and opens a separate replay screen.</p>
+      <figure>
+        <img src="assets/help/mn/12-settings-replay.png" data-i18n-src="assets/help/{lang}/12-settings-replay.png" alt="Replay settings with the live timeline switch" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Тохиргоо → Replay: Автомат replay (хурд, давталт), <b>Live timeline</b>, Replay буцах (сек), гараар тоглуулах хурд, Instant replay буфер ба хадгалах хугацаа.</span><span data-en>Settings → Replay: Auto replay (speed, plays), <b>Live timeline</b>, replay back (sec), manual playback speed, the instant replay buffer and how long it keeps.</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ─────────────────────────────── 10 Tags -->
+    <section id="tags">
+      <h2><span class="n">10</span><span data-mn>Tag нэмэх</span><span data-en>Tagging a moment</span></h2>
+      <p data-mn>Бичлэг хийж байх үед <kbd>Space</kbd> (эсвэл <b>TAG</b> товч) дарахад tag цонх гарна.</p>
+      <p data-en>While recording, press <kbd>Space</kbd> (or the <b>TAG</b> button) to open the tag window.</p>
+      <figure>
+        <img src="assets/help/mn/02-tag.png" data-i18n-src="assets/help/{lang}/02-tag.png" alt="The tag window while recording" width="1264" height="755" loading="lazy" />
         <figcaption><span data-mn>Бичиж байх үед (улаан хүрээ) TAG дарахад гарах цонх: агшин аль хэдийн хадгалагдсан, одоо ангиллаа сонгоно.</span><span data-en>The tag window while recording (red frame): the moment is already captured — now pick a category.</span></figcaption>
       </figure>
-      <ul data-mn>
-        <li><kbd>Space</kbd> эсвэл <b>TAG</b> дарсан агшин шууд хадгалагдана — ангиллаа хэдэн секундын дараа сонгож болно.</li>
-        <li>Ангиллаа товшиж эсвэл <kbd>1</kbd>–<kbd>5</kbd> дарж сонгоно. Ангиллуудыг <b>Тохиргоо → TAG</b> хэсэгт өөрчилнө.</li>
-        <li>4 секунд юу ч сонгохгүй бол tag ангилалгүйгээр хадгалагдана. <b>Алгасах</b> (<kbd>Esc</kbd>) дарвал tag хадгалагдахгүй.</li>
-        <li>Цонх нээлттэй үед бичлэг болон <kbd>R</kbd>, <kbd>T</kbd> товчнууд ажилласаар байна.</li>
-        <li>Tag-ууд Library, Analyze болон iPad дээр тухайн агшин руу шууд очиход ашиглагдана.</li>
-      </ul>
-      <ul data-en>
-        <li>The moment is captured the instant you press <kbd>Space</kbd> or <b>TAG</b> — you can pick the category a few seconds later.</li>
-        <li>Click a category or press <kbd>1</kbd>–<kbd>5</kbd>. Edit the categories in <b>Settings → TAG</b>.</li>
-        <li>If you pick nothing for 4 seconds the tag is saved without a category. <b>Skip</b> (<kbd>Esc</kbd>) discards it.</li>
-        <li>Recording and the <kbd>R</kbd> / <kbd>T</kbd> shortcuts keep working while the window is open.</li>
-        <li>Tags let you jump straight to a moment in the Library, in Analyze and on the iPad.</li>
+      <ul>
+        <li data-mn><kbd>Space</kbd> эсвэл <b>TAG</b> дарсан агшин шууд хадгалагдана — ангиллаа хэдэн секундын дараа сонгож болно.</li>
+        <li data-en>The moment is captured the instant you press <kbd>Space</kbd> or <b>TAG</b> — you can pick the category a few seconds later.</li>
+        <li data-mn>Ангиллаа товшиж эсвэл <kbd>1</kbd>–<kbd>9</kbd> дарж сонгоно. Ангиллуудыг <b>Тохиргоо → TAG → TAG ангилал</b>-д мөр бүрт нэгээр бичиж өөрчилнө (9 хүртэл).</li>
+        <li data-en>Click a category or press <kbd>1</kbd>–<kbd>9</kbd>. Edit the categories in <b>Settings → Tags → TAG categories</b>, one per line (up to 9).</li>
+        <li data-mn>Хэдэн секунд юу ч сонгохгүй бол tag ангилалгүйгээр хадгалагдана. <b>Алгасах</b> (<kbd>Esc</kbd>) дарвал tag хадгалагдахгүй.</li>
+        <li data-en>If you pick nothing for a few seconds the tag is saved without a category. <b>Skip</b> (<kbd>Esc</kbd>) discards it.</li>
+        <li data-mn>Цонх нээлттэй үед бичлэг болон <kbd>R</kbd>, <kbd>T</kbd> товчнууд ажилласаар байна.</li>
+        <li data-en>Recording and the <kbd>R</kbd> / <kbd>T</kbd> shortcuts keep working while the window is open.</li>
+        <li data-mn>Tag-ууд <b>Тэмдэг</b> tab, Analyze болон iPad дээр тухайн агшин руу шууд очиход ашиглагдана. TAG-ийг бүрэн унтраах бол <b>Тохиргоо → TAG → TAG ашиглах</b>.</li>
+        <li data-en>Tags let you jump straight to a moment from the <b>Tags</b> tab, in Analyze and on the iPad. To switch TAG off entirely: <b>Settings → Tags → Use TAG</b>.</li>
       </ul>
     </section>
 
+    <!-- ─────────────────────────────── 11 Replay -->
     <section id="replay">
-      <h2><span class="n">07</span><span data-mn>Instant Replay ба шинжилгээ</span><span data-en>Instant Replay and review</span></h2>
-      <p data-mn>Бичлэг үргэлжилж байх үед <b>REPLAY</b> товч эсвэл <kbd>T</kbd> дарахад сүүлийн агшин нээгдэнэ. Replay-г хаахдаа дахин <kbd>T</kbd> эсвэл <b>Replay</b> товчийг дарна.</p>
-      <p data-en>While recording, press <b>REPLAY</b> or <kbd>T</kbd> to open the most recent moment. Press <kbd>T</kbd> or the <b>Replay</b> button again to close it.</p>
+      <h2><span class="n">11</span><span data-mn>Instant Replay ба шинжилгээ</span><span data-en>Instant Replay and review</span></h2>
+      <p data-mn>Бичлэг үргэлжилж байх үед <kbd>T</kbd> (эсвэл live timeline унтраалттай бол <b>ДАХИН ҮЗЭХ</b> товч) дарахад сүүлийн агшин бүх камераар нээгдэнэ.</p>
+      <p data-en>While recording, press <kbd>T</kbd> (or the <b>REPLAY</b> button when the live timeline is off) to open the latest moment on every camera.</p>
+      <h3><span data-mn>Автомат replay</span><span data-en>Auto replay</span></h3>
+      <p data-mn><b>Тохиргоо → Replay → Автомат replay</b> асаалттай бол replay сүүлийн секундуудыг сонгосон хурдаар (жишээ нь 0.5×) <b>Давталт</b>-ын тоогоор тоглуулаад live руу өөрөө буцна. Дээд талд <code>AUTO 0.5× · 1/1 · live in 4s</code> гэж харагдана. Аль нэг товч дарвал replay нээлттэй үлдэнэ; <b>Барих</b> — буцахыг зогсооно.</p>
+      <p data-en>With <b>Settings → Replay → Auto replay</b> on, the replay plays the last seconds at the chosen speed (for example 0.5×) the set number of <b>Plays</b>, then goes back to live by itself. The top shows <code>AUTO 0.5× · 1/1 · live in 4s</code>. Pressing any button keeps the replay open; <b>Hold</b> stops the return.</p>
       <figure>
-        <img src="assets/help/mn/03-replay.png" data-i18n-src="assets/help/{lang}/03-replay.png" alt="Instant Replay with every camera" loading="lazy" />
-        <figcaption><span data-mn>Instant Replay: бүх camera зэрэг, frame-ийн шугам, <code>« ‹ ◀ ❚❚ › »</code>, AUTO удаашруулалт, 0.25×–1× хурд, <b>Шууд руу буцах</b>.</span><span data-en>Instant Replay: every camera together, the frame ruler, <code>« ‹ ◀ ❚❚ › »</code>, AUTO slow motion, 0.25×–1× speed and <b>Back to live</b>.</span></figcaption>
+        <img src="assets/help/mn/03-replay.png" data-i18n-src="assets/help/{lang}/03-replay.png" alt="Instant Replay with every camera" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Instant Replay: бүх камер зэрэг, frame-ийн шугам, <code>« ‹ ◀ ❚❚ › »</code>, AUTO удаашруулалт, 0.25×–1× хурд, <b>Шууд руу буцах</b>.</span><span data-en>Instant Replay: every camera together, the frame ruler, <code>« ‹ ◀ ❚❚ › »</code>, AUTO slow motion, 0.25×–1× speed and <b>Back to live</b>.</span></figcaption>
       </figure>
-      <ul data-mn>
-        <li><b>Timeline</b>-г чирж дурын агшин руу очно.</li>
-        <li><b>Speed:</b> товчоор эсвэл <kbd>1</kbd>–<kbd>5</kbd> (0.25× / 0.5× / 1× / 1.5× / 2×), <kbd>↑</kbd> / <kbd>↓</kbd> дарж нэг шатаар солино.</li>
-        <li><b>Frame:</b> <kbd>←</kbd> / <kbd>→</kbd> (эсвэл <kbd>,</kbd> / <kbd>.</kbd>) 1 frame, <kbd>Shift</kbd> нэмбэл 5 frame.</li>
-        <li><b>Zoom:</b> <kbd>+</kbd> / <kbd>−</kbd> эсвэл хулганы дугуй. Томруулсан дүрсийг чирж pan хийнэ.</li>
-        <li><kbd>I</kbd> / <kbd>O</kbd> — clip-ийн эхлэх, дуусах цэг тэмдэглэнэ.</li>
-        <li><kbd>Space</kbd> (эсвэл <kbd>K</kbd>) — бүх camera-г зэрэг play/pause.</li>
-        <li>Replay/player доторх telestration хэрэгслээр дүрс дээр зурж, заана. Zoom/pan хийхэд тэмдэглэгээ дүрстэйгээ уялдана.</li>
+      <h3><span data-mn>Replay удирдах</span><span data-en>Replay controls</span></h3>
+      <ul>
+        <li data-mn><b>Timeline</b>-г чирж дурын агшин руу очно.</li>
+        <li data-en><b>Timeline:</b> drag to jump anywhere.</li>
+        <li data-mn><b>Хурд:</b> товчоор эсвэл <kbd>1</kbd>–<kbd>5</kbd> (0.25× / 0.5× / 1× / 1.5× / 2×), <kbd>↑</kbd> / <kbd>↓</kbd> дарж нэг шатаар солино.</li>
+        <li data-en><b>Speed:</b> use the buttons, or <kbd>1</kbd>–<kbd>5</kbd> (0.25× / 0.5× / 1× / 1.5× / 2×), or <kbd>↑</kbd> / <kbd>↓</kbd> to step.</li>
+        <li data-mn><b>Кадраар:</b> <kbd>←</kbd> / <kbd>→</kbd> (эсвэл <kbd>,</kbd> / <kbd>.</kbd>) 1 кадр, <kbd>Shift</kbd> нэмбэл 5 кадр. <kbd>J</kbd> — урвуу тоглуулах.</li>
+        <li data-en><b>Frame step:</b> <kbd>←</kbd> / <kbd>→</kbd> (or <kbd>,</kbd> / <kbd>.</kbd>) for 1 frame, add <kbd>Shift</kbd> for 5. <kbd>J</kbd> plays in reverse.</li>
+        <li data-mn><b>Zoom:</b> <kbd>+</kbd> / <kbd>−</kbd> эсвэл хулганы дугуй. Томруулсан дүрсийг чирж pan хийнэ.</li>
+        <li data-en><b>Zoom:</b> <kbd>+</kbd> / <kbd>−</kbd> or the mouse wheel. Drag the zoomed picture to pan.</li>
+        <li data-mn><kbd>I</kbd> / <kbd>O</kbd> — clip-ийн эхлэх, дуусах цэг тэмдэглэнэ.</li>
+        <li data-en><kbd>I</kbd> / <kbd>O</kbd> — mark the clip’s in and out points.</li>
+        <li data-mn><kbd>Space</kbd> (эсвэл <kbd>K</kbd>) — бүх камерыг зэрэг play/pause.</li>
+        <li data-en><kbd>Space</kbd> (or <kbd>K</kbd>) — play/pause all cameras together.</li>
+        <li data-mn>Telestration хэрэгслээр дүрс дээр зурж, заана. Zoom/pan хийхэд зураас дүрстэйгээ уялдана.</li>
+        <li data-en>Use the telestration tools to draw on the picture. Drawings stay locked to the image as you zoom and pan.</li>
+        <li data-mn><b>Шууд руу буцах</b>, <kbd>T</kbd> эсвэл <kbd>Esc</kbd> — replay-г хаана.</li>
+        <li data-en><b>Back to live</b>, <kbd>T</kbd> or <kbd>Esc</kbd> closes the replay.</li>
       </ul>
-      <ul data-en>
-        <li><b>Timeline:</b> drag to jump anywhere.</li>
-        <li><b>Speed:</b> use the buttons, or <kbd>1</kbd>–<kbd>5</kbd> (0.25× / 0.5× / 1× / 1.5× / 2×), or <kbd>↑</kbd> / <kbd>↓</kbd> to step.</li>
-        <li><b>Frame step:</b> <kbd>←</kbd> / <kbd>→</kbd> (or <kbd>,</kbd> / <kbd>.</kbd>) for 1 frame, add <kbd>Shift</kbd> for 5.</li>
-        <li><b>Zoom:</b> <kbd>+</kbd> / <kbd>−</kbd> or the mouse wheel. Drag the zoomed picture to pan.</li>
-        <li><kbd>I</kbd> / <kbd>O</kbd> — mark the clip's in and out points.</li>
-        <li><kbd>Space</kbd> (or <kbd>K</kbd>) — play/pause all cameras together.</li>
-        <li>Use the telestration tools in the replay/player to draw on the picture. Drawings stay locked to the image as you zoom and pan.</li>
-      </ul>
-      <h3><span data-mn>Дэлгэцийн хоцролт (delay monitor)</span><span data-en>Delay monitor</span></h3>
-      <p data-mn>Тохиргооны <b>Дэлгэц хоцролт (сек)</b> талбарт секунд оруулна: <code>0</code> = live, <code>5</code> = таван секундын хоцролттой дүрс. Тохиргоо хадгалагдаж дараагийн session-д сэргээгдэнэ.</p>
-      <p data-en>Enter seconds in the <b>Display delay (sec)</b> setting: <code>0</code> = live, <code>5</code> = picture delayed by five seconds. The setting is saved for the next session.</p>
-      <p data-mn>Хоцролт идэвхтэй үед iPad дээрх дүрс ч мөн адил хоцролттой явна.</p>
-      <p data-en>While the delay is on, the iPad shows the same delayed picture.</p>
+      <h3><span data-mn>Дэлгэцийн хоцролт (delay monitor)</span><span data-en>Display delay (delay monitor)</span></h3>
+      <p data-mn><b>Тохиргоо → Анхааруулга ба удирдлага → Дэлгэц хоцролт (сек)</b>-д секунд оруулна эсвэл <b>Off / 3s / 5s / 10s</b> товчийг дарна: <code>0</code> = live, <code>5</code> = таван секундын хоцролттой дүрс. Тохиргоо хадгалагдаж, iPad дээрх дүрс ч мөн адил хоцролттой явна.</p>
+      <p data-en>Enter seconds in <b>Settings → Alerts &amp; control → Display delay (sec)</b> or press <b>Off / 3s / 5s / 10s</b>: <code>0</code> = live, <code>5</code> = picture delayed by five seconds. The setting is saved, and the iPad shows the same delayed picture.</p>
     </section>
 
+    <!-- ─────────────────────────────── 12 Library -->
     <section id="library">
-      <h2><span class="n">08</span><span data-mn>Library буюу хадгалсан бичлэгүүд</span><span data-en>Library: saved recordings</span></h2>
-      <p data-mn>Дээд талын бичлэгийн дүрс эсвэл <kbd>Ctrl</kbd>+<kbd>L</kbd> дарж Library-г нээнэ. Самбар нь <b>Recordings</b>, <b>Tags</b>, <b>Settings</b> гэсэн гурван tab-тай. <kbd>Esc</kbd> дарж хаана.</p>
-      <p data-en>Open the Library from the recordings icon at the top or with <kbd>Ctrl</kbd>+<kbd>L</kbd>. It has three tabs: <b>Recordings</b>, <b>Tags</b> and <b>Settings</b>. Press <kbd>Esc</kbd> to close.</p>
+      <h2><span class="n">12</span><span data-mn>Library буюу хадгалсан бичлэгүүд</span><span data-en>Library: saved recordings</span></h2>
+      <p data-mn>Дээд мөрний <b>Бичлэгүүд</b> товч эсвэл <kbd>Ctrl</kbd>+<kbd>L</kbd> дарж Library-г нээнэ. Самбар нь <b>Бичлэг</b>, <b>Тэмдэг</b>, <b>Тохиргоо</b> гэсэн гурван tab-тай. <kbd>Esc</kbd> дарж хаана.</p>
+      <p data-en>Open the Library with <b>Recordings</b> in the top bar or <kbd>Ctrl</kbd>+<kbd>L</kbd>. It has three tabs: <b>Recordings</b>, <b>Tags</b> and <b>Settings</b>. Press <kbd>Esc</kbd> to close.</p>
       <figure>
-        <img src="assets/help/mn/04-library.png" data-i18n-src="assets/help/{lang}/04-library.png" alt="Recordings library" loading="lazy" />
-        <figcaption><span data-mn>Library: хайлт, <b>Нээх</b> (хавтас нээх), бичлэг бүрийн camera, огноо, хэмжээ. Tag-тай бичлэг дээр tag-ийн тэмдэг гарна.</span><span data-en>Library: search, <b>Open</b> (show folder), and each recording’s camera, date and size. Recordings with tags show a tag icon.</span></figcaption>
+        <img src="assets/help/mn/04-library.png" data-i18n-src="assets/help/{lang}/04-library.png" alt="Recordings library" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Library: хайлт, <b>Нээх</b> (файлаас нээх), бичлэг бүрийн камер, огноо, хэмжээ. Tag-тай бичлэг дээр tag-ийн тэмдэг гарна.</span><span data-en>Library: search, <b>Open</b> (open from file), and each recording’s camera, date and size. Recordings with tags show a tag icon.</span></figcaption>
       </figure>
-      <ul data-mn>
-        <li>Бичлэг дээр давхар товшиж player-ээр нээнэ.</li>
-        <li><b>Rename</b> — нэр өөрчилнө. <b>Preview</b> — хурдан үзнэ.</li>
-        <li><b>Lock / Unlock</b> — санамсаргүй устгалтаас хамгаална.</li>
-        <li>Checkbox сонгож олон бичлэгийг зэрэг устгана. Устгахаас өмнө Lock төлөв болон сонголтоо шалга.</li>
+      <ul>
+        <li data-mn>Нэг бичлэгийн бүх камер (CAM 1, CAM 2…) огноо, цаг бүхий нэг гарчиг дор бүлэглэгдэнэ.</li>
+        <li data-en>All cameras of one session (CAM 1, CAM 2…) are grouped under one date-and-time header.</li>
+        <li data-mn>Бичлэг дээр давхар товшиж player-ээр нээнэ. Нэр дээр нь давхар товшвол нэр өөрчилнө.</li>
+        <li data-en>Double-click a recording to open it in the player. Double-click its name to rename it.</li>
+        <li data-mn>Хулганы баруун товчоор: <b>Үзэх</b>, <b>Нэр өөрчлөх</b>, <b>MP4 экспорт</b>, <b>Түгжих</b>, <b>Фолдер нээх</b>, <b>Устгах</b>.</li>
+        <li data-en>Right-click for: <b>Preview</b>, <b>Rename</b>, <b>Export MP4</b>, <b>Lock</b>, <b>Show in folder</b>, <b>Delete</b>.</li>
+        <li data-mn><b>Түгжих / Түгжээ тайлах</b> — санамсаргүй устгалтаас хамгаална.</li>
+        <li data-en><b>Lock / Unlock</b> protects a recording from accidental deletion.</li>
+        <li data-mn>Checkbox сонгож олон бичлэгийг зэрэг устгана, эсвэл <b>Тайлан</b> — сонгосон бичлэгүүдийн нийлбэр tag тайлан.</li>
+        <li data-en>Tick checkboxes to delete several at once, or <b>Report</b> for a combined tag report of the selected recordings.</li>
       </ul>
-      <ul data-en>
-        <li>Double-click a recording to open it in the player.</li>
-        <li><b>Rename</b> to change the name; <b>Preview</b> for a quick look.</li>
-        <li><b>Lock / Unlock</b> protects a recording from accidental deletion.</li>
-        <li>Tick checkboxes to delete several at once. Check lock state and your selection before deleting.</li>
-      </ul>
-      <p data-mn>Бичлэг болон tag metadata (sidecar) нь дараах хавтсанд хадгалагдана:</p>
-      <p data-en>Recordings and their tag metadata (sidecar files) are stored in:</p>
-      <pre>%USERPROFILE%\Videos\NeuroReplay\</pre>
+      <h3><span data-mn>Гадны файл нээх</span><span data-en>Open an outside file</span></h3>
+      <p data-mn><b>Нээх</b> товчоор өөр газраас авсан видеог (<code>.mp4</code> / <code>.webm</code>) эсвэл JPG/PNG зургийн дарааллыг (хавтас + FPS) нээж, NeuroReplay-ийн player, Analyze-аар шинжилнэ.</p>
+      <p data-en>With <b>Open</b> you can load a video from elsewhere (<code>.mp4</code> / <code>.webm</code>) or a JPG/PNG image sequence (folder + FPS) and review it in the NeuroReplay player and Analyze.</p>
     </section>
 
-    <section id="analyze">
-      <h2><span class="n">09</span><span data-mn>Analyze: техник, оноо ба AI</span><span data-en>Analyze: techniques, score and AI</span></h2>
-      <p data-mn>Library-ээс бичлэгээ нээгээд дээд мөрний <b>ANALYZE</b> товчийг дарахад шинжилгээний самбар нээгдэнэ (Analyze лиценз шаардлагатай).</p>
-      <p data-en>Open a recording from the Library and press <b>ANALYZE</b> in the top bar to open the analysis panel (requires an Analyze license).</p>
+    <!-- ─────────────────────────────── 13 Export -->
+    <section id="export">
+      <h2><span class="n">13</span><span data-mn>Бичлэгээ MP4 болгох, export</span><span data-en>Turning recordings into MP4, and export</span></h2>
+      <div class="note tip">
+        <p data-mn><b>Товчхондоо:</b> 1.1 хувилбараас эхлэн ихэнх компьютер дээр бичлэг аль хэдийн <code>.mp4</code> (H.264) байдлаар хадгалагдана — нэмэлт программ хэрэггүй. Хуучин <code>.webm</code> бичлэгийг эсвэл хэн нэгэнд илгээх файлыг <b>MP4 экспорт</b>-оор MP4 болгоно.</p>
+        <p data-en><b>In short:</b> since version 1.1 recordings are already saved as <code>.mp4</code> (H.264) on most computers — no extra software needed. To turn an older <code>.webm</code> recording, or a file you want to send, into MP4 use <b>Export MP4</b>.</p>
+      </div>
+      <h3><span data-mn>Программ доторх MP4 экспорт (санал болгох)</span><span data-en>Built-in Export MP4 (recommended)</span></h3>
+      <ol>
+        <li data-mn><b>Бичлэгүүд</b> (<kbd>Ctrl</kbd>+<kbd>L</kbd>)-ийг нээнэ.</li>
+        <li data-en>Open <b>Recordings</b> (<kbd>Ctrl</kbd>+<kbd>L</kbd>).</li>
+        <li data-mn>Бичлэг дээр хулганы баруун товч дарж <b>MP4 экспорт</b>-ыг сонгоно (эсвэл бичлэгийг нээгээд player-ийн <b>MP4 экспорт</b> товч).</li>
+        <li data-en>Right-click the recording and choose <b>Export MP4</b> (or open it and use <b>Export MP4</b> in the player).</li>
+        <li data-mn>Файлын нэр, хадгалах газраа сонгоно — анхдагчаар <b>Downloads</b> хавтас.</li>
+        <li data-en>Pick a file name and location — <b>Downloads</b> by default.</li>
+        <li data-mn>Явц нь <code>Export (45%)</code> гэж харагдана. Дуустал программыг хааж, эх файлыг устгаж болохгүй.</li>
+        <li data-en>Progress shows as <code>Export (45%)</code>. Don’t close the app or delete the source until it finishes.</li>
+      </ol>
       <figure>
-        <img src="assets/help/mn/05-analyze.png" data-i18n-src="assets/help/{lang}/05-analyze.png" alt="Analyze panel with tags, score and position time" loading="lazy" />
+        <img src="assets/help/mn/13-export-mp4.png" data-i18n-src="assets/help/{lang}/13-export-mp4.png" alt="Right-click menu with Export MP4" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Бичлэг дээр хулганы баруун товч: <b>MP4 экспорт</b>.</span><span data-en>Right-click a recording: <b>Export MP4</b>.</span></figcaption>
+      </figure>
+      <ul>
+        <li data-mn>Бичлэг H.264 бол export шууд хуулна (хэдхэн секунд). VP8/VP9 <code>.webm</code> бол H.264 рүү дахин кодолно (“хаана ч тоглогдохоор H.264 болгосон”) — удаан боловч Windows, Mac, утас, YouTube, Facebook-т шууд нээгдэнэ.</li>
+        <li data-en>An H.264 recording is copied straight across (seconds). A VP8/VP9 <code>.webm</code> is re-encoded to H.264 (“re-encoded to H.264 so it plays anywhere”) — slower, but it opens on Windows, Mac, phones, YouTube and Facebook.</li>
+        <li data-mn>MP4 хөрвүүлэлтэд программд суулгагдсан <b>FFmpeg</b> ашиглагддаг — тусдаа юм суулгах шаардлагагүй.</li>
+        <li data-en>The conversion uses the <b>FFmpeg</b> built into the app — nothing else to install.</li>
+      </ul>
+      <h3><span data-mn>Клип, highlight, slow-motion</span><span data-en>Clips, highlights and slow motion</span></h3>
+      <ul>
+        <li data-mn><b>Клип:</b> player-т <kbd>I</kbd> / <kbd>O</kbd>-оор эхлэл, төгсгөл тэмдэглээд хадгална; Analyze-ийн жагсаалтад tag бүрийн 🎬 товчоор тухайн агшныг клип болгоно.</li>
+        <li data-en><b>Clip:</b> mark in and out with <kbd>I</kbd> / <kbd>O</kbd> in the player and save; in Analyze, a tag’s 🎬 button saves that moment as a clip.</li>
+        <li data-mn><b>Highlight:</b> Analyze-ийн <b>Highlight</b> товч бүх tag-тай агшнуудыг нэг MP4 болгоно.</li>
+        <li data-en><b>Highlight:</b> the <b>Highlight</b> button in Analyze joins every tagged moment into one MP4.</li>
+        <li data-mn><b>Гөлгөр slow-motion:</b> <b>Тохиргоо → Analyze хэрэгсэл → Гөлгөр slow-mo экспорт</b> асаалттай бол удаашруулсан клипийг завсрын кадр нэмж гөлгөр болгоно (удаан боловсруулна).</li>
+        <li data-en><b>Smooth slow motion:</b> with <b>Settings → Analyze tools → Smooth slow-mo export</b> on, slowed clips get in-between frames for smooth motion (takes longer).</li>
+        <li data-mn>Tag-ийн жагсаалтыг <b>Файл → Tag тайлан татах (CSV / HTML)</b>-ээр Excel эсвэл хөтөч дээр нээх тайлан болгоно.</li>
+        <li data-en>Export the tag list with <b>File → Export Tags (CSV / HTML)</b> to open it in Excel or a browser.</li>
+      </ul>
+      <h3><span data-mn>Программгүй компьютер дээр хөрвүүлэх бол</span><span data-en>Converting on a computer without NeuroReplay</span></h3>
+      <p data-mn>Ихэнхдээ шаардлагагүй, гэхдээ <code>.webm</code> файлыг NeuroReplay-гүй газар MP4 болгох бол үнэгүй хэрэгслүүд:</p>
+      <p data-en>Usually not needed, but to turn a <code>.webm</code> into MP4 somewhere without NeuroReplay, these free tools work:</p>
+      <ul>
+        <li data-mn><b>HandBrake</b> (handbrake.fr) — файлаа нээгээд <b>Preset: Fast 1080p30</b>, <b>Format: MP4</b> → <b>Start Encode</b>.</li>
+        <li data-en><b>HandBrake</b> (handbrake.fr) — open the file, <b>Preset: Fast 1080p30</b>, <b>Format: MP4</b> → <b>Start Encode</b>.</li>
+        <li data-mn><b>VLC</b> — <b>Media → Convert / Save</b> → файлаа нэмэх → <b>Profile: Video – H.264 + MP3 (MP4)</b> → <b>Start</b>.</li>
+        <li data-en><b>VLC</b> — <b>Media → Convert / Save</b> → add the file → <b>Profile: Video – H.264 + MP3 (MP4)</b> → <b>Start</b>.</li>
+        <li data-mn><b>FFmpeg</b> (тушаалын мөр):</li>
+        <li data-en><b>FFmpeg</b> (command line):</li>
+      </ul>
+<pre>ffmpeg -i CAM1.webm -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac CAM1.mp4</pre>
+      <p data-mn>Export амжилтгүй бол эх файл байгаа эсэх, хадгалах хавтасны эрх, дискний сул зайг шалгана.</p>
+      <p data-en>If an export fails, check that the source file still exists, that you can write to the output folder, and that there is free disk space.</p>
+    </section>
+
+    <!-- ─────────────────────────────── 14 Analyze -->
+    <section id="analyze">
+      <h2><span class="n">14</span><span data-mn>Analyze: техник, оноо ба AI</span><span data-en>Analyze: techniques, score and AI</span></h2>
+      <p data-mn>Library-ээс бичлэгээ нээгээд дээд мөрний <b>ANALYZE</b> товчийг дарахад шинжилгээний самбар нээгдэнэ (Analyze лиценз шаардлагатай; товчийг <b>Тохиргоо → Analyze хэрэгсэл → Analyze товч харуулах</b>-аар нууж болно).</p>
+      <p data-en>Open a recording from the Library and press <b>ANALYZE</b> in the top bar to open the analysis panel (requires an Analyze license; hide the button with <b>Settings → Analyze tools → Show Analyze button</b>).</p>
+      <figure>
+        <img src="assets/help/mn/05-analyze.png" data-i18n-src="assets/help/{lang}/05-analyze.png" alt="Analyze panel with tags, score and position time" width="1264" height="755" loading="lazy" />
         <figcaption><span data-mn>Analyze: техникийн товчнууд, оноо ба тоо, momentum график, байрлалын цаг, AI хэсэг; tag-ууд доор timeline дээр харагдана.</span><span data-en>Analyze: technique buttons, score and counts, momentum graph, position time and the AI section; tags appear on the timeline below.</span></figcaption>
       </figure>
-      <ul data-mn>
-        <li><b>Техник:</b> эхлээд <b>Миний / Өрсөлдөгч</b> талаа сонгоод техникийн товч (эсвэл <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>) дарна. Тухайн агшинд tag нэмэгдэж, оноо автоматаар бодогдоно.</li>
-        <li><b>Жагсаалт:</b> tag бүрийн <b>Амжилттай / Амжилтгүй</b> төлөвийг сольж, талыг өөрчилж, клип хадгалж, устгана. Мөр дээр дарвал тэр агшин руу очно.</li>
-        <li><b>Байрлалын цаг:</b> байрлалын товч дарахад таймер эхэлж, дахин дарахад зогсоно — хэн хэдэн секунд давамгайлсныг тоолно.</li>
-        <li><b>Loop:</b> <kbd>L</kbd> дарахад ойрын tag-ийг (эсвэл ±3 секундыг) давтан тоглуулна. <kbd>[</kbd> / <kbd>]</kbd> — loop-ийн эхлэл / төгсгөл. Дээд мөрний шар товч loop-ийг хаана.</li>
-        <li><b>Харьцуулах:</b> <b>ХАРЬЦУУЛАХ</b> дарахад хоёр дахь дэлгэц нээгдэж, өөр агшин эсвэл өөр camera-ийн бичлэгийг зэрэгцүүлж үзнэ.</li>
-        <li><b>Export:</b> <b>CSV</b> — бүх tag ба байрлал, <b>Highlight</b> — бүх tag-ийн агшнуудыг нэг MP4 болгоно.</li>
-      </ul>
-      <ul data-en>
-        <li><b>Techniques:</b> choose the side (<b>Mine / Opponent</b>), then press a technique button (or <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>). A tag is added at that moment and the score is counted for you.</li>
-        <li><b>List:</b> switch each tag between <b>Landed / Failed</b>, change its side, save a clip or delete it. Click a row to jump to that moment.</li>
-        <li><b>Position time:</b> press a position button to start its timer and press it again to stop — it adds up how long each side held it.</li>
-        <li><b>Loop:</b> press <kbd>L</kbd> to replay the nearest tag (or ±3 seconds) over and over. <kbd>[</kbd> / <kbd>]</kbd> set the loop start / end. The yellow chip in the top bar clears it.</li>
-        <li><b>Compare:</b> press <b>COMPARE</b> to open a second pane and watch another moment, or another camera’s recording, side by side.</li>
-        <li><b>Export:</b> <b>CSV</b> saves every tag and position; <b>Highlight</b> joins every tagged moment into one MP4.</li>
+      <ul>
+        <li data-mn><b>Техник:</b> эхлээд <b>Миний / Өрсөлдөгч</b> талаа сонгоод техникийн товч (эсвэл <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>) дарна. Тухайн агшинд tag нэмэгдэж, оноо автоматаар бодогдоно. Техникүүд ба оноог <b>Тохиргоо → Analyze хэрэгсэл → Техникүүд</b>-д <code>Throw = 4</code> хэлбэрээр бичнэ (12 хүртэл).</li>
+        <li data-en><b>Techniques:</b> choose the side (<b>Mine / Opponent</b>), then press a technique button (or <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>). A tag is added at that moment and the score is counted for you. Set techniques and points in <b>Settings → Analyze tools → Techniques</b> as <code>Throw = 4</code> (up to 12).</li>
+        <li data-mn><b>Жагсаалт:</b> tag бүрийн <b>Амжилттай / Амжилтгүй</b> төлөвийг сольж, талыг өөрчилж, клип хадгалж, устгана. Мөр дээр дарвал тэр агшин руу очно. Устгасныг <b>Буцаах</b>-аар сэргээнэ.</li>
+        <li data-en><b>List:</b> switch each tag between <b>Landed / Failed</b>, change its side, save a clip or delete it. Click a row to jump to that moment. <b>Undo</b> brings back a deleted tag.</li>
+        <li data-mn><b>Байрлалын цаг:</b> байрлалын товч дарахад таймер эхэлж, дахин дарахад зогсоно — хэн хэдэн секунд давамгайлсныг тоолно (8 хүртэл байрлал).</li>
+        <li data-en><b>Position time:</b> press a position button to start its timer and press it again to stop — it adds up how long each side held it (up to 8 positions).</li>
+        <li data-mn><b>Loop:</b> <kbd>L</kbd> дарахад ойрын tag-ийг (эсвэл ±3 секундыг) давтан тоглуулна. <kbd>[</kbd> / <kbd>]</kbd> — loop-ийн эхлэл / төгсгөл. Дээд мөрний шар товч loop-ийг хаана.</li>
+        <li data-en><b>Loop:</b> press <kbd>L</kbd> to replay the nearest tag (or ±3 seconds) over and over. <kbd>[</kbd> / <kbd>]</kbd> set the loop start / end. The yellow chip in the top bar clears it.</li>
+        <li data-mn><b>Харьцуулах:</b> <b>ХАРЬЦУУЛАХ</b> дарахад хоёр дахь дэлгэц нээгдэж, өөр агшин эсвэл өөр камерын бичлэгийг зэрэгцүүлж үзнэ.</li>
+        <li data-en><b>Compare:</b> press <b>COMPARE</b> to open a second pane and watch another moment, or another camera’s recording, side by side.</li>
+        <li data-mn><b>Хэмжилт ба зураг:</b> өнцөг, зайг хэмжиж, дүрс дээр зурна (<b>Тохиргоо → Analyze хэрэгсэл</b>-ээс асаана/унтраана). <b>Нам хурд</b> 0.1× / 0.15× хүртэл удаашруулна.</li>
+        <li data-en><b>Measure and draw:</b> measure angles and distances and draw on the picture (switch on/off in <b>Settings → Analyze tools</b>). <b>Low speeds</b> slow down to 0.1× / 0.15×.</li>
+        <li data-mn><b>Export:</b> <b>CSV</b> — бүх tag ба байрлал, <b>Highlight</b> — бүх tag-ийн агшнуудыг нэг MP4 болгоно.</li>
+        <li data-en><b>Export:</b> <b>CSV</b> saves every tag and position; <b>Highlight</b> joins every tagged moment into one MP4.</li>
       </ul>
       <h3><span data-mn>Шүүгчийн дохио (AI)</span><span data-en>Referee signals (AI)</span></h3>
-      <p data-mn>Спортоо сонгоод <b>Бичлэгийг шалгах</b> дарахад AI бичлэгээс шүүгчийн оноо заасан дохиог хайж, санал болгосон tag-уудыг жагсаана. Санал бүрийг ✓ дарж батлах эсвэл ✕ дарж хасна — батлаагүй зүйл tag болохгүй.</p>
-      <p data-en>Choose the sport and press <b>Scan recording</b>: the AI looks for the referee’s scoring signals and lists suggested tags. Confirm each with ✓ or drop it with ✕ — nothing becomes a tag until you confirm it.</p>
+      <p data-mn>Спортоо (Judo, Wrestling, BJJ, Sambo) сонгоод <b>Бичлэгийг шалгах</b> дарахад AI бичлэгээс шүүгчийн оноо заасан дохиог (Ippon, Waza-ari, оноо…) хайж, санал болгосон tag-уудыг жагсаана. Санал бүрийг ✓ дарж батлах эсвэл ✕ дарж хасна — батлаагүй зүйл tag болохгүй. Шүүгч кадрт том, тод байх тусам сайн танина.</p>
+      <p data-en>Choose the sport (Judo, Wrestling, BJJ, Sambo) and press <b>Scan recording</b>: the AI looks for the referee’s scoring signals (Ippon, Waza-ari, points…) and lists suggested tags. Confirm each with ✓ or drop it with ✕ — nothing becomes a tag until you confirm it. The bigger and clearer the referee is in frame, the better it reads.</p>
       <p data-mn><b>Pose</b> идэвхжүүлбэл тамирчдын биеийн байрлалыг дүрс дээр зурна. AI бүхэлдээ компьютер дээр ажилладаг — бичлэг интернетээр явахгүй.</p>
       <p data-en>Turn on <b>Pose</b> to draw the athletes’ body positions on the picture. The AI runs entirely on the computer — no video is sent anywhere.</p>
     </section>
 
+    <!-- ─────────────────────────────── 15 iPad -->
     <section id="tablet">
-      <h2><span class="n">10</span><span data-mn>iPad — ерөнхий шүүгчийн дэлгэц</span><span data-en>iPad — the head referee’s screen</span></h2>
+      <h2><span class="n">15</span><span data-mn>iPad — ерөнхий шүүгчийн дэлгэц</span><span data-en>iPad — the head referee’s screen</span></h2>
       <p data-mn>Ерөнхий шүүгч iPad эсвэл утсан дээрээ live болон replay-г тусдаа үзнэ. Тэнд хийсэн replay нь компьютер дээрх операторуудын дэлгэцэд нөлөөлөхгүй.</p>
       <p data-en>The head referee watches live and replay on an iPad or phone. Replays there never affect the operators’ screen on the computer.</p>
-      <ol data-mn>
-        <li><b>Тохиргоо → Анхааруулга ба удирдлага</b> хэсэгт <b>iPad / утаснаас удирдах</b>-ыг асаана.</li>
-        <li>iPad болон компьютер <b>нэг Wi-Fi</b>-д холбогдсон байна. Windows дээр тэр сүлжээг <b>Private</b> болгоно.</li>
-        <li>Тохиргоонд харагдах хаягийг iPad-ын Safari-д нээж, PIN-ээ оруулна.</li>
-        <li><b>Хоёр PIN</b> бий: <b>удирдах PIN</b>-ээр орсон iPad REC эхлүүлж зогсоож, TAG тавьж чадна; <b>зөвхөн үзэх PIN</b>-ээр орсон iPad зөвхөн live ба replay үзнэ. iPad бүр өөрийн replay-тэй — нэг нь ухраахад нөгөөд нөлөөлөхгүй.</li>
-      </ol>
-      <ol data-en>
-        <li>Turn on <b>Control from iPad / phone</b> in <b>Settings → Alerts &amp; control</b>.</li>
-        <li>The iPad and the computer must be on the <b>same Wi-Fi</b>. In Windows, set that network to <b>Private</b>.</li>
-        <li>Open the address shown in Settings in Safari on the iPad and enter the PIN.</li>
-        <li>There are <b>two PINs</b>: an iPad signed in with the <b>control PIN</b> can also start / stop recording and add tags; one signed in with the <b>view-only PIN</b> only watches live and replay. Every iPad has its own replay — one going back never moves another.</li>
+      <ol>
+        <li data-mn><b>Тохиргоо → Анхааруулга ба удирдлага</b> хэсэгт <b>iPad / утаснаас удирдах</b>-ыг асаана.</li>
+        <li data-en>Turn on <b>Control from iPad / phone</b> in <b>Settings → Alerts &amp; control</b>.</li>
+        <li data-mn>iPad болон компьютер <b>нэг Wi-Fi</b>-д холбогдсон байна. Windows дээр тэр сүлжээг <b>Private</b> болгоно.</li>
+        <li data-en>The iPad and the computer must be on the <b>same Wi-Fi</b>. In Windows, set that network to <b>Private</b>.</li>
+        <li data-mn>Тохиргоонд харагдах хаягийг iPad-ын Safari-д нээж, PIN-ээ оруулна.</li>
+        <li data-en>Open the address shown in Settings in Safari on the iPad and enter the PIN.</li>
+        <li data-mn><b>Хоёр PIN</b> бий: <b>удирдах PIN</b>-ээр орсон iPad REC эхлүүлж зогсоож, TAG тавьж чадна; <b>зөвхөн үзэх PIN</b>-ээр орсон iPad зөвхөн үзнэ. <b>Шинэ PIN үүсгэх</b> товч хуучин PIN-үүдийг хүчингүй болгоно.</li>
+        <li data-en>There are <b>two PINs</b>: an iPad signed in with the <b>control PIN</b> can also start / stop recording and add tags; one signed in with the <b>view-only PIN</b> only watches. <b>New PINs</b> makes the old ones stop working.</li>
       </ol>
       <figure>
-        <img src="assets/help/mn/06-settings.png" data-i18n-src="assets/help/{lang}/06-settings.png" alt="Settings with the iPad address and PIN" loading="lazy" />
+        <img src="assets/help/mn/06-settings.png" data-i18n-src="assets/help/{lang}/06-settings.png" alt="Settings with the iPad address and PIN" width="1264" height="755" loading="lazy" />
         <figcaption><span data-mn>Тохиргоо: iPad-ын хаяг ба PIN (зураг дээрх нь жишээ), дэлгэцийн хоцролт.</span><span data-en>Settings: the iPad address and PIN (example values shown) and the display delay.</span></figcaption>
       </figure>
-      <figure>
-        <img src="assets/help/mn/07-tablet-live.png" data-i18n-src="assets/help/{lang}/07-tablet-live.png" alt="iPad showing live video" loading="lazy" />
-        <figcaption><span data-mn>iPad, live: компьютертэй ижил хоцролттой явна (жишээ нь REC үед 5 секунд).</span><span data-en>iPad, live: the same delay as the computer (for example 5 seconds while recording).</span></figcaption>
-      </figure>
-      <figure>
-        <img src="assets/help/mn/08-tablet-replay.png" data-i18n-src="assets/help/{lang}/08-tablet-replay.png" alt="iPad after dragging back on the timeline" loading="lazy" />
-        <figcaption><span data-mn>iPad, replay: timeline-ийг чирж ~10 секунд ухарсан. Ногоон товч live руу буцаана.</span><span data-en>iPad, replay: dragged about 10 seconds back on the timeline. The green button returns to live.</span></figcaption>
-      </figure>
-      <ul data-mn>
-        <li><b>Ухраах:</b> видеоны доорх timeline-ийг чирнэ, эсвэл <b>−5s</b> / <b>+5s</b>, кадраар алхах, ⏸ товчийг ашиглана.</li>
-        <li><b>Удаашруулах:</b> 0.25× / 0.5× / 1×. ◀ — буцааж тоглуулна.</li>
-        <li><b>Томруулах:</b> хоёр хуруугаар pinch хийх эсвэл хоёр товшино. Баруун дээд булангийн ✕ — буцаана.</li>
-        <li><b>Camera:</b> доорх товчоор camera солино. <b>АВТО</b> — эхний асаалттай camera.</li>
-        <li><b>Tag:</b> баруун талын жагсаалтаас tag дарвал тухайн агшин руу очно.</li>
-        <li><b>LIVE</b> дарах эсвэл тоглуулж байгаад live-д гүйцэхэд автоматаар live руу буцна.</li>
-      </ul>
-      <ul data-en>
-        <li><b>Going back:</b> drag the timeline under the video, or use <b>−5s</b> / <b>+5s</b>, frame steps and ⏸.</li>
-        <li><b>Slow motion:</b> 0.25× / 0.5× / 1×. ◀ plays backwards.</li>
-        <li><b>Zoom:</b> pinch with two fingers or double-tap. The ✕ in the top-right corner resets it.</li>
-        <li><b>Camera:</b> switch cameras with the buttons below. <b>AUTO</b> is the first running camera.</li>
-        <li><b>Tags:</b> tap a tag in the list on the right to jump to that moment.</li>
-        <li>Press <b>LIVE</b>, or play until you catch up, to return to live.</li>
+      <div class="figs">
+        <figure>
+          <img src="assets/help/mn/07-tablet-live.png" data-i18n-src="assets/help/{lang}/07-tablet-live.png" alt="iPad showing live video" loading="lazy" />
+          <figcaption><span data-mn>iPad, live: компьютертэй ижил хоцролттой явна.</span><span data-en>iPad, live: the same delay as the computer.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/help/mn/08-tablet-replay.png" data-i18n-src="assets/help/{lang}/08-tablet-replay.png" alt="iPad after dragging back on the timeline" loading="lazy" />
+          <figcaption><span data-mn>iPad, replay: timeline-ийг чирж ухарсан. Ногоон товч live руу буцаана.</span><span data-en>iPad, replay: dragged back on the timeline. The green button returns to live.</span></figcaption>
+        </figure>
+      </div>
+      <ul>
+        <li data-mn><b>Ухраах:</b> видеоны доорх timeline-ийг чирнэ, эсвэл <b>−5s</b> / <b>+5s</b>, кадраар алхах, ⏸ товчийг ашиглана.</li>
+        <li data-en><b>Going back:</b> drag the timeline under the video, or use <b>−5s</b> / <b>+5s</b>, frame steps and ⏸.</li>
+        <li data-mn><b>Удаашруулах:</b> 0.25× / 0.5× / 1×. ◀ — буцааж тоглуулна.</li>
+        <li data-en><b>Slow motion:</b> 0.25× / 0.5× / 1×. ◀ plays backwards.</li>
+        <li data-mn><b>Fullscreen</b> <span class="new">1.1</span>: видео дэлгэц дүүргэж, timeline, хурд, кадраар алхах, LIVE дээр нь гарна; тоглож байхад товчнууд нуугдана.</li>
+        <li data-en><b>Fullscreen</b> <span class="new">1.1</span>: the video fills the screen with the timeline, speeds, frame steps and LIVE over it; the controls fade while it plays.</li>
+        <li data-mn><b>Зурах</b> <span class="new">1.1</span>: гараар, шугам, сум, тойрог, тэгш өнцөгт, өнцөг хэмжигч (градусаар).</li>
+        <li data-en><b>Drawing</b> <span class="new">1.1</span>: pen, line, arrow, circle, rectangle and an angle tool that measures degrees.</li>
+        <li data-mn><b>Томруулах:</b> хоёр хуруугаар pinch хийх эсвэл хоёр товшино. Баруун дээд булангийн ✕ — буцаана.</li>
+        <li data-en><b>Zoom:</b> pinch with two fingers or double-tap. The ✕ in the top-right corner resets it.</li>
+        <li data-mn><b>Камер:</b> доорх товчоор камер солино. <b>АВТО</b> — эхний асаалттай камер.</li>
+        <li data-en><b>Camera:</b> switch cameras with the buttons below. <b>AUTO</b> is the first running camera.</li>
+        <li data-mn><b>Tag ба Бичлэгүүд:</b> баруун талын жагсаалтаас tag дарвал тухайн агшин руу очно; <b>Бичлэгүүд</b>-ээс хадгалсан бичлэгийг сонгож үзнэ.</li>
+        <li data-en><b>Tags and Recordings:</b> tap a tag in the list on the right to jump to that moment; pick a saved recording from <b>Recordings</b> to watch it.</li>
+        <li data-mn>Хоцролттой REC эхлэхэд countdown iPad дээр ч гарна. <b>LIVE</b> дарах эсвэл live-д гүйцэхэд автоматаар live руу буцна.</li>
+        <li data-en>The delay countdown shows on the iPad when recording starts with a display delay. Press <b>LIVE</b>, or play until you catch up, to return to live.</li>
+        <li data-mn>iPad бүр өөрийн replay-тэй (4 хүртэл, сул компьютерт 2).</li>
+        <li data-en>Every iPad has its own replay (up to 4 tablets, 2 on a weak computer).</li>
       </ul>
     </section>
 
-    <section id="export">
-      <h2><span class="n">11</span><span data-mn>Export ба highlight</span><span data-en>Export and highlights</span></h2>
-      <ol data-mn>
-        <li>Library-ээс бичлэгээ сонгоно.</li>
-        <li>Player дотор эхлэх, дуусах хугацааг тохируулна.</li>
-        <li><b>Export MP4</b> (эсвэл highlight export) сонгоно — <code>.webm</code> бичлэг <code>.mp4</code> болно.</li>
-        <li>Файлын нэр, байршлыг сонгоно.</li>
-        <li>Export дуустал эх файлыг устгахгүй, программыг хаахгүй.</li>
-      </ol>
-      <ol data-en>
-        <li>Select a recording in the Library.</li>
-        <li>Set the start and end time in the player.</li>
-        <li>Choose <b>Export MP4</b> (or highlight export) — the <code>.webm</code> recording becomes an <code>.mp4</code>.</li>
-        <li>Pick a file name and location.</li>
-        <li>Don't delete the source file or close the app until the export finishes.</li>
-      </ol>
-      <p data-mn>Export амжилтгүй бол эх <code>.webm</code> файл байгаа эсэх, хадгалах хавтасны эрх, дискний сул зайг шалгана.</p>
-      <p data-en>If an export fails, check that the source <code>.webm</code> still exists, that you can write to the output folder, and that there is free disk space.</p>
+    <!-- ─────────────────────────────── 16 Menus & settings -->
+    <section id="menus">
+      <h2><span class="n">16</span><span data-mn>Цэс ба тохиргоо — бүх боломж</span><span data-en>Menus and settings — every option</span></h2>
+      <h3><span data-mn>Цэсний мөр</span><span data-en>The menu bar</span></h3>
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th><span data-mn>Цэс</span><span data-en>Menu</span></th><th><span data-mn>Юу хийдэг вэ</span><span data-en>What it does</span></th></tr></thead>
+        <tbody>
+          <tr><td><span data-mn><b>Файл</b></span><span data-en><b>File</b></span></td><td><span data-mn><b>Tags нөөцлөх…</b> — tag файлуудыг (хүсвэл видеотой нь) өөр газар хуулна. <b>Tag тайлан татах (CSV / HTML)</b>. <b>Open Log File</b> — support-д илгээх log. <b>Quit</b>.</span><span data-en><b>Backup tags…</b> — copy the tag files (and the videos if you like) somewhere else. <b>Export Tags (CSV / HTML)</b>. <b>Open Log File</b> — the log to send to support. <b>Quit</b>.</span></td></tr>
+          <tr><td><span data-mn><b>Харах</b></span><span data-en><b>View</b></span></td><td><span data-mn><b>Камерийн тоо</b> 1/2/4/6/8 · <b>Бичлэгүүд</b> (<kbd>Ctrl</kbd>+<kbd>L</kbd>) · <b>Тэмдэг</b> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) · <b>Тохиргоо</b> (<kbd>Ctrl</kbd>+<kbd>,</kbd>) · <b>Харагдах байдал</b> (Цайвар / Харанхуй) · <b>Хэл</b> · <b>Гадаад дэлгэц</b> · <b>Fullscreen</b> (<kbd>F11</kbd>) · <b>Reload</b>.</span><span data-en><b>Camera Windows</b> 1/2/4/6/8 · <b>Open Library</b> (<kbd>Ctrl</kbd>+<kbd>L</kbd>) · <b>Open Tags</b> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) · <b>Open Settings</b> (<kbd>Ctrl</kbd>+<kbd>,</kbd>) · <b>Theme</b> (Light / Dark) · <b>Language</b> · <b>External Monitor</b> · <b>Fullscreen</b> (<kbd>F11</kbd>) · <b>Reload</b>.</span></td></tr>
+          <tr><td><span data-mn><b>License</b></span><span data-en><b>License</b></span></td><td><span data-mn><b>Одоогийн лиценз</b> — хугацаа, горим. <b>Лиценз устгах</b> — шинэ license оруулахын өмнө.</span><span data-en><b>View current license</b> — dates and modes. <b>Remove license</b> — before entering a new one.</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p data-mn>Mac дээр <kbd>Ctrl</kbd>-ийн оронд <kbd>⌘ Cmd</kbd> ашиглана.</p>
+      <p data-en>On a Mac use <kbd>⌘ Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+      <h3><span data-mn>Тохиргооны самбар (⚙ эсвэл <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span><span data-en>The Settings panel (⚙ or <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span></h3>
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th><span data-mn>Хэсэг</span><span data-en>Section</span></th><th><span data-mn>Тохиргоо</span><span data-en>Settings</span></th></tr></thead>
+        <tbody>
+          <tr><td>Replay</td><td><span data-mn>Автомат replay (хурд, давталт) · <b>Live timeline</b> · Replay буцах (сек) · Гараар тоглуулах хурд · Instant replay (санах ойд) ба хадгалах хугацаа.</span><span data-en>Auto replay (speed, plays) · <b>Live timeline</b> · Replay back (sec) · Manual playback speed · Instant replay buffer and how long it keeps.</span></td></tr>
+          <tr><td>TAG</td><td><span data-mn>TAG ашиглах · TAG ангилал (мөр бүрт нэг, 9 хүртэл) · Анхдагч.</span><span data-en>Use TAG · TAG categories (one per line, up to 9) · Default.</span></td></tr>
+          <tr><td><span data-mn>Анхааруулга ба удирдлага</span><span data-en>Alerts &amp; control</span></td><td><span data-mn>Камер тасрахад дуугаргах (Турших) · iPad / утаснаас удирдах (хаяг, хоёр PIN, Шинэ PIN үүсгэх) · Дэлгэц хоцролт (сек).</span><span data-en>Alarm sound when a camera fails (Test) · Control from iPad / phone (address, two PINs, New PINs) · Display delay (sec).</span></td></tr>
+          <tr><td><span data-mn>Analyze хэрэгсэл</span><span data-en>Analyze tools</span></td><td><span data-mn>Техникүүд ба оноо · Байрлалууд · Analyze товч харуулах · Зураах хэрэгсэл · Хэмжилт · Нам хурд · Гөлгөр slow-mo экспорт · Харьцуулах.</span><span data-en>Techniques and points · Positions · Show Analyze button · Drawing tools · Measurement · Low speeds · Smooth slow-mo export · Compare.</span></td></tr>
+          <tr><td><span data-mn>Хадгалалт</span><span data-en>Storage</span></td><td><span data-mn>Компьютерийн чадал (thread, RAM, hardware/software encoder) · Бичлэг хадгалах хавтас (Солих… / Анхдагч).</span><span data-en>Computer performance (threads, RAM, hardware/software encoder) · Recordings folder (Change… / Default).</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3><span data-mn>Гадаад дэлгэц (проектор, ТВ)</span><span data-en>External monitor (projector, TV)</span></h3>
+      <p data-mn>Хоёр дахь дэлгэц залгаад tile-ийн <b>⋯ → Энэ камерыг гадаад дэлгэц рүү гаргах</b>-ыг сонгоно, эсвэл <b>Харах → Гадаад дэлгэц</b>. Зөвхөн USB камер гаргах боломжтой (IP камер биш).</p>
+      <p data-en>Connect a second screen and choose <b>⋯ → Send this camera to the external monitor</b> on a tile, or <b>View → External Monitor</b>. Only USB cameras can be sent (not IP cameras).</p>
     </section>
 
+    <!-- ─────────────────────────────── 17 Keys -->
     <section id="keys">
-      <h2><span class="n">12</span><span data-mn>Гарын товчлуурууд</span><span data-en>Keyboard shortcuts</span></h2>
+      <h2><span class="n">17</span><span data-mn>Гарын товчлуурууд</span><span data-en>Keyboard shortcuts</span></h2>
+      <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th><span data-mn>Товч</span><span data-en>Key</span></th><th><span data-mn>Үйлдэл</span><span data-en>Action</span></th></tr></thead>
         <tbody>
-          <tr><td><kbd>R</kbd></td><td><span data-mn>Бүх асаалттай camera-г бичих / зогсоох</span><span data-en>Start / stop recording on all running cameras</span></td></tr>
-          <tr><td><kbd>T</kbd></td><td><span data-mn>Instant Replay нээх / хаах</span><span data-en>Open / close Instant Replay</span></td></tr>
-          <tr><td><kbd>Space</kbd></td><td><span data-mn>Live үед tag popup; Replay дотор бүх camera-г play/pause</span><span data-en>Live: tag popup. In Replay: play/pause all cameras</span></td></tr>
-          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td><span data-mn>Replay: 1 frame ухраах / урагшлуулах (<kbd>Shift</kbd> = 5 frame)</span><span data-en>Replay: step 1 frame back / forward (<kbd>Shift</kbd> = 5 frames)</span></td></tr>
+          <tr><td><kbd>R</kbd></td><td><span data-mn>Асаалттай бүх камерыг бичих / зогсоох</span><span data-en>Start / stop recording on all running cameras</span></td></tr>
+          <tr><td><kbd>T</kbd></td><td><span data-mn>Instant Replay (автомат slow-motion) нээх / хаах</span><span data-en>Open / close Instant Replay (automatic slow motion)</span></td></tr>
+          <tr><td><kbd>Space</kbd></td><td><span data-mn>Live үед tag цонх; Replay дотор бүх камерыг play/pause</span><span data-en>Live: tag window. In Replay: play/pause all cameras</span></td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td><span data-mn>Live үед <kbd>←</kbd>: зогсоож нэг кадр ухрах. Replay: 1 кадр ухраах / урагшлуулах (<kbd>Shift</kbd> = 5 кадр)</span><span data-en>Live, <kbd>←</kbd>: stop and step back one frame. Replay: step 1 frame back / forward (<kbd>Shift</kbd> = 5 frames)</span></td></tr>
+          <tr><td><kbd>Esc</kbd></td><td><span data-mn>Live timeline-аас live руу буцах; tag цонх, Library, player хаах</span><span data-en>Back to live from the live timeline; close the tag window, Library or player</span></td></tr>
           <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td><span data-mn>Instant Replay: хурд ихэсгэх / багасгах. Library player: zoom</span><span data-en>Instant Replay: speed up / down. Library player: zoom</span></td></tr>
           <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td><span data-mn>Replay хурд: 0.25× / 0.5× / 1× / 1.5× / 2×</span><span data-en>Replay speed: 0.25× / 0.5× / 1× / 1.5× / 2×</span></td></tr>
-          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td><span data-mn>Replay pane: zoom</span><span data-en>Replay pane: zoom</span></td></tr>
+          <tr><td><kbd>J</kbd></td><td><span data-mn>Replay: урвуу тоглуулах</span><span data-en>Replay: play in reverse</span></td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td><span data-mn>Replay: zoom</span><span data-en>Replay: zoom</span></td></tr>
           <tr><td><kbd>I</kbd> <kbd>O</kbd></td><td><span data-mn>Clip-ийн эхлэх / дуусах цэг</span><span data-en>Clip in / out point</span></td></tr>
-          <tr><td><kbd>Esc</kbd></td><td><span data-mn>Tag popup, Library самбар эсвэл Library player хаах</span><span data-en>Close the tag popup, Library drawer or Library player</span></td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd></td><td><span data-mn>Camera-ийн тоо (layout)</span><span data-en>Camera count (layout)</span></td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td><span data-mn>Library нээх</span><span data-en>Open the Library</span></td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span data-mn>Tags самбар нээх</span><span data-en>Open the Tags panel</span></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd></td><td><span data-mn>Камерын тоо (layout)</span><span data-en>Camera count (layout)</span></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td><span data-mn>Бичлэгүүд (Library) нээх</span><span data-en>Open Recordings (Library)</span></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><span data-mn>Тэмдэг (Tags) самбар нээх</span><span data-en>Open the Tags panel</span></td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td><span data-mn>Тохиргоо нээх</span><span data-en>Open Settings</span></td></tr>
+          <tr><td><kbd>F11</kbd></td><td><span data-mn>Бүтэн дэлгэц</span><span data-en>Fullscreen</span></td></tr>
           <tr><td><kbd>L</kbd></td><td><span data-mn>Analyze: loop асаах / унтраах</span><span data-en>Analyze: loop on / off</span></td></tr>
           <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td><span data-mn>Analyze: loop-ийн эхлэл / төгсгөл</span><span data-en>Analyze: loop start / end</span></td></tr>
           <tr><td><kbd>N</kbd> <kbd>P</kbd></td><td><span data-mn>Analyze: дараагийн / өмнөх tag</span><span data-en>Analyze: next / previous tag</span></td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>9</kbd> <kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd></td><td><span data-mn>Analyze: техникийн tag нэмэх</span><span data-en>Analyze: add a technique tag</span></td></tr>
         </tbody>
       </table>
-      <p data-mn>Камерын тоог дээд мөрний товчоор (эсвэл <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd>) сольж, цэсний <b>Language</b> хэсгээс Монгол, Англи, Орос, Узбек хэлийг сонгоно.</p>
-      <p data-en>Switch the camera grid with the buttons in the top bar (or <kbd>Ctrl</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>4</kbd>/<kbd>6</kbd>/<kbd>8</kbd>), and pick Mongolian, English, Russian or Uzbek from the <b>Language</b> menu.</p>
+      </div>
     </section>
 
+    <!-- ─────────────────────────────── 18 Troubleshooting -->
     <section id="trouble">
-      <h2><span class="n">13</span><span data-mn>Асуудал шийдвэрлэх</span><span data-en>Troubleshooting</span></h2>
+      <h2><span class="n">18</span><span data-mn>Асуудал шийдвэрлэх</span><span data-en>Troubleshooting</span></h2>
+      <h3><span data-mn>Камерын алдааг программ өөрөө тайлбарлана</span><span data-en>The app explains camera problems</span><span class="new">1.1.1</span></h3>
+      <p data-mn>Камер асахгүй, салсан эсвэл дүрс зогссон үед дээд талд улаан мөр гарч, tile дээр <b>шалтгаан</b> ба <b>засах арга</b> энгийн үгээр бичигдэнэ. <b>Дахин</b> — дахин холбох, <b>Дэлгэрэнгүй</b> — support-д илгээх техникийн мессеж, <b>Дууг хаах</b> — дуут дохиог зогсооно.</p>
+      <p data-en>When a camera won’t start, drops or freezes, a red bar appears at the top and the tile explains the <b>cause</b> and the <b>fix</b> in plain words. <b>Retry</b> reconnects, <b>Details</b> shows the technical message for support, <b>Mute alarm</b> stops the sound.</p>
+      <figure>
+        <img src="assets/help/mn/14-camera-fault.png" data-i18n-src="assets/help/{lang}/14-camera-fault.png" alt="A camera that won't start, with the cause and fix" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>CAM 2 асахгүй байна: өөр программ камер ашиглаж байна — Zoom, Teams, OBS зэргийг хаагаад <b>Дахин</b> дарна.</span><span data-en>CAM 2 won’t start: another program is using the camera — close Zoom, Teams, OBS and similar, then press <b>Retry</b>.</span></figcaption>
+      </figure>
+      <div class="tbl-wrap">
       <table class="tbl">
-        <thead><tr><th><span data-mn>Асуудал</span><span data-en>Problem</span></th><th><span data-mn>Шалгах зүйл</span><span data-en>What to check</span></th></tr></thead>
+        <thead><tr><th><span data-mn>Асуудал</span><span data-en>Problem</span></th><th><span data-mn>Шийдэл</span><span data-en>Fix</span></th></tr></thead>
         <tbody>
-          <tr><td><span data-mn>Camera харагдахгүй</span><span data-en>Camera not showing</span></td><td><span data-mn>Өөр программ camera ашиглаж байгаа эсэх, USB холболт, Windows camera permission.</span><span data-en>Another app using the camera, USB connection, Windows camera permission.</span></td></tr>
-          <tr><td><code>Camera error</code></td><td><span data-mn>Camera-г салгаж дахин холбоод программыг restart хийнэ.</span><span data-en>Unplug and reconnect the camera, then restart the app.</span></td></tr>
-          <tr><td><span data-mn>RTSP дүрс ирэхгүй</span><span data-en>No RTSP picture</span></td><td><span data-mn>Stream URL, IP address, сүлжээ, authentication.</span><span data-en>Stream URL, IP address, network, authentication.</span></td></tr>
-          <tr><td><span data-mn>Бичлэг хадгалагдахгүй</span><span data-en>Recording not saved</span></td><td><span data-mn><code>%USERPROFILE%\Videos\NeuroReplay\</code> хавтасны бичих эрх, дискний зай.</span><span data-en>Write permission on <code>%USERPROFILE%\Videos\NeuroReplay\</code>, free disk space.</span></td></tr>
-          <tr><td><span data-mn>Replay хоосон</span><span data-en>Replay is empty</span></td><td><span data-mn>Тухайн camera бичиж байсан эсэх, replay-ийн төлөв.</span><span data-en>Whether that camera was recording, and the replay state.</span></td></tr>
-          <tr><td><span data-mn>Export амжилтгүй</span><span data-en>Export failed</span></td><td><span data-mn>Эх файл байгаа эсэх, output path, дискний зай.</span><span data-en>Source file exists, output path, free disk space.</span></td></tr>
-          <tr><td><span data-mn>License идэвхжихгүй</span><span data-en>License won't activate</span></td><td><span data-mn>Системийн огноо/цаг, Machine ID, key эсвэл <code>.lic</code> файлын хугацаа.</span><span data-en>System date/time, Machine ID, key or the <code>.lic</code> file's validity period.</span></td></tr>
-          <tr><td><span data-mn>Программ удаан байна</span><span data-en>App feels slow</span></td><td><span data-mn>Ашиглаагүй camera-г зогсоох, resolution багасгах, зэрэг ажиллаж буй программуудыг хаах.</span><span data-en>Stop unused cameras, lower the resolution, close other heavy apps.</span></td></tr>
-          <tr><td><span data-mn>iPad дээр дүрс гарахгүй</span><span data-en>No picture on the iPad</span></td><td><span data-mn>Нэг Wi-Fi эсэх, Windows сүлжээ <b>Private</b> эсэх. Компьютер дээрх NeuroReplay-г бүрэн хааж дахин асаагаад iPad-ыг refresh хийнэ.</span><span data-en>Same Wi-Fi, Windows network set to <b>Private</b>. Fully restart NeuroReplay on the computer, then refresh the iPad.</span></td></tr>
+          <tr><td><span data-mn>Камерын зөвшөөрөл алга</span><span data-en>No camera permission</span></td><td><span data-mn>Windows: Settings → Privacy → Camera-д зөвшөөрнө. Mac: System Settings → Privacy &amp; Security → Camera.</span><span data-en>Windows: allow it in Settings → Privacy → Camera. Mac: System Settings → Privacy &amp; Security → Camera.</span></td></tr>
+          <tr><td><span data-mn>Өөр программ камер ашиглаж байна</span><span data-en>Another program is using the camera</span></td><td><span data-mn>Zoom, Teams, OBS, Camera апп зэргийг хаагаад дахин асаана. Болохгүй бол USB-г салгаад дахин залгана.</span><span data-en>Close Zoom, Teams, OBS, the Camera app and similar, then start again. If not, unplug the USB and plug it back in.</span></td></tr>
+          <tr><td><span data-mn>Камер олдсонгүй / өөр порт руу шилжсэн</span><span data-en>Camera not found / moved to another port</span></td><td><span data-mn>Кабелиа шалгаад камер сонгох цэснээс дахин сонгоно.</span><span data-en>Check the cable, then pick it again in the camera picker.</span></td></tr>
+          <tr><td><span data-mn>Нягтрал дэмжихгүй</span><span data-en>Resolution not supported</span></td><td><span data-mn>Tile-ийн ⋯ цэснээс бага нягтрал (жишээ нь 1280×720) сонгоно.</span><span data-en>Pick a lower resolution (for example 1280×720) in the tile’s ⋯ menu.</span></td></tr>
+          <tr><td><span data-mn>Хэд хэдэн камер зэрэг салсан</span><span data-en>Several cameras dropped at once</span></td><td><span data-mn>USB hub-ийн тэжээл хүрэлцэхгүй — тусдаа адаптертай hub ашиглах эсвэл камеруудыг компьютерийн өөр портуудад залгана.</span><span data-en>The USB hub lacks power — use a powered hub, or plug the cameras into different ports of the computer.</span></td></tr>
+          <tr><td><span data-mn>Дүрс зогссон (USB-ийн хурд)</span><span data-en>Picture frozen (USB bandwidth)</span></td><td><span data-mn>Нягтралыг багасгах эсвэл өөр USB 3 портуудад залгана.</span><span data-en>Lower the resolution or use different USB 3 ports.</span></td></tr>
+          <tr><td><span data-mn>IP камер: нууц үг буруу</span><span data-en>IP camera: wrong password</span></td><td><span data-mn>Хаяг <code>rtsp://user:password@IP:554/…</code> хэлбэртэй эсэхийг шалгана.</span><span data-en>Check the address is written as <code>rtsp://user:password@IP:554/…</code>.</span></td></tr>
+          <tr><td><span data-mn>IP камер: stream зам буруу, порт хаалттай, хүрэхгүй</span><span data-en>IP camera: wrong stream path, port closed, unreachable</span></td><td><span data-mn>Камерын гарын авлагаас RTSP замыг (жишээ нь <code>/Streaming/Channels/101</code>) олох, RTSP асаалттай ба порт 554 эсэх, нэг сүлжээнд байгаа эсэх, firewall-ийг шалгана.</span><span data-en>Look up the RTSP path in the camera’s manual (for example <code>/Streaming/Channels/101</code>), check RTSP is on and the port is 554, that it’s on the same network, and the firewall.</span></td></tr>
+          <tr><td><span data-mn>Диск дүүрсэн / бичих эрхгүй</span><span data-en>Disk full / no write permission</span></td><td><span data-mn>Хуучин бичлэг устгах эсвэл <b>Тохиргоо → Хадгалалт</b>-аас өөр хавтас (жишээ нь <code>D:\NeuroReplay</code>) сонгоно.</span><span data-en>Delete old recordings, or pick another folder (for example <code>D:\NeuroReplay</code>) in <b>Settings → Storage</b>.</span></td></tr>
+          <tr><td><span data-mn>Windows бичлэгийг хориглосон</span><span data-en>Windows is blocking recordings</span></td><td><span data-mn>“Controlled folder access” (ransomware хамгаалалт). Хамгийн хялбар нь Videos/Documents-оос гадуур хавтас сонгох; эсвэл Windows Security → Ransomware protection → Allow an app-д NeuroReplay нэмнэ.</span><span data-en>“Controlled folder access” (ransomware protection). Easiest: choose a folder outside Videos/Documents; or add NeuroReplay under Windows Security → Ransomware protection → Allow an app.</span></td></tr>
+          <tr><td><span data-mn>“Тэр агшин replay санах ойд байхгүй”</span><span data-en>“That moment is no longer in replay memory”</span></td><td><span data-mn>Буфер хэтэрсэн — Library-ээс бүтэн бичлэгийг нээнэ, эсвэл <b>Хадгалах хугацаа</b>-г уртасгана.</span><span data-en>It’s older than the buffer — open the full recording from the Library, or raise <b>Keep last</b>.</span></td></tr>
+          <tr><td><span data-mn>Timeline / replay хоосон</span><span data-en>Timeline / replay empty</span></td><td><span data-mn>Буфер зөвхөн REC хийж байхад ажиллана — эхлээд <b>БИЧИХ</b> дарна.</span><span data-en>The buffer works only while recording — press <b>REC</b> first.</span></td></tr>
+          <tr><td><span data-mn>Программ удаан, гацаж байна</span><span data-en>App slow or stuttering</span></td><td><span data-mn>“Компьютер гүйцэхгүй байна” гарвал <b>Нягтрал багасгах</b> дарах, камерын тоог цөөлөх, бусад хүнд программыг хаана.</span><span data-en>If it says “The computer can’t keep up”, press <b>Lower resolution</b>, use fewer cameras and close other heavy apps.</span></td></tr>
+          <tr><td><span data-mn>Export амжилтгүй</span><span data-en>Export failed</span></td><td><span data-mn>Эх файл байгаа эсэх, хадгалах хавтас, дискний зай.</span><span data-en>Source file exists, output folder, free disk space.</span></td></tr>
+          <tr><td><span data-mn>License идэвхжихгүй</span><span data-en>License won’t activate</span></td><td><span data-mn>Системийн огноо/цаг, Machine ID, key эсвэл <code>.lic</code> файлын хугацаа (<a href="#license">02</a>).</span><span data-en>System date/time, Machine ID, the key or the <code>.lic</code> file’s validity period (<a href="#license">02</a>).</span></td></tr>
+          <tr><td><span data-mn>iPad дээр дүрс гарахгүй</span><span data-en>No picture on the iPad</span></td><td><span data-mn>Нэг Wi-Fi эсэх, Windows сүлжээ <b>Private</b> эсэх. “PC дээрх NeuroReplay-г бүрэн хааж дахин асаана уу” гарвал компьютер дээрх программыг хаагаад нээж, iPad-ыг refresh хийнэ.</span><span data-en>Same Wi-Fi, Windows network set to <b>Private</b>. If it says “Fully quit and restart NeuroReplay on the PC”, do that and refresh the iPad.</span></td></tr>
         </tbody>
       </table>
-      <p data-mn>Асуудал үргэлжилбэл алдааны screenshot, программын болон Windows-ийн хувилбар, camera-ийн төрөл, гарсан цагийг support-д илгээнэ. Password, private key, license secret зэрэг нууц мэдээллийг илгээж болохгүй.</p>
-      <p data-en>If the problem persists, send support a screenshot of the error, the app and Windows versions, the camera type and the time it happened. Never send passwords, private keys or license secrets.</p>
+      </div>
+      <p data-mn>Асуудал үргэлжилбэл <b>Файл → Open Log File</b>-ийн log, алдааны <b>Дэлгэрэнгүй</b>, screenshot, программын хувилбар, Windows/macOS хувилбар, камерын төрөл, гарсан цагийг support-д илгээнэ. Нууц үг, license secret зэрэг нууц мэдээллийг илгээж болохгүй.</p>
+      <p data-en>If the problem persists, send support the log from <b>File → Open Log File</b>, the error’s <b>Details</b>, a screenshot, the app and Windows/macOS versions, the camera type and the time it happened. Never send passwords or license secrets.</p>
     </section>
 
+    <!-- ─────────────────────────────── 19 Updates -->
+    <section id="update">
+      <h2><span class="n">19</span><span data-mn>Шинэчлэл</span><span data-en>Updates</span></h2>
+      <ul>
+        <li data-mn><b>Windows:</b> интернеттэй үед программ шинэ хувилбарыг өөрөө татна. Бэлэн болмогц “vX.Y.Z is ready. Restart now to install?” гэж асууна — <b>Yes</b> дарвал суулгана, <b>Later</b> дарвал дараа. Тэмцээний дундуур санамсаргүй restart хийгдэхгүйн тулд анхдагч нь <b>Later</b>.</li>
+        <li data-en><b>Windows:</b> when online, the app downloads a new version by itself. When ready it asks “vX.Y.Z is ready. Restart now to install?” — <b>Yes</b> installs, <b>Later</b> waits. The default is <b>Later</b>, so an accidental Enter never restarts mid-event.</li>
+        <li data-mn><b>Mac:</b> вэбсайтаас шинэ <code>.dmg</code>-г татаж, Applications доторх хуучныг солино.</li>
+        <li data-en><b>Mac:</b> download the new <code>.dmg</code> from the website and replace the old app in Applications.</li>
+        <li data-mn>Шинэчлэхэд license, тохиргоо, бичлэгүүд хэвээр үлдэнэ.</li>
+        <li data-en>Updating keeps your license, settings and recordings.</li>
+      </ul>
+    </section>
+
+    <!-- ─────────────────────────────── 20 Contact -->
     <section id="contact">
-      <h2><span class="n">14</span><span data-mn>Холбоо барих</span><span data-en>Contact</span></h2>
+      <h2><span class="n">20</span><span data-mn>Холбоо барих</span><span data-en>Contact</span></h2>
       <p data-mn>License, захиалга болон техникийн тусламж авахдаа NeuroReplay-ийн борлуулалт, support багтай холбогдоно.</p>
       <p data-en>For licenses, orders and technical help, contact the NeuroReplay sales and support team.</p>
       <ul>
@@ -517,6 +853,10 @@
       links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     }
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    // Load every screenshot up front when printing (lazy images would be blank in the PDF).
+    function eager() { [].forEach.call(document.images, function (img) { img.loading = 'eager'; }); }
+    window.addEventListener('beforeprint', eager);
+    if (/[?&]print\b/.test(location.search)) eager();
   })();
 </script>
 </body>
