@@ -23,6 +23,8 @@ neuroreplay-site/
 ├── track.js          # anonymous visit statistics (all public pages) → /api/track
 ├── api/track.js      # Vercel function: adds geo + device, writes to Supabase site_visits
 ├── api/app-ping.js   # Vercel function: desktop-app usage statistics → Supabase app_sessions
+├── api/download.js   # Vercel function: installer download (private GitHub release) + logs it → site_downloads
+├── api/_lib.js       # shared helpers for the functions (not an endpoint)
 ├── assets/           # logo, favicons, OG image, flags/ (language switcher)
 ├── robots.txt        # allows the site, disallows /admin/
 ├── vercel.json       # Vercel: clean URLs, no trailing slash
@@ -35,6 +37,7 @@ neuroreplay-site/
         ├── keepalive.sql       # keepalive() RPC used by the GitHub workflow
         ├── site_visits.sql     # visit statistics table + track_view/track_ping RPCs
         ├── app_sessions.sql    # app usage table + app_ping RPC (one row per app run)
+        ├── site_downloads.sql  # installer downloads table + track_download RPC
         └── functions/sign-license/index.ts   # edge function (deployed via Supabase CLI)
 ```
 
@@ -163,6 +166,15 @@ consent checkbox.
   addresses; bots and the admin's own browser (`localStorage nr.notrack`) are skipped;
   localhost is never tracked. **One-time setup:** run `admin/supabase/site_visits.sql`
   in the SQL Editor.
+- **Installer downloads → Supabase** — every download goes through
+  `/api/download`, which logs it (installer, version, approximate location,
+  device/browser, result) through the `track_download` RPC. `track.js` adds the
+  visit's `vid`/`sid` to the link when it is clicked, so the admin console shows
+  which visit — and which referring site — led to each download (`nt=1` instead in
+  the admin's own browser, which is then not logged). Admins see it in `/admin/` →
+  **Зочид** (downloads count, by installer / source / country / city, recent
+  downloads; a visit's details list its downloads). **One-time setup:** run
+  `admin/supabase/site_downloads.sql` in the SQL Editor.
 - **App usage statistics → Supabase** — the desktop app (v1.1.2+, `main/telemetry.js`
   in the app repo) posts one record per run to `/api/app-ping` when the computer is
   online (runs that ended offline are queued and sent on the next launch). It holds

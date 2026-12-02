@@ -22,12 +22,30 @@
       return (c === 'x' ? r : (r & 3 | 8)).toString(16);
     });
   }
-  try { if (localStorage.getItem('nr.notrack') === '1') return; } catch (e) {}
+  var noTrack = false;
+  try { noTrack = localStorage.getItem('nr.notrack') === '1'; } catch (e) {}
+  var vid = noTrack ? '' : store(window.localStorage, 'nr.vid', uuid);
+  var sid = noTrack ? '' : store(window.sessionStorage, 'nr.sid', uuid);
+
+  // Installer links (/api/download): add this visit's ids so the download can
+  // be matched to where the visitor came from — or nt=1 for an admin browser.
+  function tagDownload(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="/api/download"]');
+    if (!a) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (noTrack) u.searchParams.set('nt', '1');
+      else { u.searchParams.set('vid', vid); u.searchParams.set('sid', sid); }
+      u.searchParams.set('lang', (document.documentElement.getAttribute('lang') || '').slice(0, 10));
+      a.href = u.toString();
+    } catch (err) {}
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (t) { document.addEventListener(t, tagDownload, true); });
+
+  if (noTrack) return;
 
   var URL_ = '/api/track';
   var id = uuid();
-  var vid = store(window.localStorage, 'nr.vid', uuid);
-  var sid = store(window.sessionStorage, 'nr.sid', uuid);
 
   function send(body, beacon) {
     var json = JSON.stringify(body);
