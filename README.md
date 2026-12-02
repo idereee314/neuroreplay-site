@@ -22,6 +22,7 @@ neuroreplay-site/
 ├── competition-i18n.js # translations for competition.html
 ├── track.js          # anonymous visit statistics (all public pages) → /api/track
 ├── api/track.js      # Vercel function: adds geo + device, writes to Supabase site_visits
+├── api/app-ping.js   # Vercel function: desktop-app usage statistics → Supabase app_sessions
 ├── assets/           # logo, favicons, OG image, flags/ (language switcher)
 ├── robots.txt        # allows the site, disallows /admin/
 ├── vercel.json       # Vercel: clean URLs, no trailing slash
@@ -33,6 +34,7 @@ neuroreplay-site/
         ├── demo_requests.sql   # table + RLS for the public demo form
         ├── keepalive.sql       # keepalive() RPC used by the GitHub workflow
         ├── site_visits.sql     # visit statistics table + track_view/track_ping RPCs
+        ├── app_sessions.sql    # app usage table + app_ping RPC (one row per app run)
         └── functions/sign-license/index.ts   # edge function (deployed via Supabase CLI)
 ```
 
@@ -161,6 +163,17 @@ consent checkbox.
   addresses; bots and the admin's own browser (`localStorage nr.notrack`) are skipped;
   localhost is never tracked. **One-time setup:** run `admin/supabase/site_visits.sql`
   in the SQL Editor.
+- **App usage statistics → Supabase** — the desktop app (v1.1.2+, `main/telemetry.js`
+  in the app repo) posts one record per run to `/api/app-ping` when the computer is
+  online (runs that ended offline are queued and sent on the next launch). It holds
+  the Machine ID, a license fingerprint (first 16 hex of sha256 of the license
+  signature), version/OS and usage counters (recordings, recorded time, replays,
+  tags, exports …); the function adds the approximate location. Admins see it in
+  `/admin/` → **Програм**, grouped by license (how many computers each license runs
+  on) and by computer, with every run. The console matches a license by computing
+  the same fingerprint from `keygen_history.generated_key`. Users can turn it off in
+  the app: License → Send anonymous usage statistics. **One-time setup:** run
+  `admin/supabase/app_sessions.sql` in the SQL Editor.
 - **Supabase keep-alive** — free-plan projects pause after 7 idle days.
   `.github/workflows/supabase-keepalive.yml` calls the `keepalive()` RPC every
   3 days (and on manual *Run workflow*). **One-time setup:** run

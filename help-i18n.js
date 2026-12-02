@@ -1235,9 +1235,9 @@ NRI18n.addTranslations({
     ru: "<b>Лицензия</b>",
     uz: "<b>Litsenziya</b>"
   },
-  "View current license — dates and modes. Remove license — before entering a new one.": {
-    ru: "<b>Текущая лицензия</b> — даты и режимы. <b>Удалить лицензию</b> — перед вводом новой.",
-    uz: "<b>Joriy litsenziyani ko‘rish</b> — sanalar va rejimlar. <b>Litsenziyani olib tashlash</b> — yangisini kiritishdan oldin."
+  "View current license — dates and modes. Remove license — before entering a new one. Send anonymous usage statistics — whether the app sends anonymous usage counts (no videos or file names) when online; on by default.": {
+    ru: "<b>Текущая лицензия</b> — даты и режимы. <b>Удалить лицензию</b> — перед вводом новой. <b>Отправлять анонимную статистику использования</b> — отправляет ли программа анонимные счётчики использования (без видео и имён файлов), когда есть интернет; по умолчанию включено.",
+    uz: "<b>Joriy litsenziyani ko‘rish</b> — sanalar va rejimlar. <b>Litsenziyani olib tashlash</b> — yangisini kiritishdan oldin. <b>Anonim foydalanish statistikasini yuborish</b> — internet bo‘lganda dastur anonim foydalanish hisoblagichlarini (video va fayl nomlarisiz) yuboradimi; standart holatda yoqilgan."
   },
   "On a Mac use ⌘ Cmd instead of Ctrl.": {
     ru: "На Mac используйте <kbd>⌘ Cmd</kbd> вместо <kbd>Ctrl</kbd>.",

@@ -302,6 +302,29 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
 .vp .pg a:hover { text-decoration: underline; }
 .vp .pg small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 2px; }
 @media (max-width: 620px) { .vk-grid { grid-template-columns: 1fr; } .vp { grid-template-columns: 1fr auto auto; } .vp .w { grid-column: 1 / -1; } .vp-h { display: none; } }
+.arow { display: grid; grid-template-columns: minmax(0, 1.6fr) 64px repeat(4, 74px) minmax(0, 1.3fr) auto; gap: 12px; align-items: center;
+  padding: 11px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 13px; cursor: pointer; transition: border-color .12s, background .12s; }
+.arow + .arow { margin-top: 6px; }
+.arow:hover, .arow:focus-visible { border-color: rgba(155,92,255,.45); background: var(--card2); }
+.arow > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow .a-main b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.arow .sub, .vp small { display: block; font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sans); font-weight: 400; }
+.arow .a-num { text-align: right; }
+.arow .a-num b { font: 600 13.5px var(--mono); }
+.arow .a-num.hot b { color: var(--amber); }
+.arow > .go { overflow: visible; }
+.arow .go .btn { pointer-events: none; } .arow .go .i { width: 14px; height: 14px; }
+.vp.ar { grid-template-columns: 150px minmax(0, 1fr) 70px 90px 56px minmax(0, 1.2fr); }
+.vp.ar .x { font-size: 12px; color: var(--muted); }
+.vp.ar-h span:nth-child(6) { text-align: left; }
+.vp.ar .d small { text-align: right; }
+.vp.adev-row { grid-template-columns: minmax(0, 1fr) 70px 80px 120px; cursor: pointer; }
+.vp.adev-row:hover { background: rgba(255,255,255,.03); }
+.vp .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-left: 4px; }
+@media (max-width: 1100px) { .arow { grid-template-columns: minmax(0, 1fr) repeat(3, 70px) auto; } .arow > div:nth-child(2), .arow > .a-place { display: none; } .arow .a-num:nth-child(6) { display: none; } }
+@media (max-width: 620px) { .arow { grid-template-columns: minmax(0, 1fr) 64px 64px; } .arow > .go, .arow .a-num:nth-child(5) { display: none; }
+  .vp.ar { grid-template-columns: 1fr auto auto; } .vp.ar > span:nth-child(2), .vp.ar > span:nth-child(6) { grid-column: 1 / -1; } .vp.ar > span:nth-child(5) { display: none; }
+  .vp.adev-row { grid-template-columns: 1fr auto; } .vp.adev-row > span:nth-child(3), .vp.adev-row > span:nth-child(4) { display: none; } }
 .vnote { font-size: 12px; color: var(--faint); margin: -6px 0 18px; }
 .vsec-t { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
 @media (max-width: 1100px) { .stats.v5 { grid-template-columns: repeat(3, 1fr); } }
@@ -372,6 +395,7 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
 </svg>
@@ -398,6 +422,7 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
     <button class="nav" data-view="history"><svg class="i"><use href="#i-clock"/></svg><span class="lbl" data-i18n="navHistory">Түүх</span><span class="count" id="cntHist">0</span></button>
     <button class="nav" data-view="orders"><svg class="i"><use href="#i-inbox"/></svg><span class="lbl" data-i18n="navOrders">Захиалга</span><span class="count" id="cntOrders">·</span></button>
     <button class="nav" data-view="visits"><svg class="i"><use href="#i-chart"/></svg><span class="lbl" data-i18n="navVisits">Зочид</span><span class="count live" id="cntNow" hidden></span></button>
+    <button class="nav" data-view="app"><svg class="i"><use href="#i-monitor"/></svg><span class="lbl" data-i18n="navApp">Програм</span></button>
     <button class="nav" data-view="verify"><svg class="i"><use href="#i-shield"/></svg><span class="lbl" data-i18n="navVerify">Шалгах</span></button>
     <div class="side-foot">
       <div class="who" id="userEmail"></div>
@@ -506,6 +531,13 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
       <div id="visBody"></div>
     </section>
 
+    <!-- APP USAGE -->
+    <section class="view" id="view-app">
+      <div class="head"><div><h1 data-i18n="appTitle">Програмын хэрэглээ</h1><p data-i18n="appSub"></p></div>
+        <div class="tools"><div class="seg" id="appRange"></div><button class="btn sm" onclick="loadApp()"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="refresh">Шинэчлэх</span></button></div></div>
+      <div id="appBody"></div>
+    </section>
+
     <!-- VERIFY -->
     <section class="view" id="view-verify">
       <div class="head"><div><h1 data-i18n="verifyTitle">Лиценз шалгах</h1><p data-i18n="verifySub">Хэрэглэгч "ажиллахгүй байна" гэвэл .lic эсвэл key-г энд шалгана. Апп-тай яг ижил public key-ээр баталгаажуулна.</p></div></div>
@@ -588,6 +620,17 @@ const I18N = {
     refresh: 'Шинэчлэх', ordersLoading: 'Ачаалж байна…', ordersEmpty: 'Захиалга алга.', ordersLoadFail: 'Уншиж чадсангүй: ',
     ordersNoTable: 'Хүснэгт үүсгээгүй бол admin/supabase/demo_requests.sql-ийг Supabase дээр ажиллуулна уу.',
     navVisits: 'Зочид', visTitle: 'Сайтын зочид',
+    navApp: 'Програм', appTitle: 'Програмын хэрэглээ',
+    appSub: 'Ямар лицензээр хэдэн компьютер дээр, хаана, хэр удаан, юунд ашиглаж байна. Програм интернеттэй үедээ нэргүй мэдээлэл илгээнэ (v1.1.2+).',
+    rAll: 'Бүгд', aDevices: 'Компьютер', aRuns: 'Ажиллуулсан удаа', aUptime: 'Нийт ашигласан хугацаа', aRecTime: 'Бичсэн хугацаа (камер × цаг)', aReplays: 'Replay',
+    aNote: 'Компьютер = Machine ID (license цонхонд харагддаг). Байршил нь IP хаягаас тооцсон ойролцоо хот — IP өөрөө хадгалагдахгүй. Интернетгүй үеийн ашиглалт дараа нь интернет орохоор ирнэ.',
+    aEmpty: 'Энэ хугацаанд мэдээлэл алга. Хэрэглэгчид v1.1.2 болон түүнээс хойших хувилбар суулгасны дараа энд гарч эхэлнэ.',
+    aNoTable: 'Хүснэгт үүсгээгүй бол admin/supabase/app_sessions.sql-ийг Supabase → SQL Editor дээр нэг удаа ажиллуулна уу.',
+    aByLicense: 'Лиценз тус бүрээр', aByDevice: 'Компьютер тус бүрээр', aDevShort: 'компьютер', aRunsShort: 'удаа', aUsedShort: 'ашигласан', aRecShort: 'бичсэн',
+    aNoLic: 'Лицензгүй / demo', aVersions: 'Хувилбар (компьютерээр)', aColStart: 'Эхэлсэн', aColWhere: 'Хаана', aColUsed: 'Ажилласан', aColRec: 'Бичсэн',
+    aColOther: 'Бусад', aPlayer: 'тоглуулагч', aMonitor: 'гадаад дэлгэц', aLicInst: 'лиценз суулгасан', aOpen: 'Мэдээлэл ирсээр байна (хаагдаагүй эсвэл интернет тасарсан)',
+    aLicType: 'Лицензийн төрөл', aLicDates: 'Хугацаа', aMulti: 'олон компьютер дээр ашиглагдсан', aPlaces: 'Байршил', aDevicesOfLic: 'Энэ лицензтэй компьютерууд',
+    aRunsList: 'Ажиллуулсан бүх удаа', aLast: 'сүүлд', aDevice: 'Компьютер', aLicenses: 'Лиценз', aVersion: 'Хувилбар', aTz: 'Цагийн бүс / хэл',
     vDetails: 'Дэлгэрэнгүй', vSession: 'Зочлолтын дэлгэрэнгүй', vWhen: 'Хугацаа', vTotal: 'Нийт байсан', vPlace: 'Байршил', vFrom: 'Хаанаас орж ирсэн',
     vRefUrl: 'Ирсэн холбоос', vCampaign: 'Кампанит ажил (UTM)', vDevice: 'Төхөөрөмж', vScreen: 'Дэлгэцийн хэмжээ', vLang: 'Сайтын хэл', vVisitor: 'Зочин',
     vVisitorN: n => n > 1 ? `Эргэж ирсэн — энэ хугацаанд ${n} удаа зочилсон` : 'Энэ хугацаанд анх удаа зочилсон',
@@ -680,6 +723,17 @@ Founder & Creator, NeuroReplay`,
     refresh: 'Refresh', ordersLoading: 'Loading…', ordersEmpty: 'No orders.', ordersLoadFail: 'Could not load: ',
     ordersNoTable: 'If the table does not exist yet, run admin/supabase/demo_requests.sql in Supabase.',
     navVisits: 'Visitors', visTitle: 'Website visitors',
+    navApp: 'App', appTitle: 'App usage',
+    appSub: 'Which license is used on how many computers, where, how long and for what. The app sends anonymous data when it is online (v1.1.2+).',
+    rAll: 'All', aDevices: 'Computers', aRuns: 'App launches', aUptime: 'Total time in use', aRecTime: 'Recorded (camera × hours)', aReplays: 'Replays',
+    aNote: 'Computer = Machine ID (shown in the license window). Location is the approximate city from the IP address — the IP itself is not stored. Offline use arrives later, once the computer is online.',
+    aEmpty: 'No data in this period. It starts appearing once customers install v1.1.2 or later.',
+    aNoTable: 'If the table does not exist yet, run admin/supabase/app_sessions.sql once in Supabase → SQL Editor.',
+    aByLicense: 'By license', aByDevice: 'By computer', aDevShort: 'computers', aRunsShort: 'launches', aUsedShort: 'in use', aRecShort: 'recorded',
+    aNoLic: 'No license / demo', aVersions: 'Versions (by computer)', aColStart: 'Started', aColWhere: 'Where', aColUsed: 'Ran for', aColRec: 'Recorded',
+    aColOther: 'Other', aPlayer: 'player', aMonitor: 'ext. monitor', aLicInst: 'license installed', aOpen: 'Still reporting (running, or went offline)',
+    aLicType: 'License type', aLicDates: 'Valid', aMulti: 'used on several computers', aPlaces: 'Locations', aDevicesOfLic: 'Computers with this license',
+    aRunsList: 'Every launch', aLast: 'last', aDevice: 'Computer', aLicenses: 'License', aVersion: 'Version', aTz: 'Time zone / locale',
     vDetails: 'Details', vSession: 'Visit details', vWhen: 'Time', vTotal: 'Total time', vPlace: 'Location', vFrom: 'Came from',
     vRefUrl: 'Referring link', vCampaign: 'Campaign (UTM)', vDevice: 'Device', vScreen: 'Screen size', vLang: 'Site language', vVisitor: 'Visitor',
     vVisitorN: n => n > 1 ? `Returning — ${n} visits in this period` : 'First visit in this period',
@@ -742,7 +796,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-langseg] button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   dpRefreshAll();
-  if (currentUser) { renderChips(); renderPreview(); renderHist(); renderOrders(); renderFilters(); renderVisits(); if (issued) renderResult(); }
+  if (currentUser) { renderChips(); renderPreview(); renderHist(); renderOrders(); renderFilters(); renderVisits(); renderApp(); if (issued) renderResult(); }
 }
 document.querySelectorAll('[data-langseg] button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; localStorage.setItem('nr_lang', lang); applyLang(); }));
 
@@ -904,6 +958,7 @@ function go(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   if (view === 'orders') loadOrders();
   if (view === 'visits') loadVisits();
+  if (view === 'app') loadApp();
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
@@ -1499,6 +1554,7 @@ function openVisit(key) {
           <span class="d">${esc(fmtDur(r.duration_sec))}</span><span class="d">${r.max_scroll != null ? esc(r.max_scroll + '%') : '—'}</span></div>`;
       }).join('')}
     </div>`;
+  $('visDlgT').textContent = t('vSession');
   const dlg = $('visDlg');
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
@@ -1506,6 +1562,219 @@ function openVisit(key) {
 $('visBody').addEventListener('click', e => { const r = e.target.closest('[data-sk]'); if (r) openVisit(r.dataset.sk); });
 $('visBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sk) { e.preventDefault(); openVisit(e.target.dataset.sk); } });
 $('visDlg').addEventListener('click', e => { if (e.target === $('visDlg') || e.target.closest('[data-close]')) $('visDlg').close(); });
+
+// ── App usage (app_sessions: one row per app run, written by /api/app-ping) ──
+const APP_RANGES = [['7', 'r7'], ['30', 'r30'], ['90', 'r90'], ['all', 'rAll']];
+let appRange = '30', appRows = null, appErr = null, appTrunc = false, appLidMap = new Map();
+
+function renderAppRange() {
+  $('appRange').innerHTML = APP_RANGES.map(([v, k]) => `<button data-r="${v}" class="${v === appRange ? 'on' : ''}">${esc(t(k))}</button>`).join('');
+}
+$('appRange').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b || b.dataset.r === appRange) return;
+  appRange = b.dataset.r; loadApp();
+});
+
+// license id = first 16 hex of sha256(signature), same as the app's licenseId()
+async function lidOf(token) {
+  try {
+    const sig = decodeTok(token).sig; if (!sig) return null;
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(sig)));
+    return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
+  } catch (_) { return null; }
+}
+async function buildLidMap() {
+  const m = new Map();
+  await Promise.all((hist || []).map(async h => { if (h.generated_key) { const id = await lidOf(h.generated_key); if (id) m.set(id, h); } }));
+  appLidMap = m;
+}
+
+async function loadApp() {
+  renderAppRange();
+  $('appBody').innerHTML = `<div class="empty">${esc(t('vLoading'))}</div>`;
+  const rows = []; appErr = null; appTrunc = false;
+  for (let from = 0; from < VIS_MAX; from += 1000) {
+    let q = sb.from('app_sessions').select('*').order('started_at', { ascending: false }).range(from, from + 999);
+    if (appRange !== 'all') { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (Number(appRange) - 1)); q = q.gte('started_at', d.toISOString()); }
+    const { data, error } = await q;
+    if (error) { appErr = error.message; break; }
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+    if (from + 1000 >= VIS_MAX) appTrunc = true;
+  }
+  appRows = appErr ? null : rows;
+  if (!hist.length) await loadHistory();
+  await buildLidMap();
+  renderApp();
+}
+
+const sum = (a, f) => a.reduce((n, x) => n + (Number(f(x)) || 0), 0);
+const fmtHours = s => { s = Math.round(s || 0); if (s < 3600) return fmtDur(s); const h = s / 3600; return (h < 10 ? h.toFixed(1) : Math.round(h)) + (lang === 'mn' ? ' цаг' : ' h'); };
+const fmtBytes = b => { b = Number(b) || 0; if (b < 1048576) return Math.round(b / 1024) + ' KB'; if (b < 1073741824) return Math.round(b / 1048576) + ' MB'; return (b / 1073741824).toFixed(1) + ' GB'; };
+const appPlace = r => [r.city, r.country ? countryName(r.country) : ''].filter(Boolean).join(', ') || t('vUnknown');
+const appWhen = d => new Date(d).toLocaleString(lang === 'mn' ? 'mn-MN' : 'en-GB', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+function licLabel(lid, r) {
+  const h = lid && appLidMap.get(lid);
+  if (h) return h.type === 'lic' ? (h.event_name || '.lic') : (h.organization || 'License key');
+  if (r && r.license_type === 'lic' && r.license_event) return r.license_event;
+  if (!lid) return t('aNoLic');
+  return (r && r.license_type === 'key' ? 'Key' : '.lic') + ' · ' + lid.slice(0, 6);
+}
+function licSub(lid, r) {
+  const h = lid && appLidMap.get(lid);
+  const parts = [];
+  if (h) { if (h.type === 'lic' && h.organization) parts.push(h.organization); parts.push(`${h.start_date} → ${h.end_date}`); }
+  else if (r && r.license_start) parts.push(`${r.license_start} → ${r.license_end}`);
+  return parts.join(' · ');
+}
+function groupBy(rows, key) {
+  const m = new Map();
+  rows.forEach(r => { const k = key(r) ?? ''; if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
+  return m;
+}
+function usageTotals(rs) {
+  return {
+    runs: rs.length, devices: new Set(rs.map(r => r.device_id)).size,
+    uptime: sum(rs, r => r.uptime_sec), recSec: sum(rs, r => r.rec_sec), recBytes: sum(rs, r => r.rec_bytes),
+    recordings: sum(rs, r => r.recordings), recPress: sum(rs, r => r.rec_sessions),
+    replays: sum(rs, r => r.replays) + sum(rs, r => r.timeline_replays), tags: sum(rs, r => r.tags), exports: sum(rs, r => r.exports),
+    last: rs.reduce((m, r) => Math.max(m, Date.parse(r.last_at || r.started_at) || 0), 0),
+    first: rs.reduce((m, r) => Math.min(m, Date.parse(r.started_at) || Infinity), Infinity),
+    places: [...new Set(rs.map(appPlace))],
+  };
+}
+const pill = (txt, cls = 'dim') => `<span class="pill ${cls}">${esc(txt)}</span>`;
+
+function renderApp() {
+  if (!$('appBody') || !currentUser) return;
+  renderAppRange();
+  if (appErr) { $('appBody').innerHTML = `<div class="empty">${esc(t('vLoadFail'))}${esc(appErr)}<br><br>${esc(t('aNoTable'))}</div>`; return; }
+  if (!appRows) return;
+  const rows = appRows, tot = usageTotals(rows);
+  const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`;
+  let html = `<div class="stats v5">${stat(tot.devices, t('aDevices'))}${stat(tot.runs, t('aRuns'))}${stat(fmtHours(tot.uptime), t('aUptime'))}`
+    + `${stat(fmtHours(tot.recSec), t('aRecTime'))}${stat(tot.replays, t('aReplays'))}</div>`
+    + `<p class="vnote">${esc(t('aNote'))}${appTrunc ? ' ' + esc(t('vTrunc', VIS_MAX)) : ''}</p>`;
+  if (!rows.length) { $('appBody').innerHTML = html + `<div class="empty">${esc(t('aEmpty'))}</div>`; return; }
+
+  // per license
+  const byLic = [...groupBy(rows, r => r.license_id || '').entries()].map(([lid, rs]) => ({ lid, rs, u: usageTotals(rs) }))
+    .sort((a, b) => b.u.last - a.u.last);
+  html += `<div class="vsec-t">${esc(t('aByLicense'))}</div>` + byLic.map(x => {
+    const r0 = x.rs[0], multi = x.u.devices > 1;
+    return `<div class="arow" data-alic="${esc(x.lid)}" role="button" tabindex="0">
+      <div class="a-main"><b>${esc(licLabel(x.lid, r0))}</b><span class="sub">${esc(licSub(x.lid, r0))}</span></div>
+      <div>${pill(r0.license_type === 'key' ? 'KEY' : r0.license_type === 'lic' ? '.LIC' : '—', r0.license_type === 'key' ? 'key' : 'lic')}</div>
+      <div class="a-num ${multi ? 'hot' : ''}"><b>${x.u.devices}</b><span class="sub">${esc(t('aDevShort'))}</span></div>
+      <div class="a-num"><b>${x.u.runs}</b><span class="sub">${esc(t('aRunsShort'))}</span></div>
+      <div class="a-num"><b>${esc(fmtHours(x.u.uptime))}</b><span class="sub">${esc(t('aUsedShort'))}</span></div>
+      <div class="a-num"><b>${esc(fmtHours(x.u.recSec))}</b><span class="sub">${esc(t('aRecShort'))}</span></div>
+      <div class="a-place" title="${esc(x.u.places.join(' · '))}">${esc(x.u.places.slice(0, 2).join(' · '))}<span class="sub">${esc(appWhen(x.u.last))}</span></div>
+      <div class="go"><span class="btn sm">${esc(t('vDetails'))} ${icon('arrow')}</span></div>
+    </div>`;
+  }).join('');
+
+  // per device
+  const byDev = [...groupBy(rows, r => r.device_id || '?').entries()].map(([dev, rs]) => ({ dev, rs, u: usageTotals(rs) }))
+    .sort((a, b) => b.u.last - a.u.last);
+  html += `<div class="vsec-t">${esc(t('aByDevice'))}</div>` + byDev.map(x => {
+    const r0 = x.rs[0];   // newest run
+    return `<div class="arow" data-adev="${esc(x.dev)}" role="button" tabindex="0">
+      <div class="a-main"><b class="mono">${esc(x.dev)}</b><span class="sub">${esc(licLabel(r0.license_id, r0))}</span></div>
+      <div>${pill('v' + (r0.version || '?'))}</div>
+      <div class="a-num"><b>${x.u.runs}</b><span class="sub">${esc(t('aRunsShort'))}</span></div>
+      <div class="a-num"><b>${esc(fmtHours(x.u.uptime))}</b><span class="sub">${esc(t('aUsedShort'))}</span></div>
+      <div class="a-num"><b>${esc(fmtHours(x.u.recSec))}</b><span class="sub">${esc(t('aRecShort'))}</span></div>
+      <div class="a-num"><b>${x.u.replays}</b><span class="sub">replay</span></div>
+      <div class="a-place">${esc(appPlace(r0))}<span class="sub">${esc([r0.os, appWhen(x.u.last)].filter(Boolean).join(' · '))}</span></div>
+      <div class="go"><span class="btn sm">${esc(t('vDetails'))} ${icon('arrow')}</span></div>
+    </div>`;
+  }).join('');
+
+  // breakdowns (by device, newest run)
+  const latest = byDev.map(x => x.rs[0]);
+  html += `<div class="vgrid" style="margin-top:18px">`
+    + visList(t('aVersions'), visTop(latest, r => 'v' + (r.version || '?')))
+    + visList(t('vCountries'), visTop(latest, r => r.country || ''), { fmt: r => esc(r.k ? `${countryName(r.k)} (${r.k})` : t('vUnknown')) })
+    + visList(t('vCities'), visTop(latest.filter(r => r.city), r => [r.city, r.country].filter(Boolean).join(', ')))
+    + visList(t('vOs'), visTop(latest, r => r.os || t('vUnknown')))
+    + `</div>`;
+  $('appBody').innerHTML = html;
+}
+
+function runsTable(rs) {
+  return `<div class="vpages aruns">
+    <div class="vp ar vp-h ar-h"><span>${esc(t('aColStart'))}</span><span>${esc(t('aColWhere'))}</span><span>${esc(t('aColUsed'))}</span><span>${esc(t('aColRec'))}</span><span>Replay</span><span>${esc(t('aColOther'))}</span></div>
+    ${rs.map(r => {
+      const extra = [r.tags ? `${r.tags} tag` : '', r.exports ? `${r.exports} export` : '', r.players ? `${r.players} ${t('aPlayer')}` : '',
+        r.ipcams ? `${r.ipcams} IP cam` : '', r.remote ? 'iPad' : '', r.monitor ? t('aMonitor') : '', r.lic_installs ? t('aLicInst') : ''].filter(Boolean).join(' · ');
+      return `<div class="vp ar"><span class="w">${esc(appWhen(r.started_at))}${r.ended ? '' : ` <i class="dot" title="${esc(t('aOpen'))}"></i>`}<small>${esc(r.device_id || '')} · v${esc(r.version || '?')}</small></span>
+        <span>${esc(appPlace(r))}<small>${esc([r.os, r.os_version].filter(Boolean).join(' '))}</small></span>
+        <span class="d">${esc(fmtDur(r.uptime_sec))}</span>
+        <span class="d">${esc(fmtDur(r.rec_sec))}<small>${r.recordings ? `${r.recordings} · ${esc(fmtBytes(r.rec_bytes))}` : ''}${r.max_cams ? ` · ${r.max_cams} cam` : ''}</small></span>
+        <span class="d">${(r.replays || 0) + (r.timeline_replays || 0)}</span>
+        <span class="x">${esc(extra || '—')}</span></div>`;
+    }).join('')}
+  </div>`;
+}
+function openAppDlg(title, body) {
+  $('visDlgT').textContent = title;
+  $('visDlgBody').innerHTML = body;
+  const dlg = $('visDlg'); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+function openLicense(lid) {
+  const rs = appRows.filter(r => (r.license_id || '') === lid); if (!rs.length) return;
+  const r0 = rs[0], h = lid && appLidMap.get(lid), u = usageTotals(rs);
+  const kv = (k, v) => v ? `<div class="vk"><span>${esc(t(k))}</span><b>${v}</b></div>` : '';
+  const devs = [...groupBy(rs, r => r.device_id || '?').entries()].map(([dev, d]) => ({ dev, d, u: usageTotals(d) })).sort((a, b) => b.u.last - a.u.last);
+  openAppDlg(licLabel(lid, r0), `
+    <div class="vk-grid">
+      ${kv('aLicType', esc(r0.license_type === 'key' ? 'License key' : r0.license_type === 'lic' ? '.lic' : '—') + (lid ? ` · <i class="mono" style="font-style:normal">${esc(lid)}</i>` : ''))}
+      ${kv('aLicDates', esc(h ? `${h.start_date} → ${h.end_date}` : r0.license_start ? `${r0.license_start} → ${r0.license_end}` : ''))}
+      ${kv('org', esc(h && h.organization))}
+      ${kv('phone', esc(h && h.phone))}
+      ${kv('aDevices', `${u.devices}${u.devices > 1 ? ` — <em style="color:var(--amber);font-style:normal">${esc(t('aMulti'))}</em>` : ''}`)}
+      ${kv('aRuns', esc(`${u.runs} · ${appWhen(u.first)} → ${appWhen(u.last)}`))}
+      ${kv('aUptime', esc(fmtHours(u.uptime)))}
+      ${kv('aRecTime', esc(`${fmtHours(u.recSec)} · ${u.recordings} · ${fmtBytes(u.recBytes)}`))}
+      ${kv('aReplays', esc(`${u.replays} · ${u.tags} tag · ${u.exports} export`))}
+      ${kv('aPlaces', esc(u.places.join(' · ')))}
+    </div>
+    <div class="vsec-t">${esc(t('aDevicesOfLic'))}</div>
+    <div class="vpages">${devs.map(x => `<div class="vp adev-row" data-adev="${esc(x.dev)}"><span class="pg"><b class="mono">${esc(x.dev)}</b><small>${esc(x.u.places.join(' · '))} · v${esc(x.d[0].version || '?')} · ${esc(x.d[0].os || '')}</small></span>
+      <span class="d">${x.u.runs}<small>${esc(t('aRunsShort'))}</small></span><span class="d">${esc(fmtHours(x.u.uptime))}<small>${esc(t('aUsedShort'))}</small></span><span class="d">${esc(appWhen(x.u.last))}<small>${esc(t('aLast'))}</small></span></div>`).join('')}</div>
+    <div class="vsec-t">${esc(t('aRunsList'))}</div>${runsTable(rs.slice(0, 200))}`);
+}
+function openDevice(dev) {
+  const rs = appRows.filter(r => (r.device_id || '?') === dev); if (!rs.length) return;
+  const r0 = rs[0], u = usageTotals(rs);
+  const kv = (k, v) => v ? `<div class="vk"><span>${esc(t(k))}</span><b>${v}</b></div>` : '';
+  const lics = [...new Set(rs.map(r => r.license_id || ''))].map(l => esc(licLabel(l, rs.find(r => (r.license_id || '') === l)))).join(' · ');
+  openAppDlg(`${t('aDevice')} ${dev}`, `
+    <div class="vk-grid">
+      ${kv('aLicenses', lics)}
+      ${kv('aPlaces', esc(u.places.join(' · ')))}
+      ${kv('vDevice', esc([r0.os, r0.os_version, r0.arch, r0.cpus ? `${r0.cpus} CPU` : '', r0.ram_gb ? `${r0.ram_gb} GB RAM` : ''].filter(Boolean).join(' · ')))}
+      ${kv('aVersion', esc('v' + (r0.version || '?')))}
+      ${kv('aRuns', esc(`${u.runs} · ${appWhen(u.first)} → ${appWhen(u.last)}`))}
+      ${kv('aUptime', esc(fmtHours(u.uptime)))}
+      ${kv('aRecTime', esc(`${fmtHours(u.recSec)} · ${u.recordings} · ${fmtBytes(u.recBytes)}`))}
+      ${kv('aReplays', esc(`${u.replays} · ${u.tags} tag · ${u.exports} export`))}
+      ${kv('aTz', esc([r0.tz, r0.locale].filter(Boolean).join(' · ')))}
+    </div>
+    <div class="vsec-t">${esc(t('aRunsList'))}</div>${runsTable(rs.slice(0, 300))}`);
+}
+$('appBody').addEventListener('click', e => {
+  const l = e.target.closest('[data-alic]'); if (l) return openLicense(l.dataset.alic);
+  const d = e.target.closest('[data-adev]'); if (d) return openDevice(d.dataset.adev);
+});
+$('appBody').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target; if (!el.dataset) return;
+  if (el.dataset.alic != null) { e.preventDefault(); openLicense(el.dataset.alic); }
+  else if (el.dataset.adev != null) { e.preventDefault(); openDevice(el.dataset.adev); }
+});
+$('visDlgBody').addEventListener('click', e => { const d = e.target.closest('.adev-row[data-adev]'); if (d) openDevice(d.dataset.adev); });
 
 // ── Verify (same rules as license.js verifyLic / verifyKey) ──
 let pubKeyP = null;
