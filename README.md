@@ -89,7 +89,7 @@ The form submission target lives in a **config variable** near the top of
     supabaseUrl: "https://<project>.supabase.co",   // demo requests are stored here
     supabaseAnonKey: "…",                           // public anon key (RLS: anon INSERT only)
     formEndpoint: "",                               // fallback POST endpoint, or "" for mailto
-    contactEmail: "idereee.engineering@gmail.com",  // used by the form + mailto fallback
+    contactEmail: "idereejj@gmail.com",  // used by the form + mailto fallback
     manualUrl: "help.html",                         // user-manual URL
     downloads: {                                    // installer URL per platform
       windows:  "…/releases/latest/download/NeuroReplay-Setup-Windows.exe",
