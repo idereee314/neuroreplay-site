@@ -88,6 +88,16 @@
     if (note && mac) note.hidden = false;
     if (CONFIG.version) { var v = document.getElementById('dlVersion'); if (v) { v.hidden = false; v.querySelector('.v').textContent = CONFIG.version; } }
     if (CONFIG.fileSize) { var s = document.getElementById('dlSize'); if (s) { s.hidden = false; s.querySelector('.v').textContent = CONFIG.fileSize; } }
+    // the live version and Windows installer size of the latest release (CONFIG values are the fallback)
+    if ((links.windows || '').indexOf('/api/download') === 0 && window.fetch) {
+      fetch('/api/download?info=1').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j) return;
+        var v = document.getElementById('dlVersion');
+        if (v && j.version) { v.hidden = false; v.querySelector('.v').textContent = j.version; }
+        var z = document.getElementById('dlSize'), b = j.size && j.size.windows;
+        if (z && b) { z.hidden = false; z.querySelector('.v').textContent = Math.round(b / 1048576) + ' MB'; }
+      }).catch(function () {});
+    }
   })();
 
   var nav = document.getElementById('nav');

@@ -123,9 +123,9 @@ NRI18n.addTranslations({
     ru: "Полное руководство к программе для Windows и Mac, которая записывает сразу несколько камер и даёт мгновенный повтор (instant replay), таймлайн эфира, DVR-перемотку, покадровый разбор, теги и телестрацию, — от ввода лицензии до экспорта в MP4.",
     uz: "Bir vaqtning o‘zida bir nechta kamerani yozib oladigan hamda instant replay, jonli taymlayn, DVR orqaga o‘tkazish, kadrma-kadr tahlil, teglar va telestratsiyani taqdim etadigan Windows va Mac dasturi uchun to‘liq qo‘llanma — litsenziyani kiritishdan MP4 eksportigacha."
   },
-  "App version: 1.1.1 · 2026-11-30": {
-    ru: "Версия программы: <b>1.1.1</b> · 2026-11-30",
-    uz: "Dastur versiyasi: <b>1.1.1</b> · 2026-11-30"
+  "App version: 1.1.4 · 2026-12-02": {
+    ru: "Версия программы: <b>1.1.4</b> · 2026-12-02",
+    uz: "Dastur versiyasi: <b>1.1.4</b> · 2026-12-02"
   },
   "Download PDF": {
     ru: "Сохранить как PDF",
