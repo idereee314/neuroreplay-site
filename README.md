@@ -20,6 +20,8 @@ neuroreplay-site/
 ├── site-i18n.js      # translations for index.html (languages not written inline)
 ├── help-i18n.js      # translations for help.html
 ├── competition-i18n.js # translations for competition.html
+├── track.js          # anonymous visit statistics (all public pages) → /api/track
+├── api/track.js      # Vercel function: adds geo + device, writes to Supabase site_visits
 ├── assets/           # logo, favicons, OG image, flags/ (language switcher)
 ├── robots.txt        # allows the site, disallows /admin/
 ├── vercel.json       # Vercel: clean URLs, no trailing slash
@@ -30,6 +32,7 @@ neuroreplay-site/
     └── supabase/
         ├── demo_requests.sql   # table + RLS for the public demo form
         ├── keepalive.sql       # keepalive() RPC used by the GitHub workflow
+        ├── site_visits.sql     # visit statistics table + track_view/track_ping RPCs
         └── functions/sign-license/index.ts   # edge function (deployed via Supabase CLI)
 ```
 
@@ -149,6 +152,15 @@ consent checkbox.
   form shows a network error and the admin list shows a "table not found" hint.
   If Supabase is unreachable the form falls back to `formEndpoint`, then to a
   `mailto:` link — it never fakes a submit.
+- **Visitor statistics → Supabase** — `track.js` (on every public page) sends one
+  page view plus a heartbeat with the visible time to `/api/track`, which adds the
+  approximate country/region/city from Vercel's geo headers and the device/browser/OS
+  from the User-Agent, then calls the `track_view` / `track_ping` RPCs. Admins see
+  it in `/admin/` → **Зочид** (visitors, visits, page views, avg. time, on the site
+  now, sources, countries, cities, pages, devices, recent visits). No cookies, no IP
+  addresses; bots and the admin's own browser (`localStorage nr.notrack`) are skipped;
+  localhost is never tracked. **One-time setup:** run `admin/supabase/site_visits.sql`
+  in the SQL Editor.
 - **Supabase keep-alive** — free-plan projects pause after 7 idle days.
   `.github/workflows/supabase-keepalive.yml` calls the `keepalive()` RPC every
   3 days (and on manual *Run workflow*). **One-time setup:** run

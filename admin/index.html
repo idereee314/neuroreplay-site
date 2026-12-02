@@ -89,6 +89,7 @@ svg.i { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none;
 .nav.active svg { stroke: var(--brand); }
 .nav .count { margin-left: auto; font: 600 11px var(--mono); padding: 1px 8px; border-radius: 99px; background: rgba(255,255,255,.07); color: var(--muted); }
 .nav .count.hot { background: var(--c); color: #fff; }
+.nav .count.live { background: var(--green); color: #04150b; }
 .side-foot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .who { font: 500 12px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row { display: flex; align-items: center; gap: 8px; }
@@ -244,6 +245,41 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
 .empty { padding: 50px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line2); border-radius: var(--r); }
 .paid-tg { border: 0; }
 
+/* ── Visitors ── */
+.stats.v5 { grid-template-columns: repeat(5, 1fr); }
+.stat.live b { color: var(--green); }
+.stat.live b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--green); margin: 0 8px 4px 0; box-shadow: 0 0 0 4px rgba(52,210,123,.18); }
+.vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.vcard { padding: 16px 18px; margin-bottom: 12px; }
+.vgrid .vcard { margin-bottom: 0; }
+.vcard h3 { margin: 0 0 12px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.vrow { position: relative; display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 9px; font-size: 13.5px; overflow: hidden; }
+.vrow + .vrow { margin-top: 4px; }
+.vrow i { position: absolute; inset: 0 auto 0 0; background: rgba(155,92,255,.13); border-radius: 9px; z-index: 0; }
+.vrow span { position: relative; z-index: 1; }
+.vrow .l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vrow .n { font: 600 12.5px var(--mono); white-space: nowrap; }
+.vrow .x { font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
+.vchart { display: flex; align-items: flex-end; gap: 3px; height: 150px; padding-top: 18px; }
+.vchart .b { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+.vchart .b i { display: block; width: 100%; max-width: 34px; border-radius: 5px 5px 2px 2px; background: var(--grad); min-height: 2px; }
+.vchart .b em { font: 600 10.5px var(--mono); font-style: normal; color: var(--muted); margin-bottom: 3px; }
+.vchart .b.zero i { background: rgba(255,255,255,.08); }
+.vaxis { display: flex; gap: 3px; margin-top: 6px; }
+.vaxis span { flex: 1; min-width: 0; text-align: center; font: 10.5px var(--mono); color: var(--faint); overflow: hidden; white-space: nowrap; }
+.vsess { display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 2fr) 70px; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 13px; }
+.vsess + .vsess { margin-top: 6px; }
+.vsess > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vsess .w { font: 12px var(--mono); color: var(--muted); }
+.vsess .sub { display: block; font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vsess .pp { color: var(--muted); font: 12px var(--mono); }
+.vsess .d { font: 600 12.5px var(--mono); text-align: right; }
+.vnote { font-size: 12px; color: var(--faint); margin: -6px 0 18px; }
+.vsec-t { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+@media (max-width: 1100px) { .stats.v5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .vgrid { grid-template-columns: 1fr; } .stats.v5 { grid-template-columns: 1fr 1fr; }
+  .vsess { grid-template-columns: 1fr auto; gap: 4px 12px; } .vsess .d { order: 1; } .vsess > div:not(.w):not(.d) { order: 2; grid-column: 1 / -1; } }
+
 .order { padding: 18px 20px; }
 .order + .order { margin-top: 10px; }
 .order-top { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
@@ -308,6 +344,7 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
 </svg>
 
@@ -332,6 +369,7 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
     <button class="nav active" data-view="issue"><svg class="i"><use href="#i-plus"/></svg><span class="lbl" data-i18n="navIssue">Шинэ лиценз</span></button>
     <button class="nav" data-view="history"><svg class="i"><use href="#i-clock"/></svg><span class="lbl" data-i18n="navHistory">Түүх</span><span class="count" id="cntHist">0</span></button>
     <button class="nav" data-view="orders"><svg class="i"><use href="#i-inbox"/></svg><span class="lbl" data-i18n="navOrders">Захиалга</span><span class="count" id="cntOrders">·</span></button>
+    <button class="nav" data-view="visits"><svg class="i"><use href="#i-chart"/></svg><span class="lbl" data-i18n="navVisits">Зочид</span><span class="count live" id="cntNow" hidden></span></button>
     <button class="nav" data-view="verify"><svg class="i"><use href="#i-shield"/></svg><span class="lbl" data-i18n="navVerify">Шалгах</span></button>
     <div class="side-foot">
       <div class="who" id="userEmail"></div>
@@ -433,6 +471,13 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
       <div id="ordersList"></div>
     </section>
 
+    <!-- VISITORS -->
+    <section class="view" id="view-visits">
+      <div class="head"><div><h1 data-i18n="visTitle">Сайтын зочид</h1><p data-i18n="visSub"></p></div>
+        <div class="tools"><div class="seg" id="visRange"></div><button class="btn sm" onclick="loadVisits()"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="refresh">Шинэчлэх</span></button></div></div>
+      <div id="visBody"></div>
+    </section>
+
     <!-- VERIFY -->
     <section class="view" id="view-verify">
       <div class="head"><div><h1 data-i18n="verifyTitle">Лиценз шалгах</h1><p data-i18n="verifySub">Хэрэглэгч "ажиллахгүй байна" гэвэл .lic эсвэл key-г энд шалгана. Апп-тай яг ижил public key-ээр баталгаажуулна.</p></div></div>
@@ -507,6 +552,20 @@ const I18N = {
     ordersTitle: 'Захиалга / Demo хүсэлт', ordersSub: 'Сайтаас ирсэн хүсэлтүүд. "Лиценз гаргах" дарахад маягт автоматаар бөглөгдөнө.',
     refresh: 'Шинэчлэх', ordersLoading: 'Ачаалж байна…', ordersEmpty: 'Захиалга алга.', ordersLoadFail: 'Уншиж чадсангүй: ',
     ordersNoTable: 'Хүснэгт үүсгээгүй бол admin/supabase/demo_requests.sql-ийг Supabase дээр ажиллуулна уу.',
+    navVisits: 'Зочид', visTitle: 'Сайтын зочид',
+    visSub: 'Хэн, хаанаас орж ирж, юу үзэж, хэр удсан. Нэргүй статистик — IP хаяг, нэр хадгалахгүй.',
+    rToday: 'Өнөөдөр', r7: '7 хоног', r30: '30 хоног', r90: '90 хоног',
+    vVisitors: 'Зочид (хүн)', vSessions: 'Зочлолт', vViews: 'Хуудас үзэлт', vAvg: 'Дундаж хугацаа / зочлолт', vNow: 'Яг одоо сайт дээр',
+    vBounce: n => `${n}% нь нэг хуудас үзээд гарсан`,
+    vDaily: 'Өдөр бүрийн зочид', vHourly: 'Өнөөдөр цаг бүрээр (хуудас үзэлт)',
+    vSources: 'Хаанаас орж ирсэн', vCountries: 'Улс', vCities: 'Хот', vPages: 'Үзсэн хуудас (үзэлт · дундаж хугацаа)',
+    vDevices: 'Төхөөрөмж', vBrowsers: 'Браузер', vOs: 'Үйлдлийн систем', vLangs: 'Сайтын хэл',
+    vRecent: 'Сүүлийн зочлолтууд', vDirect: 'Шууд (хаяг бичиж / bookmark)', vUnknown: 'Тодорхойгүй',
+    vEmpty: 'Энэ хугацаанд зочин алга. Сайт дээр track.js ажиллаж эхэлсний дараах зочлолтууд энд гарна.',
+    vNoTable: 'Хүснэгт үүсгээгүй бол admin/supabase/site_visits.sql-ийг Supabase → SQL Editor дээр нэг удаа ажиллуулна уу.',
+    vLoading: 'Ачаалж байна…', vLoadFail: 'Ачаалж чадсангүй: ',
+    vNoTrack: 'Админ нэвтэрсэн энэ browser-ийн зочлолт тоологдохгүй. Хугацаа = хуудас дэлгэцэн дээр нээлттэй байсан хугацаа.',
+    vPagesN: n => `${n} хуудас`, desktop: 'Компьютер', mobile: 'Утас', tablet: 'Таблет', vTrunc: n => `Зөвхөн сүүлийн ${n} үзэлтийг тооцов.`,
     stNew: 'Шинэ', stContacted: 'Холбогдсон', stDone: 'Дууссан', orderIssue: 'Лиценз гаргах', orderDelete: 'Устгах', orderConfirmDelete: 'Дахин дарж баталгаажуул',
     orderNoDeletePerm: 'Устгах эрх алга — delete SQL-ээ Supabase дээр ажиллуулна уу', prefilled: 'Захиалгын мэдээллээр бөглөлөө',
     verifyTitle: 'Лиценз шалгах', verifySub: 'Хэрэглэгч "ажиллахгүй байна" гэвэл .lic эсвэл key-г энд шалгана. Апп-тай яг ижил public key-ээр баталгаажуулна.',
@@ -581,6 +640,20 @@ Founder & Creator, NeuroReplay`,
     ordersTitle: 'Demo / order requests', ordersSub: 'Requests from the website. "Issue license" pre-fills the form.',
     refresh: 'Refresh', ordersLoading: 'Loading…', ordersEmpty: 'No orders.', ordersLoadFail: 'Could not load: ',
     ordersNoTable: 'If the table does not exist yet, run admin/supabase/demo_requests.sql in Supabase.',
+    navVisits: 'Visitors', visTitle: 'Website visitors',
+    visSub: 'Who came, from where, what they viewed and for how long. Anonymous — no IP addresses or names are stored.',
+    rToday: 'Today', r7: '7 days', r30: '30 days', r90: '90 days',
+    vVisitors: 'Visitors (people)', vSessions: 'Visits', vViews: 'Page views', vAvg: 'Avg. time / visit', vNow: 'On the site now',
+    vBounce: n => `${n}% left after one page`,
+    vDaily: 'Visitors per day', vHourly: 'Today by hour (page views)',
+    vSources: 'Where they came from', vCountries: 'Countries', vCities: 'Cities', vPages: 'Pages (views · avg. time)',
+    vDevices: 'Devices', vBrowsers: 'Browsers', vOs: 'Operating systems', vLangs: 'Site language',
+    vRecent: 'Recent visits', vDirect: 'Direct (typed / bookmark)', vUnknown: 'Unknown',
+    vEmpty: 'No visits in this period. Visits appear here once track.js is live on the site.',
+    vNoTable: 'If the table does not exist yet, run admin/supabase/site_visits.sql once in Supabase → SQL Editor.',
+    vLoading: 'Loading…', vLoadFail: 'Could not load: ',
+    vNoTrack: 'Visits from this browser (where you are logged in as admin) are not counted. Time = how long the page was open on screen.',
+    vPagesN: n => `${n} page${n === 1 ? '' : 's'}`, desktop: 'Desktop', mobile: 'Phone', tablet: 'Tablet', vTrunc: n => `Only the latest ${n} page views were counted.`,
     stNew: 'New', stContacted: 'Contacted', stDone: 'Done', orderIssue: 'Issue license', orderDelete: 'Delete', orderConfirmDelete: 'Click again to confirm',
     orderNoDeletePerm: 'No delete permission — run the delete SQL in Supabase', prefilled: 'Form pre-filled from the order',
     verifyTitle: 'Verify a license', verifySub: 'When a customer says it "doesn\'t work", check the .lic or key here — same public key as the app.',
@@ -626,7 +699,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-langseg] button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   dpRefreshAll();
-  if (currentUser) { renderChips(); renderPreview(); renderHist(); renderOrders(); renderFilters(); if (issued) renderResult(); }
+  if (currentUser) { renderChips(); renderPreview(); renderHist(); renderOrders(); renderFilters(); renderVisits(); if (issued) renderResult(); }
 }
 document.querySelectorAll('[data-langseg] button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; localStorage.setItem('nr_lang', lang); applyLang(); }));
 
@@ -774,10 +847,12 @@ async function showApp() {
   $('loginScreen').style.display = 'none';
   $('appShell').style.display = 'grid';
   $('userEmail').textContent = currentUser.email;
+  try { localStorage.setItem('nr.notrack', '1'); } catch (_) {} // don't count the admin's own visits
   setKind('lic', true);
   applyLang();
   loadHistory();
   loadOrders(true);
+  loadVisNow();
 }
 
 // ── Navigation ──
@@ -785,6 +860,7 @@ function go(view) {
   document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   if (view === 'orders') loadOrders();
+  if (view === 'visits') loadVisits();
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
@@ -1176,6 +1252,172 @@ $('ordersList').addEventListener('click', async e => {
     toast(t('prefilled'));
   }
 });
+
+// ── Visitors (site_visits: one row per page view, written by /api/track) ──
+const VIS_RANGES = [['1', 'rToday'], ['7', 'r7'], ['30', 'r30'], ['90', 'r90']];
+const VIS_MAX = 20000;
+let visRange = '7', visRows = null, visNow = 0, visErr = null, visTrunc = false;
+
+function renderVisRange() {
+  $('visRange').innerHTML = VIS_RANGES.map(([v, k]) => `<button data-r="${v}" class="${v === visRange ? 'on' : ''}">${esc(t(k))}</button>`).join('');
+}
+$('visRange').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b || b.dataset.r === visRange) return;
+  visRange = b.dataset.r; loadVisits();
+});
+function visSince() {
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (Number(visRange) - 1));
+  return d;
+}
+async function loadVisits() {
+  renderVisRange();
+  $('visBody').innerHTML = `<div class="empty">${esc(t('vLoading'))}</div>`;
+  const since = visSince().toISOString();
+  const rows = []; visErr = null; visTrunc = false;
+  for (let from = 0; from < VIS_MAX; from += 1000) {
+    const { data, error } = await sb.from('site_visits').select('*')
+      .gte('created_at', since).order('created_at', { ascending: false }).range(from, from + 999);
+    if (error) { visErr = error.message; break; }
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+    if (from + 1000 >= VIS_MAX) visTrunc = true;
+  }
+  visRows = visErr ? null : rows;
+  await loadVisNow();
+  renderVisits();
+}
+async function loadVisNow() {
+  const { data, error } = await sb.from('site_visits').select('visitor_id')
+    .gte('last_seen', new Date(Date.now() - 2 * 60000).toISOString()).limit(1000);
+  visNow = error ? 0 : new Set((data || []).map(r => r.visitor_id || r.id)).size;
+  const c = $('cntNow'); c.hidden = !visNow; c.textContent = visNow;
+}
+
+const fmtDur = s => {
+  s = Math.round(s || 0);
+  if (s < 60) return s + 's';
+  if (s < 3600) return Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's';
+  return Math.floor(s / 3600) + 'h ' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + 'm';
+};
+const SRC_HOSTS = [
+  [/(^|\.)google\./, 'Google'], [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, 'Facebook'], [/(^|\.)instagram\.com$/, 'Instagram'],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'], [/(^|\.)(t\.co|twitter\.com|x\.com)$/, 'X / Twitter'], [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'LinkedIn'],
+  [/(^|\.)bing\.com$/, 'Bing'], [/(^|\.)yandex\./, 'Yandex'], [/(^|\.)duckduckgo\.com$/, 'DuckDuckGo'], [/(^|\.)(chatgpt\.com|openai\.com)$/, 'ChatGPT'],
+  [/(^|\.)perplexity\.ai$/, 'Perplexity'], [/(^|\.)(t\.me|telegram\.org)$/, 'Telegram'], [/(^|\.)github\.com$/, 'GitHub'], [/(^|\.)tiktok\.com$/, 'TikTok'],
+];
+function visSource(r) {
+  const u = (r.utm_source || '').toLowerCase();
+  if (u) return u === 'facebook' || u === 'fb' ? 'Facebook' : u === 'google-ads' ? 'Google Ads' : u === 'google' ? 'Google' : r.utm_source;
+  const h = (r.ref_host || '').toLowerCase();
+  if (!h) return t('vDirect');
+  const m = SRC_HOSTS.find(([re]) => re.test(h));
+  return m ? m[1] : h;
+}
+const MN_COUNTRIES = { MN: 'Монгол', RU: 'Орос', CN: 'Хятад', KZ: 'Казахстан', UZ: 'Узбекистан', KG: 'Киргиз', KR: 'Өмнөд Солонгос', JP: 'Япон',
+  US: 'АНУ', CA: 'Канад', GB: 'Их Британи', DE: 'Герман', FR: 'Франц', TR: 'Турк', AU: 'Австрали', IN: 'Энэтхэг', NL: 'Нидерланд',
+  SG: 'Сингапур', HK: 'Хонконг', TW: 'Тайвань', AE: 'Арабын Нэгдсэн Эмират', PL: 'Польш', UA: 'Украин', IT: 'Итали', ES: 'Испани', SE: 'Швед', FI: 'Финланд', IE: 'Ирланд' };
+const VIS_PAGES = { mn: { '/': 'Нүүр хуудас', '/help': 'Гарын авлага', '/competition': 'Тэмцээний заавар', '/try': 'Браузер дээр турших', '/admin': 'Admin' },
+  en: { '/': 'Home', '/help': 'User guide', '/competition': 'Competition guide', '/try': 'Try in browser', '/admin': 'Admin' } };
+const pageName = p => { const n = (VIS_PAGES[lang] || VIS_PAGES.en)[p]; return n ? `${n} · ${p}` : p; };
+let visRegionNames = {};
+function countryName(cc) {
+  if (!cc) return t('vUnknown');
+  if (lang === 'mn' && MN_COUNTRIES[cc]) return MN_COUNTRIES[cc];
+  try {
+    const dn = visRegionNames[lang] || (visRegionNames[lang] = new Intl.DisplayNames([lang === 'mn' ? 'mn' : 'en'], { type: 'region' }));
+    return dn.of(cc) || cc;
+  } catch (_) { return cc; }
+}
+const visPlace = s => [s.city, s.country ? countryName(s.country) : ''].filter(Boolean).join(', ') || t('vUnknown');
+
+function visSessions(rows) {
+  const by = new Map();
+  rows.forEach(r => {
+    const k = r.session_id || r.id;
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(r);
+  });
+  return [...by.values()].map(list => {
+    list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    const f = list[0];
+    return {
+      start: new Date(f.created_at), last: new Date(list[list.length - 1].last_seen || f.created_at),
+      pages: list.map(r => r.path || '/'), dur: list.reduce((n, r) => n + (r.duration_sec || 0), 0),
+      source: visSource(f), country: f.country, city: f.city, device: f.device, browser: f.browser, os: f.os,
+      lang: f.lang, visitor: f.visitor_id || f.id,
+    };
+  }).sort((a, b) => b.start - a.start);
+}
+function visTop(items, keyFn, valFn) {
+  const m = new Map();
+  items.forEach(x => { const k = keyFn(x); if (k == null) return; const v = m.get(k) || { k, n: 0, extra: [] }; v.n++; if (valFn) v.extra.push(valFn(x)); m.set(k, v); });
+  return [...m.values()].sort((a, b) => b.n - a.n);
+}
+function visList(title, rows, { limit = 10, fmt = r => esc(r.k), extra = null } = {}) {
+  if (!rows.length) return '';
+  const max = rows[0].n, total = rows.reduce((n, r) => n + r.n, 0);
+  return `<div class="card vcard"><h3>${esc(title)}</h3>${rows.slice(0, limit).map(r => `
+    <div class="vrow"><i style="width:${Math.max(2, Math.round(r.n / max * 100))}%"></i><span class="l" title="${esc(r.k)}">${fmt(r)}</span>
+      ${extra ? `<span class="x">${extra(r)}</span>` : ''}<span class="n">${r.n}</span><span class="x">${Math.round(r.n / total * 100)}%</span></div>`).join('')}</div>`;
+}
+function visChart(rows, sessions) {
+  const days = Number(visRange), bars = [];
+  if (days === 1) {
+    for (let h = 0; h < 24; h++) bars.push({ l: String(h).padStart(2, '0'), n: 0 });
+    rows.forEach(r => { bars[new Date(r.created_at).getHours()].n++; });
+  } else {
+    const start = visSince();
+    for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(d.getDate() + i); bars.push({ key: ymd(d), l: `${d.getMonth() + 1}/${d.getDate()}`, set: new Set() }); }
+    const idx = new Map(bars.map((b, i) => [b.key, i]));
+    sessions.forEach(s => { const i = idx.get(ymd(s.start)); if (i != null) bars[i].set.add(s.visitor); });
+    bars.forEach(b => { b.n = b.set.size; });
+  }
+  const max = Math.max(1, ...bars.map(b => b.n));
+  const every = bars.length > 31 ? 7 : bars.length > 14 ? 3 : bars.length > 12 ? 2 : 1;
+  const showNum = bars.length <= 31;
+  return `<div class="card vcard"><h3>${esc(t(days === 1 ? 'vHourly' : 'vDaily'))}</h3>
+    <div class="vchart">${bars.map(b => `<div class="b ${b.n ? '' : 'zero'}" title="${esc(b.l)}: ${b.n}">${showNum && b.n ? `<em>${b.n}</em>` : ''}<i style="height:${Math.round(b.n / max * 100)}%"></i></div>`).join('')}</div>
+    <div class="vaxis">${bars.map((b, i) => `<span>${i % every === 0 ? esc(b.l) : ''}</span>`).join('')}</div></div>`;
+}
+function renderVisits() {
+  if (!$('visBody') || !currentUser) return;
+  renderVisRange();
+  if (visErr) { $('visBody').innerHTML = `<div class="empty">${esc(t('vLoadFail'))}${esc(visErr)}<br><br>${esc(t('vNoTable'))}</div>`; return; }
+  if (!visRows) return;
+  const rows = visRows, ses = visSessions(rows);
+  const stat = (n, l, cls = '') => `<div class="stat ${cls}"><b>${n}</b><span>${esc(l)}</span></div>`;
+  const visitors = new Set(ses.map(s => s.visitor)).size;
+  const avg = ses.length ? ses.reduce((n, s) => n + s.dur, 0) / ses.length : 0;
+  const bounce = ses.length ? Math.round(ses.filter(s => s.pages.length === 1).length / ses.length * 100) : 0;
+  let html = `<div class="stats v5">${stat(visitors, t('vVisitors'))}${stat(ses.length, t('vSessions'))}${stat(rows.length, t('vViews'))}`
+    + `${stat(fmtDur(avg), t('vAvg'))}${stat(visNow, t('vNow'), 'live')}</div>`
+    + `<p class="vnote">${esc(t('vBounce', bounce))} · ${esc(t('vNoTrack'))}${visTrunc ? ' ' + esc(t('vTrunc', VIS_MAX)) : ''}</p>`;
+  if (!rows.length) { $('visBody').innerHTML = html + `<div class="empty">${esc(t('vEmpty'))}</div>`; return; }
+
+  html += visChart(rows, ses);
+  const pages = visTop(rows, r => r.path || '/', r => r.duration_sec || 0);
+  html += `<div class="vgrid">`
+    + visList(t('vSources'), visTop(ses, s => s.source))
+    + visList(t('vPages'), pages, { fmt: r => esc(pageName(r.k)), extra: r => fmtDur(r.extra.reduce((a, b) => a + b, 0) / r.extra.length) })
+    + visList(t('vCountries'), visTop(ses, s => s.country || ''), { fmt: r => esc(r.k ? `${countryName(r.k)} (${r.k})` : t('vUnknown')) })
+    + visList(t('vCities'), visTop(ses.filter(s => s.city), s => [s.city, s.country].filter(Boolean).join(', ')))
+    + visList(t('vDevices'), visTop(ses, s => s.device || ''), { fmt: r => esc(r.k ? t(r.k) : t('vUnknown')) })
+    + visList(t('vBrowsers'), visTop(ses, s => s.browser || t('vUnknown')))
+    + visList(t('vOs'), visTop(ses, s => s.os || t('vUnknown')))
+    + visList(t('vLangs'), visTop(rows, r => (r.lang || '?').toUpperCase()))
+    + `</div>`;
+
+  const loc = lang === 'mn' ? 'mn-MN' : 'en-GB';
+  html += `<div class="vsec-t">${esc(t('vRecent'))}</div>` + ses.slice(0, 60).map(s => `
+    <div class="vsess">
+      <div class="w">${esc(s.start.toLocaleString(loc, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }))}</div>
+      <div title="${esc(visPlace(s))}">${esc(visPlace(s))}<span class="sub">${esc(s.source)}</span></div>
+      <div>${esc(s.device ? t(s.device) : '')}<span class="sub">${esc([s.browser, s.os].filter(Boolean).join(' · '))}</span></div>
+      <div class="pp" title="${esc(s.pages.join(' → '))}">${esc(t('vPagesN', s.pages.length))}: ${esc(s.pages.join(' → '))}</div>
+      <div class="d">${esc(fmtDur(s.dur))}</div>
+    </div>`).join('');
+  $('visBody').innerHTML = html;
+}
 
 // ── Verify (same rules as license.js verifyLic / verifyKey) ──
 let pubKeyP = null;
