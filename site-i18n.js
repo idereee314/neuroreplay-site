@@ -135,6 +135,10 @@ NRI18n.addTranslations({
     ru: "Нажмите T — и все камеры синхронно вернутся к одному и тому же моменту, даже без REC.",
     uz: "T tugmasini bosing — barcha kameralar sinxron ravishda bir lahzaga qaytadi, REC bosilmagan bo‘lsa ham."
   },
+  // ── Tape (scrolling strip under the hero)
+  "Multiple cameras at once": { ru: "Несколько камер сразу", uz: "Bir vaqtda bir nechta kamera" },
+  "MP4 export": { ru: "Экспорт в MP4", uz: "MP4 eksport" },
+  "Offline": { ru: "Офлайн", uz: "Oflayn" },
   "Live DVR rewind": {
     ru: "Live DVR-перемотка",
     uz: "Jonli DVR orqaga qaytarish"

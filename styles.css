@@ -214,7 +214,7 @@ section { padding: 104px 0; position: relative; }
 /* ── Tape ── */
 .tape { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .tape__in { display: flex; width: max-content; padding: 18px 0; white-space: nowrap; animation: slide 34s linear infinite; }
-.tape__in span { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--faint); text-transform: uppercase; display: inline-flex; align-items: center; gap: 32px; padding-right: 32px; }
+.tape__in > span { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--faint); text-transform: uppercase; display: inline-flex; align-items: center; gap: 32px; padding-right: 32px; }
 .tape__in b { color: var(--muted); font-weight: 500; }
 .tape__in i { color: var(--brand-b); font-style: normal; text-shadow: 0 0 10px rgba(155,92,255,.8); }
 @keyframes slide { to { transform: translateX(-50%); } }
