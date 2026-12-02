@@ -267,18 +267,46 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
 .vchart .b.zero i { background: rgba(255,255,255,.08); }
 .vaxis { display: flex; gap: 3px; margin-top: 6px; }
 .vaxis span { flex: 1; min-width: 0; text-align: center; font: 10.5px var(--mono); color: var(--faint); overflow: hidden; white-space: nowrap; }
-.vsess { display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 2fr) 70px; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 13px; }
+.vsess { display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 2fr) 70px auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 13px; }
 .vsess + .vsess { margin-top: 6px; }
 .vsess > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vsess .w { font: 12px var(--mono); color: var(--muted); }
 .vsess .sub { display: block; font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vsess .pp { color: var(--muted); font: 12px var(--mono); }
 .vsess .d { font: 600 12.5px var(--mono); text-align: right; }
+.vsess { cursor: pointer; transition: border-color .12s, background .12s; }
+.vsess:hover, .vsess:focus-visible { border-color: rgba(155,92,255,.45); background: var(--card2); }
+.vsess > .go { overflow: visible; text-align: right; }
+.vsess .go .btn { pointer-events: none; }
+.vsess .go .i { width: 14px; height: 14px; }
+.vdlg { width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--line2); border-radius: 18px; background: var(--bg2); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.vdlg::backdrop { background: rgba(2,4,10,.7); backdrop-filter: blur(3px); }
+.vdlg-in { padding: 20px 22px 24px; }
+.vdlg-h { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.vdlg-h h2 { margin: 0; font: 700 20px var(--display); flex: 1; }
+.vk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vk { padding: 10px 12px; border-radius: 11px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.vk span { display: block; font: 600 10.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+.vk b { display: block; font-weight: 500; font-size: 13.5px; overflow-wrap: anywhere; }
+.vk a { color: var(--brand); }
+.vpages { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vp { display: grid; grid-template-columns: 76px minmax(0, 1fr) 70px 70px; gap: 12px; align-items: start; padding: 10px 14px; font-size: 13px; }
+.vp + .vp { border-top: 1px solid var(--line); }
+.vp-h { background: rgba(255,255,255,.03); font: 600 10.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+.vp .w { font: 12px var(--mono); color: var(--muted); }
+.vp .d { font: 600 12.5px var(--mono); text-align: right; }
+.vp-h span:nth-child(n+3) { text-align: right; }
+.vp .pg { min-width: 0; }
+.vp .pg b { display: block; font-weight: 600; }
+.vp .pg a { display: block; font: 12px var(--mono); color: var(--brand); overflow-wrap: anywhere; text-decoration: none; }
+.vp .pg a:hover { text-decoration: underline; }
+.vp .pg small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 2px; }
+@media (max-width: 620px) { .vk-grid { grid-template-columns: 1fr; } .vp { grid-template-columns: 1fr auto auto; } .vp .w { grid-column: 1 / -1; } .vp-h { display: none; } }
 .vnote { font-size: 12px; color: var(--faint); margin: -6px 0 18px; }
 .vsec-t { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
 @media (max-width: 1100px) { .stats.v5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 820px) { .vgrid { grid-template-columns: 1fr; } .stats.v5 { grid-template-columns: 1fr 1fr; }
-  .vsess { grid-template-columns: 1fr auto; gap: 4px 12px; } .vsess .d { order: 1; } .vsess > div:not(.w):not(.d) { order: 2; grid-column: 1 / -1; } }
+  .vsess { grid-template-columns: 1fr auto; gap: 4px 12px; } .vsess .d { order: 1; } .vsess > div:not(.w):not(.d) { order: 2; grid-column: 1 / -1; } .vsess > .go { text-align: left; } }
 
 .order { padding: 18px 20px; }
 .order + .order { margin-top: 10px; }
@@ -492,6 +520,13 @@ input[type=number].in::-webkit-inner-spin-button { opacity: .4; }
   </main>
 </div>
 
+<dialog id="visDlg" class="vdlg" aria-labelledby="visDlgT">
+  <div class="vdlg-in">
+    <div class="vdlg-h"><h2 id="visDlgT" data-i18n="vSession">Зочлолтын дэлгэрэнгүй</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <div id="visDlgBody"></div>
+  </div>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -553,6 +588,10 @@ const I18N = {
     refresh: 'Шинэчлэх', ordersLoading: 'Ачаалж байна…', ordersEmpty: 'Захиалга алга.', ordersLoadFail: 'Уншиж чадсангүй: ',
     ordersNoTable: 'Хүснэгт үүсгээгүй бол admin/supabase/demo_requests.sql-ийг Supabase дээр ажиллуулна уу.',
     navVisits: 'Зочид', visTitle: 'Сайтын зочид',
+    vDetails: 'Дэлгэрэнгүй', vSession: 'Зочлолтын дэлгэрэнгүй', vWhen: 'Хугацаа', vTotal: 'Нийт байсан', vPlace: 'Байршил', vFrom: 'Хаанаас орж ирсэн',
+    vRefUrl: 'Ирсэн холбоос', vCampaign: 'Кампанит ажил (UTM)', vDevice: 'Төхөөрөмж', vScreen: 'Дэлгэцийн хэмжээ', vLang: 'Сайтын хэл', vVisitor: 'Зочин',
+    vVisitorN: n => n > 1 ? `Эргэж ирсэн — энэ хугацаанд ${n} удаа зочилсон` : 'Энэ хугацаанд анх удаа зочилсон',
+    vPagesSeen: 'Үзсэн хуудсууд (дарааллаар)', vColTime: 'Цаг', vColPage: 'Хуудас / URL', vColStay: 'Байсан', vColScroll: 'Гүйлгэсэн',
     visSub: 'Хэн, хаанаас орж ирж, юу үзэж, хэр удсан. Нэргүй статистик — IP хаяг, нэр хадгалахгүй.',
     rToday: 'Өнөөдөр', r7: '7 хоног', r30: '30 хоног', r90: '90 хоног',
     vVisitors: 'Зочид (хүн)', vSessions: 'Зочлолт', vViews: 'Хуудас үзэлт', vAvg: 'Дундаж хугацаа / зочлолт', vNow: 'Яг одоо сайт дээр',
@@ -641,6 +680,10 @@ Founder & Creator, NeuroReplay`,
     refresh: 'Refresh', ordersLoading: 'Loading…', ordersEmpty: 'No orders.', ordersLoadFail: 'Could not load: ',
     ordersNoTable: 'If the table does not exist yet, run admin/supabase/demo_requests.sql in Supabase.',
     navVisits: 'Visitors', visTitle: 'Website visitors',
+    vDetails: 'Details', vSession: 'Visit details', vWhen: 'Time', vTotal: 'Total time', vPlace: 'Location', vFrom: 'Came from',
+    vRefUrl: 'Referring link', vCampaign: 'Campaign (UTM)', vDevice: 'Device', vScreen: 'Screen size', vLang: 'Site language', vVisitor: 'Visitor',
+    vVisitorN: n => n > 1 ? `Returning — ${n} visits in this period` : 'First visit in this period',
+    vPagesSeen: 'Pages viewed (in order)', vColTime: 'Time', vColPage: 'Page / URL', vColStay: 'Stayed', vColScroll: 'Scrolled',
     visSub: 'Who came, from where, what they viewed and for how long. Anonymous — no IP addresses or names are stored.',
     rToday: 'Today', r7: '7 days', r30: '30 days', r90: '90 days',
     vVisitors: 'Visitors (people)', vSessions: 'Visits', vViews: 'Page views', vAvg: 'Avg. time / visit', vNow: 'On the site now',
@@ -1337,7 +1380,7 @@ function visSessions(rows) {
     if (!by.has(k)) by.set(k, []);
     by.get(k).push(r);
   });
-  return [...by.values()].map(list => {
+  return [...by.entries()].map(([key, list]) => {
     list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
     const f = list[0];
     return {
@@ -1345,6 +1388,8 @@ function visSessions(rows) {
       pages: list.map(r => r.path || '/'), dur: list.reduce((n, r) => n + (r.duration_sec || 0), 0),
       source: visSource(f), country: f.country, city: f.city, device: f.device, browser: f.browser, os: f.os,
       lang: f.lang, visitor: f.visitor_id || f.id,
+      key, rows: list, region: f.region, ref: f.referrer, refHost: f.ref_host, screen: f.screen,
+      utm: [f.utm_source, f.utm_medium, f.utm_campaign].filter(Boolean).join(' / '),
     };
   }).sort((a, b) => b.start - a.start);
 }
@@ -1395,7 +1440,7 @@ function renderVisits() {
   if (!rows.length) { $('visBody').innerHTML = html + `<div class="empty">${esc(t('vEmpty'))}</div>`; return; }
 
   html += visChart(rows, ses);
-  const pages = visTop(rows, r => r.path || '/', r => r.duration_sec || 0);
+  const pages = visTop(rows, r => (r.path || '/').split('?')[0], r => r.duration_sec || 0);
   html += `<div class="vgrid">`
     + visList(t('vSources'), visTop(ses, s => s.source))
     + visList(t('vPages'), pages, { fmt: r => esc(pageName(r.k)), extra: r => fmtDur(r.extra.reduce((a, b) => a + b, 0) / r.extra.length) })
@@ -1408,16 +1453,59 @@ function renderVisits() {
     + `</div>`;
 
   const loc = lang === 'mn' ? 'mn-MN' : 'en-GB';
+  visSes = ses;
   html += `<div class="vsec-t">${esc(t('vRecent'))}</div>` + ses.slice(0, 60).map(s => `
-    <div class="vsess">
+    <div class="vsess" data-sk="${esc(s.key)}" role="button" tabindex="0" title="${esc(t('vDetails'))}">
       <div class="w">${esc(s.start.toLocaleString(loc, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }))}</div>
       <div title="${esc(visPlace(s))}">${esc(visPlace(s))}<span class="sub">${esc(s.source)}</span></div>
       <div>${esc(s.device ? t(s.device) : '')}<span class="sub">${esc([s.browser, s.os].filter(Boolean).join(' · '))}</span></div>
       <div class="pp" title="${esc(s.pages.join(' → '))}">${esc(t('vPagesN', s.pages.length))}: ${esc(s.pages.join(' → '))}</div>
       <div class="d">${esc(fmtDur(s.dur))}</div>
+      <div class="go"><span class="btn sm">${esc(t('vDetails'))} ${icon('arrow')}</span></div>
     </div>`).join('');
   $('visBody').innerHTML = html;
 }
+
+let visSes = [];
+function openVisit(key) {
+  const sv = visSes.find(x => x.key === key); if (!sv) return;
+  const loc = lang === 'mn' ? 'mn-MN' : 'en-GB';
+  const tm = d => d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const day = sv.start.toLocaleDateString(loc, { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const visits = visSes.filter(x => x.visitor === sv.visitor).length;
+  const kv = (k, v) => v ? `<div class="vk"><span>${esc(t(k))}</span><b>${v}</b></div>` : '';
+  const refLink = sv.ref ? `<a href="${esc(sv.ref)}" target="_blank" rel="noopener noreferrer">${esc(sv.ref)}</a>` : '';
+  const place = [sv.city, sv.region && sv.region !== sv.city && !/^\d+$/.test(sv.region) ? sv.region : '', sv.country ? `${countryName(sv.country)} (${sv.country})` : ''].filter(Boolean).join(', ');
+  $('visDlgBody').innerHTML = `
+    <div class="vk-grid">
+      ${kv('vWhen', esc(`${day} · ${tm(sv.start)} – ${tm(sv.last)}`))}
+      ${kv('vTotal', esc(fmtDur(sv.dur)) + ' · ' + esc(t('vPagesN', sv.rows.length)))}
+      ${kv('vPlace', esc(place || t('vUnknown')))}
+      ${kv('vFrom', esc(sv.source))}
+      ${kv('vRefUrl', refLink)}
+      ${kv('vCampaign', esc(sv.utm))}
+      ${kv('vDevice', esc([sv.device ? t(sv.device) : '', sv.browser, sv.os].filter(Boolean).join(' · ')))}
+      ${kv('vScreen', esc(sv.screen))}
+      ${kv('vLang', esc((sv.lang || '').toUpperCase()))}
+      ${kv('vVisitor', esc(t('vVisitorN', visits)))}
+    </div>
+    <div class="vsec-t">${esc(t('vPagesSeen'))}</div>
+    <div class="vpages">
+      <div class="vp vp-h"><span>${esc(t('vColTime'))}</span><span>${esc(t('vColPage'))}</span><span>${esc(t('vColStay'))}</span><span>${esc(t('vColScroll'))}</span></div>
+      ${sv.rows.map((r, i) => {
+        const p = r.path || '/', url = location.origin + p;
+        return `<div class="vp"><span class="w">${esc(tm(new Date(r.created_at)))}</span>
+          <span class="pg"><b>${i + 1}. ${esc(pageName(p.split('?')[0]))}</b><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>${r.title ? `<small>${esc(r.title)}</small>` : ''}</span>
+          <span class="d">${esc(fmtDur(r.duration_sec))}</span><span class="d">${r.max_scroll != null ? esc(r.max_scroll + '%') : '—'}</span></div>`;
+      }).join('')}
+    </div>`;
+  const dlg = $('visDlg');
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+$('visBody').addEventListener('click', e => { const r = e.target.closest('[data-sk]'); if (r) openVisit(r.dataset.sk); });
+$('visBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sk) { e.preventDefault(); openVisit(e.target.dataset.sk); } });
+$('visDlg').addEventListener('click', e => { if (e.target === $('visDlg') || e.target.closest('[data-close]')) $('visDlg').close(); });
 
 // ── Verify (same rules as license.js verifyLic / verifyKey) ──
 let pubKeyP = null;

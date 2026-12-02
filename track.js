@@ -45,10 +45,17 @@
     if (document.referrer && new URL(document.referrer).host !== location.host) ref = document.referrer;
   } catch (e) {}
   var q = new URLSearchParams(location.search);
+  // the query string (e.g. ?lang=mn, utm_*) is kept; long ad click ids are not
+  function cleanQuery() {
+    var c = new URLSearchParams(location.search);
+    ['fbclid', 'gclid', 'msclkid', 'yclid', 'igshid'].forEach(function (k) { c.delete(k); });
+    var str = c.toString();
+    return str ? '?' + str : '';
+  }
 
   send({
     t: 'view', id: id, vid: vid, sid: sid,
-    path: location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/',
+    path: (location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/') + cleanQuery(),
     title: document.title,
     lang: (document.documentElement.getAttribute('lang') || '').slice(0, 10),
     ref: ref,
