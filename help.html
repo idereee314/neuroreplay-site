@@ -47,6 +47,10 @@
   figcaption { padding: 11px 16px; font-size: 13.5px; color: var(--muted); background: var(--card); border-top: 1px solid var(--line); }
   .note { border-left: 3px solid var(--amber); background: rgba(255,176,46,.08); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 16px 0; }
   .note p { margin: 0; color: var(--ink); }
+  .opts { margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+  .opts dt { padding: 14px 18px 4px; font-weight: 600; color: var(--ink); border-top: 1px solid var(--line); }
+  .opts dt:nth-child(-n+2) { border-top: 0; }
+  .opts dd { margin: 0; padding: 0 18px 14px; font-size: 14.5px; }
   .note.tip { border-left-color: #2fd17c; background: rgba(47,209,124,.08); }
   .tbl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
   .tbl th, .tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -175,8 +179,8 @@
         <li data-en><a href="#cameras"><b>Pick cameras</b></a> — choose the camera count, pick a camera on each tile and press <b>START</b>.</li>
         <li data-mn><a href="#record"><b>Бичих</b></a> — <b>БИЧИХ</b> эсвэл <kbd>R</kbd>. Бичиж эхэлмэгц live timeline гарч ирнэ.</li>
         <li data-en><a href="#record"><b>Record</b></a> — <b>REC</b> or <kbd>R</kbd>. The live timeline appears as soon as recording starts.</li>
-        <li data-mn><a href="#timeline"><b>Дахин үзэх</b></a> — timeline дээрх агшин дээр дарж бүх камераар replay хийгээд <b>● LIVE</b>-ээр буцна.</li>
-        <li data-en><a href="#timeline"><b>Replay</b></a> — click a moment on the timeline to replay every camera, then <b>● LIVE</b> to go back.</li>
+        <li data-mn><a href="#timeline"><b>Дахин үзэх</b></a> — timeline дээрх агшин дээр дарж бүх камераар replay хийгээд <b>● LIVE</b>-ээр буцна. Товч илүү тохиромжтой бол <a href="#replay-button">timeline-ийг унтрааж ДАХИН ҮЗЭХ товч ашиглана</a>.</li>
+        <li data-en><a href="#timeline"><b>Replay</b></a> — click a moment on the timeline to replay every camera, then <b>● LIVE</b> to go back. Prefer a button? <a href="#replay-button">Turn the timeline off and use REPLAY</a>.</li>
       </ol>
     </section>
 
@@ -478,14 +482,32 @@
         <li data-mn>Санах ойд хэдэн минут хадгалахыг <b>Тохиргоо → Replay → Instant replay (санах ойд) → Хадгалах хугацаа</b>-аас сонгоно. Хуучирсан агшин руу дарвал “Тэр агшин replay санах ойд байхгүй” гэж гарна — тэр үед Library-ээс бүтэн бичлэгийг нээнэ.</li>
         <li data-en>Choose how many minutes stay in memory in <b>Settings → Replay → Instant replay buffer → Keep last</b>. An older moment shows “That moment is no longer in replay memory” — open the full recording from the Library instead.</li>
       </ul>
-      <h3><span data-mn>Асаах / унтраах</span><span data-en>Turn it on or off</span></h3>
-      <p><span class="path"><span data-mn>Тохиргоо</span><span data-en>Settings</span><i>→</i><span>Replay</span><i>→</i><span>Live timeline</span></span></p>
-      <p data-mn>Унтраавал хуучин аргаар ажиллана: <b>ДАХИН ҮЗЭХ</b> товч зөвхөн бичлэгийн үед харагдаж, тусдаа replay дэлгэц нээнэ.</p>
-      <p data-en>When it’s off the app works the classic way: the <b>REPLAY</b> button shows only while recording and opens a separate replay screen.</p>
-      <figure>
-        <img src="assets/help/mn/12-settings-replay.png" data-i18n-src="assets/help/{lang}/12-settings-replay.png" alt="Replay settings with the live timeline switch" width="1264" height="755" loading="lazy" />
-        <figcaption><span data-mn>Тохиргоо → Replay: Автомат replay (хурд, давталт), <b>Live timeline</b>, Replay буцах (сек), гараар тоглуулах хурд, Instant replay буфер ба хадгалах хугацаа.</span><span data-en>Settings → Replay: Auto replay (speed, plays), <b>Live timeline</b>, replay back (sec), manual playback speed, the instant replay buffer and how long it keeps.</span></figcaption>
-      </figure>
+      <h3 id="replay-button"><span data-mn>Live timeline-ийн оронд ДАХИН ҮЗЭХ товч ашиглах</span><span data-en>Use the REPLAY button instead of the live timeline</span></h3>
+      <p data-mn>Зарим шүүгч timeline дээр дарахаас илүү нэг том товч дарж, сүүлийн хэдэн секундийг шууд харахыг илүүд үздэг. Live timeline унтраахад доод самбарт шар <b>ДАХИН ҮЗЭХ</b> товч гарч ирнэ.</p>
+      <p data-en>Some referees prefer one big button that shows the last few seconds over clicking on a timeline. Turn the live timeline off and a yellow <b>REPLAY</b> button appears in the bottom bar.</p>
+      <ol class="steps">
+        <li data-mn>Баруун дээд буланд байгаа <b>⚙ Тохиргоо</b> товч (эсвэл <kbd>Ctrl</kbd>+<kbd>,</kbd>) дарна.</li>
+        <li data-en>Press the <b>⚙ Settings</b> button in the top-right corner (or <kbd>Ctrl</kbd>+<kbd>,</kbd>).</li>
+        <li data-mn><b>Replay</b> хэсгийн <b>Live timeline</b> унтраалгыг унтраана (саарал болно). Тохиргоо шууд хадгалагдаж, дараагийн удаа программ нээхэд ч хэвээр үлдэнэ.</li>
+        <li data-en>In the <b>Replay</b> section switch <b>Live timeline</b> off (it turns grey). It is saved at once and stays that way next time you open the app.</li>
+        <li data-mn>Тохиргоог хааж, камерууд асаагаад <b>БИЧИХ</b> дарна. Бичиж эхлэхэд <b>ДАХИН ҮЗЭХ</b> товч гарч ирнэ — бичлэг хийгээгүй үед энэ товч харагдахгүй, учир нь replay хийх зүйл санах ойд байхгүй.</li>
+        <li data-en>Close Settings, start the cameras and press <b>REC</b>. The <b>REPLAY</b> button appears once recording starts — it is hidden when you aren’t recording, because there is nothing in memory to replay.</li>
+        <li data-mn><b>ДАХИН ҮЗЭХ</b> (эсвэл <kbd>T</kbd>) дарахад бүх камер <b>Replay буцах (сек)</b>-д заасан секундээр (анхдагч 10 сек) ухарч зэрэг тоглоно. Бичлэг энэ хооронд тасралтгүй үргэлжилнэ.</li>
+        <li data-en>Press <b>REPLAY</b> (or <kbd>T</kbd>): every camera goes back by the <b>Replay back (sec)</b> amount (10 s by default) and plays together. Recording carries on without a break.</li>
+        <li data-mn>Дахин <b>ДАХИН ҮЗЭХ</b>, <b>Шууд руу буцах</b> эсвэл <kbd>Esc</kbd> дарвал live руу буцна. <b>Автомат replay</b> асаалттай бол replay дуусахдаа live руу өөрөө буцна (<a href="#auto-replay">доор тайлбарласан</a>).</li>
+        <li data-en>Press <b>REPLAY</b> again, <b>Back to live</b> or <kbd>Esc</kbd> to return to live. With <b>Auto replay</b> on, the replay returns to live by itself when it finishes (<a href="#auto-replay">explained below</a>).</li>
+      </ol>
+      <div class="figs">
+        <figure>
+          <img src="assets/help/mn/15-settings-timeline-off.png" data-i18n-src="assets/help/{lang}/15-settings-timeline-off.png" alt="Settings → Replay with the live timeline switched off" width="1264" height="755" loading="lazy" />
+          <figcaption><span data-mn>Тохиргоо → Replay: <b>Live timeline</b> унтраалттай (саарал).</span><span data-en>Settings → Replay: <b>Live timeline</b> switched off (grey).</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/help/mn/16-replay-button.png" data-i18n-src="assets/help/{lang}/16-replay-button.png" alt="The REPLAY button in the bottom bar while recording" width="1264" height="755" loading="lazy" />
+          <figcaption><span data-mn>Бичиж байх үед доод самбарт шар <b>ДАХИН ҮЗЭХ <kbd>T</kbd></b> товч гарна; timeline байхгүй.</span><span data-en>While recording the yellow <b>REPLAY <kbd>T</kbd></b> button sits in the bottom bar; no timeline.</span></figcaption>
+        </figure>
+      </div>
+      <div class="note tip"><p data-mn>Timeline-ийг буцааж асаахад <b>ДАХИН ҮЗЭХ</b> товч дахин нуугдана. Хоёр горимд хоёуланд нь <kbd>T</kbd> товч ажилладаг.</p><p data-en>Switch the timeline back on and the <b>REPLAY</b> button hides again. <kbd>T</kbd> works in both modes.</p></div>
     </section>
 
     <!-- ─────────────────────────────── 10 Tags -->
@@ -516,9 +538,57 @@
       <h2><span class="n">11</span><span data-mn>Instant Replay ба шинжилгээ</span><span data-en>Instant Replay and review</span></h2>
       <p data-mn>Бичлэг үргэлжилж байх үед <kbd>T</kbd> (эсвэл live timeline унтраалттай бол <b>ДАХИН ҮЗЭХ</b> товч) дарахад сүүлийн агшин бүх камераар нээгдэнэ.</p>
       <p data-en>While recording, press <kbd>T</kbd> (or the <b>REPLAY</b> button when the live timeline is off) to open the latest moment on every camera.</p>
-      <h3><span data-mn>Автомат replay</span><span data-en>Auto replay</span></h3>
-      <p data-mn><b>Тохиргоо → Replay → Автомат replay</b> асаалттай бол replay сүүлийн секундуудыг сонгосон хурдаар (жишээ нь 0.5×) <b>Давталт</b>-ын тоогоор тоглуулаад live руу өөрөө буцна. Дээд талд <code>AUTO 0.5× · 1/1 · live in 4s</code> гэж харагдана. Аль нэг товч дарвал replay нээлттэй үлдэнэ; <b>Барих</b> — буцахыг зогсооно.</p>
-      <p data-en>With <b>Settings → Replay → Auto replay</b> on, the replay plays the last seconds at the chosen speed (for example 0.5×) the set number of <b>Plays</b>, then goes back to live by itself. The top shows <code>AUTO 0.5× · 1/1 · live in 4s</code>. Pressing any button keeps the replay open; <b>Hold</b> stops the return.</p>
+      <h3 id="auto-replay"><span data-mn>Автомат replay — юу хийдэг вэ?</span><span data-en>Auto replay — what does it do?</span></h3>
+      <p data-mn>Автомат replay бол <b>“нэг товч дараад л болоо”</b> горим. Шүүгч <b>ДАХИН ҮЗЭХ</b> (эсвэл <kbd>T</kbd>) дармагц программ өөрөө:</p>
+      <p data-en>Auto replay is a <b>“press once and forget”</b> mode. As soon as the referee presses <b>REPLAY</b> (or <kbd>T</kbd>), the app by itself:</p>
+      <ol class="steps">
+        <li data-mn>бүх камерыг <b>Replay буцах (сек)</b>-д заасан хугацаагаар ухраана (анхдагч: 10 сек өмнө);</li>
+        <li data-en>takes every camera back by <b>Replay back (sec)</b> (default: 10 seconds);</li>
+        <li data-mn>тэр хэсгийг <b>Хурд</b>-д заасан удаашруулалтаар тоглуулна (анхдагч 0.5× — хагас хурд);</li>
+        <li data-en>plays that stretch at the slow-motion <b>Speed</b> you chose (default 0.5× — half speed);</li>
+        <li data-mn><b>Давталт</b>-д заасан тоогоор (1, 2 эсвэл 3 удаа) дахин дахин эхнээс нь тоглуулна;</li>
+        <li data-en>plays it again from the start as many times as <b>Plays</b> says (1, 2 or 3);</li>
+        <li data-mn>дуусмагц хэн ч юу ч дарахгүйгээр <b>live руу өөрөө буцна</b>.</li>
+        <li data-en>then <b>goes back to live on its own</b> — nobody has to press anything.</li>
+      </ol>
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th><span data-mn>Тохиргоо</span><span data-en>Setting</span></th><th><span data-mn>Утга</span><span data-en>Values</span></th><th><span data-mn>Юу гэсэн үг вэ</span><span data-en>What it means</span></th></tr></thead>
+        <tbody>
+          <tr><td><span data-mn><b>Автомат replay</b> (унтраалга)</span><span data-en><b>Auto replay</b> (switch)</span></td><td><span data-mn>Асаалттай (анхдагч) / унтраалттай</span><span data-en>On (default) / off</span></td><td><span data-mn>Асаалттай — replay өөрөө тоглоод өөрөө хаагдана. Унтраалттай — replay нээгдээд <b>Гараар тоглуулах хурд</b>-аар тоглож, та өөрөө хаах хүртэл нээлттэй байна.</span><span data-en>On — the replay plays and closes by itself. Off — the replay opens, plays at the <b>Manual playback speed</b> and stays open until you close it.</span></td></tr>
+          <tr><td><span data-mn><b>Хурд</b></span><span data-en><b>Speed</b></span></td><td><code>0.25×</code> · <code>0.5×</code> · <code>1×</code></td><td><span data-mn>Replay хэр удаан тоглох вэ. <code>1×</code> — жинхэнэ хурд, <code>0.5×</code> — 2 дахин удаан, <code>0.25×</code> — 4 дахин удаан. Хурдан үйлдэл (шидэлт, цохилт) харахад 0.5× эсвэл 0.25× тохиромжтой.</span><span data-en>How slowly the replay plays. <code>1×</code> is real time, <code>0.5×</code> twice as slow, <code>0.25×</code> four times as slow. 0.5× or 0.25× suits fast actions (throws, strikes).</span></td></tr>
+          <tr><td><span data-mn><b>Давталт</b></span><span data-en><b>Plays</b></span></td><td><code>1</code> · <code>2</code> · <code>3</code></td><td><span data-mn>Нэг ижил хэсгийг хэдэн удаа тоглуулах вэ. <code>2</code> бол эхний удаа дуусмагц дахиад эхнээс нь тоглуулж, дараа нь live руу буцна.</span><span data-en>How many times the same stretch is played. With <code>2</code> it plays once, starts over from the beginning, then returns to live.</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p data-mn><b>Хэр удаан үргэлжлэх вэ?</b> Replay-ийн нийт хугацаа ≈ <b>Replay буцах (сек) ÷ Хурд × Давталт</b>. Жишээ нь:</p>
+      <p data-en><b>How long does it take?</b> Total replay time ≈ <b>Replay back (sec) ÷ Speed × Plays</b>. For example:</p>
+      <ul>
+        <li data-mn>10 сек, <code>0.5×</code>, <code>1</code> давталт → 10 ÷ 0.5 = <b>20 секунд</b> replay, дараа нь live.</li>
+        <li data-en>10 s, <code>0.5×</code>, <code>1</code> play → 10 ÷ 0.5 = <b>20 seconds</b> of replay, then live.</li>
+        <li data-mn>10 сек, <code>0.5×</code>, <code>2</code> давталт → 20 × 2 = <b>40 секунд</b>.</li>
+        <li data-en>10 s, <code>0.5×</code>, <code>2</code> plays → 20 × 2 = <b>40 seconds</b>.</li>
+        <li data-mn>5 сек, <code>0.25×</code>, <code>1</code> давталт → 5 ÷ 0.25 = <b>20 секунд</b> (богино агшинг маш удаан).</li>
+        <li data-en>5 s, <code>0.25×</code>, <code>1</code> play → 5 ÷ 0.25 = <b>20 seconds</b> (a short moment, very slowly).</li>
+        <li data-mn>10 сек, <code>1×</code>, <code>1</code> давталт → <b>10 секунд</b>, жинхэнэ хурдаар.</li>
+        <li data-en>10 s, <code>1×</code>, <code>1</code> play → <b>10 seconds</b> at real speed.</li>
+      </ul>
+      <figure>
+        <img src="assets/help/mn/17-auto-replay.png" data-i18n-src="assets/help/{lang}/17-auto-replay.png" alt="Auto replay running with the AUTO chip and Hold button" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Автомат replay явж байна: доод хэсэгт <code>AUTO 0.5× · 1/1 · 15с-д live</code> — <b>0.5×</b> хурдаар, <b>1/1</b> давталтын эхнийх, <b>15 секундын дараа</b> live руу буцна. Хажууд нь <b>Барих</b> товч.</span><span data-en>Auto replay running: the bottom reads <code>AUTO 0.5× · 1/1 · live in 15s</code> — at <b>0.5×</b>, play <b>1 of 1</b>, back to live <b>in 15 seconds</b>. Next to it is the <b>Hold</b> button.</span></figcaption>
+      </figure>
+      <h3><span data-mn>Автомат replay-г зогсоож, өөрөө удирдах</span><span data-en>Stopping auto replay and taking control</span></h3>
+      <ul>
+        <li data-mn><b>Барих</b> товч — live руу автоматаар буцахыг цуцална. Replay нээлттэй үлдэж, та өөрөө удирдана.</li>
+        <li data-en><b>Hold</b> — cancels the automatic return to live. The replay stays open and you take over.</li>
+        <li data-mn>Replay явж байхад <b>аль нэг удирдлага</b> ашиглавал (зогсоох <kbd>Space</kbd>, кадраар <kbd>←</kbd>/<kbd>→</kbd>, timeline чирэх, хурд солих, урвуу <kbd>J</kbd>, tag руу үсрэх) мөн автомат горим цуцлагдаж, replay нээлттэй үлдэнэ. Ингэснээр маргаантай агшныг шүүгч тайван нягталж чадна.</li>
+        <li data-en>Using <b>any control</b> while it plays (pause <kbd>Space</kbd>, frame step <kbd>←</kbd>/<kbd>→</kbd>, dragging the timeline, changing speed, reverse <kbd>J</kbd>, jumping to a tag) also cancels auto mode and keeps the replay open, so a disputed moment can be checked calmly.</li>
+        <li data-mn>Дуусгахдаа <b>Шууд руу буцах</b>, <kbd>T</kbd> эсвэл <kbd>Esc</kbd> дарна.</li>
+        <li data-en>When done press <b>Back to live</b>, <kbd>T</kbd> or <kbd>Esc</kbd>.</li>
+        <li data-mn>Автомат replay зөвхөн <b>ДАХИН ҮЗЭХ</b> товч / <kbd>T</kbd>-д ажиллана. <b>Live timeline</b> дээрх агшин дээр дарж нээсэн replay автоматаар хаагдахгүй — <b>● LIVE</b> дарах хүртэл нээлттэй.</li>
+        <li data-en>Auto replay applies only to the <b>REPLAY</b> button / <kbd>T</kbd>. A replay opened by clicking a moment on the <b>live timeline</b> never closes by itself — it stays open until you press <b>● LIVE</b>.</li>
+      </ul>
+      <h3><span data-mn>Replay-ийн дэлгэц</span><span data-en>The replay screen</span></h3>
       <figure>
         <img src="assets/help/mn/03-replay.png" data-i18n-src="assets/help/{lang}/03-replay.png" alt="Instant Replay with every camera" width="1264" height="755" loading="lazy" />
         <figcaption><span data-mn>Instant Replay: бүх камер зэрэг, frame-ийн шугам, <code>« ‹ ◀ ❚❚ › »</code>, AUTO удаашруулалт, 0.25×–1× хурд, <b>Шууд руу буцах</b>.</span><span data-en>Instant Replay: every camera together, the frame ruler, <code>« ‹ ◀ ❚❚ › »</code>, AUTO slow motion, 0.25×–1× speed and <b>Back to live</b>.</span></figcaption>
@@ -727,7 +797,9 @@
       </div>
       <p data-mn>Mac дээр <kbd>Ctrl</kbd>-ийн оронд <kbd>⌘ Cmd</kbd> ашиглана.</p>
       <p data-en>On a Mac use <kbd>⌘ Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
-      <h3><span data-mn>Тохиргооны самбар (⚙ эсвэл <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span><span data-en>The Settings panel (⚙ or <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span></h3>
+      <h3 id="settings"><span data-mn>Тохиргооны самбар (⚙ эсвэл <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span><span data-en>The Settings panel (⚙ or <kbd>Ctrl</kbd>+<kbd>,</kbd>)</span></h3>
+      <p data-mn>Баруун дээд буланд байгаа <b>⚙</b> товч, <b>Харах → Тохиргоо</b> эсвэл <kbd>Ctrl</kbd>+<kbd>,</kbd> дарахад баруун талаас самбар гарч, <b>Тохиргоо</b> tab нээгдэнэ. Өөрчлөлт бүр <b>шууд хадгалагдана</b> — “Хадгалах” товч байхгүй, программ хаагаад нээсэн ч хэвээр үлдэнэ. Доорх хүснэгт товч тойм, түүний доор тохиргоо бүрийг дэлгэрэнгүй тайлбарласан.</p>
+      <p data-en>Press <b>⚙</b> in the top-right corner, <b>View → Open Settings</b> or <kbd>Ctrl</kbd>+<kbd>,</kbd>: a panel slides in from the right on the <b>Settings</b> tab. Every change is <b>saved immediately</b> — there is no “Save” button, and it survives closing the app. The table below is a quick overview; every option is explained in detail after it.</p>
       <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th><span data-mn>Хэсэг</span><span data-en>Section</span></th><th><span data-mn>Тохиргоо</span><span data-en>Settings</span></th></tr></thead>
@@ -740,6 +812,94 @@
         </tbody>
       </table>
       </div>
+
+      <h3><span data-mn>Replay хэсэг — дэлгэрэнгүй</span><span data-en>Replay section — in detail</span></h3>
+      <figure>
+        <img src="assets/help/mn/12-settings-replay.png" data-i18n-src="assets/help/{lang}/12-settings-replay.png" alt="Settings → Replay" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>Тохиргоо → Replay хэсэг (анхдагч утгуудтай).</span><span data-en>Settings → Replay section (default values).</span></figcaption>
+      </figure>
+      <dl class="opts">
+        <dt data-mn>Автомат replay · Хурд · Давталт</dt><dt data-en>Auto replay · Speed · Plays</dt>
+        <dd data-mn><b>ДАХИН ҮЗЭХ</b> / <kbd>T</kbd> дарахад сүүлийн секундуудыг удаашруулж тоглуулаад live руу өөрөө буцах эсэх. <b>Хурд</b> (0.25× / 0.5× / 1×, анхдагч 0.5×) — хэр удаан тоглох, <b>Давталт</b> (1 / 2 / 3, анхдагч 1) — хэдэн удаа давтах. Жишээ, тооцоолол: <a href="#auto-replay">Автомат replay</a>.</dd>
+        <dd data-en>Whether <b>REPLAY</b> / <kbd>T</kbd> plays the last seconds in slow motion and then returns to live by itself. <b>Speed</b> (0.25× / 0.5× / 1×, default 0.5×) — how slowly; <b>Plays</b> (1 / 2 / 3, default 1) — how many times. Examples and timing: <a href="#auto-replay">Auto replay</a>.</dd>
+        <dt>Live timeline</dt>
+        <dd data-mn>Асаалттай (анхдагч) — бичиж байх үед доод самбарын дээр timeline гарч, дурын агшин дээр дарж replay хийнэ; <b>ДАХИН ҮЗЭХ</b> товч нуугдана. Унтраалттай — timeline байхгүй, оронд нь <b>ДАХИН ҮЗЭХ</b> товч гарна. Алхам алхмаар: <a href="#replay-button">ДАХИН ҮЗЭХ товч ашиглах</a>.</dd>
+        <dd data-en>On (default) — while recording a timeline sits above the bottom bar; click any moment to replay it; the <b>REPLAY</b> button is hidden. Off — no timeline; the <b>REPLAY</b> button appears instead. Step by step: <a href="#replay-button">Use the REPLAY button</a>.</dd>
+        <dt data-mn>Replay буцах (сек)</dt><dt data-en>Replay back (sec)</dt>
+        <dd data-mn><b>ДАХИН ҮЗЭХ</b> / <kbd>T</kbd> дарахад хэдэн секундын өмнөөс эхлэх вэ. 1–120, анхдагч <b>10</b>. Үйлдэл ихэвчлэн товч дарахаас 5–8 секундын өмнө болдог тул 8–10 сек тохиромжтой. Хэт их (жишээ нь 60) тавивал replay урт болж, автомат replay-ийн хугацаа ч уртасна.</dd>
+        <dd data-en>How many seconds back <b>REPLAY</b> / <kbd>T</kbd> starts. 1–120, default <b>10</b>. The action usually happened 5–8 seconds before the press, so 8–10 s works well. A large value (say 60) makes every replay long, auto replay included.</dd>
+        <dt data-mn>Гараар тоглуулах хурд</dt><dt data-en>Manual playback speed</dt>
+        <dd data-mn>Автомат replay <b>унтраалттай</b> үед replay ямар хурдаар нээгдэх вэ: 0.25× / 0.5× / 1× / 1.5× / 2×. Replay доторх хурдны товчоор (эсвэл <kbd>1</kbd>–<kbd>5</kbd>) сольсон хурд ч энд тусгагдана.</dd>
+        <dd data-en>The speed a replay opens at when Auto replay is <b>off</b>: 0.25× / 0.5× / 1× / 1.5× / 2×. Changing speed inside a replay (buttons or <kbd>1</kbd>–<kbd>5</kbd>) updates it too.</dd>
+        <dt data-mn>Instant replay (санах ойд) · Хадгалах хугацаа</dt><dt data-en>Instant replay buffer · Keep last</dt>
+        <dd data-mn>Асаалттай (анхдагч) — бичиж байх үед камер бүрийн сүүлийн <b>1 / 2 / 3 / 5 / 10 минут</b>-ыг (анхдагч 3) компьютерийн санах ойд (RAM) барьж, replay болон live timeline <b>агшин зуур</b> нээгдэнэ. Хугацааг уртасгах тусам илүү их RAM шаардана — сул компьютер дээр 1–3 минут байлгана. Унтраавал replay дискэн дээрх бичлэгийн файлаас уншина (бага зэрэг удаан нээгдэнэ) бөгөөд <b>live timeline ажиллахгүй</b>. Энэ нь бичлэгийн файлд нөлөөлөхгүй — бүтэн бичлэг үргэлж дискэнд хадгалагдана.</dd>
+        <dd data-en>On (default) — while recording, the last <b>1 / 2 / 3 / 5 / 10 minutes</b> (default 3) of every camera are kept in memory (RAM), so replays and the live timeline open <b>instantly</b>. Longer needs more RAM — keep 1–3 minutes on a weaker computer. Off — replays read the recording file from disk (they open a little slower) and the <b>live timeline doesn’t work</b>. It never affects the recording itself — the full recording is always saved to disk.</dd>
+      </dl>
+
+      <h3><span data-mn>TAG хэсэг</span><span data-en>Tags section</span></h3>
+      <dl class="opts">
+        <dt data-mn>TAG ашиглах</dt><dt data-en>Use TAG</dt>
+        <dd data-mn>Унтраавал <b>TAG</b> товч, <b>Тэмдэг</b> tab, replay доторх tag тэмдэглэгээ бүгд нуугдана. Tag хэрэглэдэггүй бол самбарыг цэвэрхэн болгоно. Өмнө хийсэн tag-ууд устахгүй.</dd>
+        <dd data-en>Off hides the <b>TAG</b> button, the <b>Tags</b> tab and tag marks in the replay. Handy if you never tag. Existing tags are not deleted.</dd>
+        <dt data-mn>TAG ангиллууд · Анхдагч</dt><dt data-en>TAG categories · Default</dt>
+        <dd data-mn>Tag цонхонд гарах товчнууд. Мөр бүрт нэг нэр (хамгийн ихдээ 9) бичнэ — дарааллаар нь <kbd>1</kbd>–<kbd>9</kbd> товч оноогдоно. Жишээ: <code>Шидэлт</code>, <code>Шийтгэл</code>, <code>Маргаантай</code>. <b>Анхдагч</b> — анхны жагсаалт руу буцаана.</dd>
+        <dd data-en>The buttons in the tag window. One name per line (up to 9); they get keys <kbd>1</kbd>–<kbd>9</kbd> in order. Example: <code>Throw</code>, <code>Penalty</code>, <code>Disputed</code>. <b>Default</b> restores the original list.</dd>
+      </dl>
+
+      <h3><span data-mn>Анхааруулга ба удирдлага хэсэг</span><span data-en>Alerts &amp; control section</span></h3>
+      <figure>
+        <img src="assets/help/mn/18-settings-alerts.png" data-i18n-src="assets/help/{lang}/18-settings-alerts.png" alt="Settings → Tags and Alerts &amp; control" width="1264" height="755" loading="lazy" />
+        <figcaption><span data-mn>TAG ба Анхааруулга ба удирдлага хэсэг: дохио, iPad удирдлага, дэлгэцийн хоцролт (Off / 3s / 5s / 10s).</span><span data-en>Tags and Alerts &amp; control: alarm, iPad control and display delay (Off / 3s / 5s / 10s).</span></figcaption>
+      </figure>
+      <dl class="opts">
+        <dt data-mn>Камер тасрахад дуугаргах · Турших</dt><dt data-en>Alarm sound when a camera fails · Test</dt>
+        <dd data-mn>Камер тасрах эсвэл дүрс зогсох үед дохио дуугаргана (дэлгэцэн дээрх улаан анхааруулгаас гадна). Анхдагч — асаалттай. <b>Турших</b> — дуу ямар байхыг сонсоно; компьютерийн дуу асаалттай эсэхийг тэмцээний өмнө шалгаарай. Дуут дохиог <b>Дууг хаах</b> товчоор зогсооно.</dd>
+        <dd data-en>Sounds an alarm when a camera drops out or its picture freezes (on top of the red on-screen warning). On by default. <b>Test</b> plays the sound — check the computer’s volume before a competition. Silence a running alarm with <b>Mute alarm</b>.</dd>
+        <dt data-mn>iPad / утаснаас удирдах</dt><dt data-en>Control from iPad / phone</dt>
+        <dd data-mn>Анхдагч — унтраалттай. Асаахад нэг Wi-Fi дээрх таблет/утсанд нээх хаяг, <b>удирдах PIN</b> (REC, TAG хийж чадна) болон <b>зөвхөн үзэх PIN</b> гарна. <b>Шинэ PIN үүсгэх</b> — хуучин PIN-ийг хүчингүй болгоно. Дэлгэрэнгүй: <a href="#tablet">Таблет</a>.</dd>
+        <dd data-en>Off by default. Turn it on to see the address to open on a tablet/phone on the same Wi-Fi, a <b>control PIN</b> (can REC and TAG) and a <b>view-only PIN</b>. <b>New PINs</b> invalidates the old ones. Details: <a href="#tablet">Tablet</a>.</dd>
+        <dt data-mn>Дэлгэц хоцролт (сек) · Off / 3s / 5s / 10s</dt><dt data-en>Display delay (sec) · Off / 3s / 5s / 10s</dt>
+        <dd data-mn>Бичиж байх үед live дүрсийг заасан секундээр хоцроож харуулна (0–60, анхдагч <b>0</b> = хоцролтгүй). Жишээ: тамирчин өөрийн хийсэн техникээ 5 секундын дараа дэлгэцээс харах. Эхлэхэд тоолуур гарч, дараа нь tile дээр <b>DELAY</b> тэмдэг харагдана; гадаад дэлгэц болон iPad ч мөн адил хоцроно. Бичлэг өөрөө хоцрохгүй — зөвхөн харагдах дүрс.</dd>
+        <dd data-en>While recording, shows the live picture delayed by this many seconds (0–60, default <b>0</b> = no delay). Example: athletes watch their own technique on screen 5 seconds later. A countdown runs first, then a <b>DELAY</b> badge shows on the tile; the external monitor and iPad are delayed too. The recording itself is not delayed — only what is shown.</dd>
+      </dl>
+
+      <h3><span data-mn>Analyze хэрэгсэл хэсэг</span><span data-en>Analyze tools section</span></h3>
+      <div class="figs">
+        <figure>
+          <img src="assets/help/mn/19-settings-analyze.png" data-i18n-src="assets/help/{lang}/19-settings-analyze.png" alt="Settings → Analyze tools: techniques and positions" width="1264" height="755" loading="lazy" />
+          <figcaption><span data-mn>Техникүүд (оноотой) ба байрлалууд.</span><span data-en>Techniques (with points) and positions.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/help/mn/20-settings-storage.png" data-i18n-src="assets/help/{lang}/20-settings-storage.png" alt="Settings → Analyze switches and Storage" width="1264" height="755" loading="lazy" />
+          <figcaption><span data-mn>Analyze-ийн унтраалгууд ба Хадгалалт хэсэг.</span><span data-en>Analyze switches and the Storage section.</span></figcaption>
+        </figure>
+      </div>
+      <p data-mn>Эдгээр хэрэгсэл <b>Analyze</b> эрхтэй license дээр ажиллана.</p>
+      <p data-en>These tools need a license that includes <b>Analyze</b>.</p>
+      <dl class="opts">
+        <dt data-mn>Техникүүд (Analyze товчнууд) · Анхдагч</dt><dt data-en>Techniques (Analyze buttons) · Default</dt>
+        <dd data-mn>Analyze дэлгэц дээр техник бүртгэх товчнууд. Мөр бүрт нэг (12 хүртэл). Оноо өгөх бол <code>=</code>-ийн ард бичнэ: <code>Шидэлт = 4</code>, <code>Pass = 3</code>. Дарааллаар нь <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd> товч оноогдоно.</dd>
+        <dd data-en>The technique buttons on the Analyze screen. One per line (up to 12). Add points after <code>=</code>: <code>Throw = 4</code>, <code>Pass = 3</code>. They get keys <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd> in order.</dd>
+        <dt data-mn>Байрлалууд (цаг хэмжих) · Анхдагч</dt><dt data-en>Positions (timed) · Default</dt>
+        <dd data-mn>Тамирчин аль байрлалд хэр удаан байсныг хэмжих жагсаалт (жишээ: Зогссон, Дээр, Доор, Ард). Мөр бүрт нэг, 8 хүртэл.</dd>
+        <dd data-en>The positions whose time is measured (e.g. Standing, Top, Bottom, Back). One per line, up to 8.</dd>
+        <dt data-mn>Analyze товч харуулах</dt><dt data-en>Show Analyze button</dt>
+        <dd data-mn>Унтраавал Analyze товч нуугдана — зөвхөн replay ашигладаг шүүгчид энгийн харагдана.</dd>
+        <dd data-en>Off hides the Analyze button — simpler for referees who only use replay.</dd>
+        <dt data-mn>Зураах хэрэгсэл · Хэмжилт · Нам хурд · Гөлгөр slow-mo экспорт · Харьцуулах</dt><dt data-en>Drawing tools · Measurement · Low speeds · Smooth slow-mo export · Compare</dt>
+        <dd data-mn>Тус бүрийг унтраавал тухайн хэрэгсэл replay/Analyze дэлгэцээс нуугдана: <b>Зураах</b> — дүрс дээр шугам, сум зурах (telestration); <b>Хэмжилт</b> — өнцөг, зай хэмжих; <b>Нам хурд</b> — 0.1× ба 0.15× маш удаан хурд; <b>Гөлгөр slow-mo экспорт</b> — удаашруулсан клипийг жигд хөдөлгөөнтэйгөөр экспортлох; <b>Харьцуулах</b> — хоёр бичлэгийг зэрэгцүүлж (side-by-side) үзэх. Бүгд анхдагчаар асаалттай.</dd>
+        <dd data-en>Switching one off hides that tool from the replay/Analyze screens: <b>Drawing</b> — lines and arrows on the picture (telestration); <b>Measurement</b> — angles and distances; <b>Low speeds</b> — very slow 0.1× and 0.15×; <b>Smooth slow-mo export</b> — export slowed clips with smooth motion; <b>Compare</b> — two recordings side by side. All on by default.</dd>
+      </dl>
+
+      <h3><span data-mn>Хадгалалт хэсэг</span><span data-en>Storage section</span></h3>
+      <dl class="opts">
+        <dt data-mn>Компьютерийн чадал</dt><dt data-en>Computer performance</dt>
+        <dd data-mn>Зөвхөн мэдээлэл: <b>Хангалттай</b> эсвэл <b>Сул компьютер</b>, thread-ийн тоо, RAM, видео encoder (hardware — видео карт кодлодог, хурдан; software — CPU кодлодог, ачаалал их). Сул гэж гарвал камерын тоо эсвэл нягтралыг бууруулахыг зөвлөнө.</dd>
+        <dd data-en>Information only: <b>Good</b> or <b>Weak computer</b>, thread count, RAM and the video encoder (hardware — the graphics chip encodes, fast; software — the CPU encodes, heavier). If it says weak, use fewer cameras or a lower resolution.</dd>
+        <dt data-mn>Бичлэг хадгалах хавтас · Солих… · Анхдагч</dt><dt data-en>Recordings folder · Change… · Default</dt>
+        <dd data-mn>Бичлэгүүд хаана хадгалагдахыг заана. Анхдагч: <code>Videos\NeuroReplay</code> (Mac: <code>Movies/NeuroReplay</code>). <b>Солих…</b> — өөр хавтас эсвэл гадаад диск сонгоно (урт тэмцээнд илүү том диск ашиглахад тохиромжтой). <b>Анхдагч</b> — буцааж анхны хавтас болгоно. Хуучин бичлэгүүд зөөгдөхгүй, байрандаа үлдэнэ — <b>Бичлэгүүд</b> жагсаалт шинэ хавтсыг харуулах тул хуучныг үзэх бол хавтсаа буцааж сольно.</dd>
+        <dd data-en>Where recordings are saved. Default: <code>Videos\NeuroReplay</code> (Mac: <code>Movies/NeuroReplay</code>). <b>Change…</b> — pick another folder or an external drive (useful for long events). <b>Default</b> — back to the original folder. Existing recordings are not moved — the <b>Library</b> lists the new folder, so switch back to see the old ones.</dd>
+      </dl>
       <h3><span data-mn>Гадаад дэлгэц (проектор, ТВ)</span><span data-en>External monitor (projector, TV)</span></h3>
       <p data-mn>Хоёр дахь дэлгэц залгаад tile-ийн <b>⋯ → Энэ камерыг гадаад дэлгэц рүү гаргах</b>-ыг сонгоно, эсвэл <b>Харах → Гадаад дэлгэц</b>. Зөвхөн USB камер гаргах боломжтой (IP камер биш).</p>
       <p data-en>Connect a second screen and choose <b>⋯ → Send this camera to the external monitor</b> on a tile, or <b>View → External Monitor</b>. Only USB cameras can be sent (not IP cameras).</p>

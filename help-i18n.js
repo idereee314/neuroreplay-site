@@ -167,9 +167,9 @@ NRI18n.addTranslations({
     ru: "<a href=\"#record\"><b>Запись</b></a> — <b>ЗАПИСЬ</b> или <kbd>R</kbd>. Таймлайн эфира появляется сразу после начала записи.",
     uz: "<a href=\"#record\"><b>Yozib olish</b></a> — <b>YOZISH</b> yoki <kbd>R</kbd>. Yozuv boshlanishi bilan jonli taymlayn paydo bo‘ladi."
   },
-  "Replay — click a moment on the timeline to replay every camera, then ● LIVE to go back.": {
-    ru: "<a href=\"#timeline\"><b>Повтор</b></a> — щёлкните момент на таймлайне, чтобы повторить все камеры, затем <b>● LIVE</b>, чтобы вернуться.",
-    uz: "<a href=\"#timeline\"><b>Replay</b></a> — barcha kameralarni qayta ko‘rish uchun taymlayndagi lahzani bosing, qaytish uchun esa <b>● LIVE</b> ni bosing."
+  "Replay — click a moment on the timeline to replay every camera, then ● LIVE to go back. Prefer a button? Turn the timeline off and use REPLAY.": {
+    ru: "<a href=\"#timeline\"><b>Повтор</b></a> — щёлкните момент на таймлайне, чтобы повторить все камеры, затем <b>● LIVE</b>, чтобы вернуться. Удобнее кнопка? <a href=\"#replay-button\">Выключите таймлайн и используйте ПОВТОР</a>.",
+    uz: "<a href=\"#timeline\"><b>Replay</b></a> — barcha kameralarni qayta ko‘rish uchun taymlayndagi lahzani bosing, so‘ng qaytish uchun <b>● LIVE</b> ni bosing. Tugma qulayroqmi? <a href=\"#replay-button\">Taymlaynni o‘chiring va REPLAY dan foydalaning</a>."
   },
   "Where and how to enter your license": {
     ru: "Где и как ввести лицензию",
@@ -715,21 +715,45 @@ NRI18n.addTranslations({
     ru: "Сколько минут хранить в памяти, выберите в <b>Настройки → Повтор → Буфер мгновенного повтора → Хранить</b>. Для более старого момента появится «Этого момента уже нет в памяти повтора» — откройте полную запись из библиотеки.",
     uz: "Xotirada necha daqiqa saqlanishini <b>Sozlamalar → Replay → Tezkor replay buferi → Saqlash muddati</b> da tanlang. Eskiroq lahza uchun “Bu lahza endi replay xotirasida yoʻq” chiqadi — to‘liq yozuvni kutubxonadan oching."
   },
-  "Turn it on or off": {
-    ru: "Включение и выключение",
-    uz: "Yoqish yoki o‘chirish"
+  "Use the REPLAY button instead of the live timeline": {
+    ru: "Кнопка ПОВТОР вместо таймлайна эфира",
+    uz: "Jonli taymlayn o‘rniga REPLAY tugmasidan foydalanish"
   },
-  "Settings": {
-    ru: "Настройки",
-    uz: "Sozlamalar"
+  "Some referees prefer one big button that shows the last few seconds over clicking on a timeline. Turn the live timeline off and a yellow REPLAY button appears in the bottom bar.": {
+    ru: "Некоторым судьям удобнее одна большая кнопка, показывающая последние секунды, чем щелчок по таймлайну. Выключите таймлайн эфира — и в нижней панели появится жёлтая кнопка <b>ПОВТОР</b>.",
+    uz: "Ba’zi hakamlar taymlaynni bosishdan ko‘ra so‘nggi soniyalarni ko‘rsatadigan bitta katta tugmani afzal ko‘radi. Jonli taymlaynni o‘chiring — pastki panelda sariq <b>REPLAY</b> tugmasi paydo bo‘ladi."
   },
-  "When it’s off the app works the classic way: the REPLAY button shows only while recording and opens a separate replay screen.": {
-    ru: "Когда он выключен, приложение работает по-старому: кнопка <b>ПОВТОР</b> видна только во время записи и открывает отдельный экран повтора.",
-    uz: "U o‘chirilganda dastur odatdagidek ishlaydi: <b>REPLAY</b> tugmasi faqat yozish vaqtida ko‘rinadi va alohida replay ekranini ochadi."
+  "Press the ⚙ Settings button in the top-right corner (or Ctrl+,).": {
+    ru: "Нажмите кнопку <b>⚙ Настройки</b> в правом верхнем углу (или <kbd>Ctrl</kbd>+<kbd>,</kbd>).",
+    uz: "O‘ng yuqori burchakdagi <b>⚙ Sozlamalar</b> tugmasini bosing (yoki <kbd>Ctrl</kbd>+<kbd>,</kbd>)."
   },
-  "Settings → Replay: Auto replay (speed, plays), Live timeline, replay back (sec), manual playback speed, the instant replay buffer and how long it keeps.": {
-    ru: "Настройки → Повтор: авто-повтор (скорость, повторы), <b>Таймлайн эфира</b>, откат повтора (сек), скорость ручного просмотра, буфер мгновенного повтора и сколько он хранит.",
-    uz: "Sozlamalar → Replay: avto replay (tezlik, takrorlar), <b>Jonli taymlayn</b>, replay orqaga (soniya), qo‘lda ko‘rish tezligi, tezkor replay buferi va uning saqlash muddati."
+  "In the Replay section switch Live timeline off (it turns grey). It is saved at once and stays that way next time you open the app.": {
+    ru: "В разделе <b>Повтор</b> выключите <b>Таймлайн эфира</b> (переключатель станет серым). Настройка сохраняется сразу и останется такой при следующем запуске.",
+    uz: "<b>Replay</b> bo‘limida <b>Jonli taymlayn</b> ni o‘chiring (kulrang bo‘ladi). Bu darhol saqlanadi va dasturni keyingi safar ochganingizda ham shunday qoladi."
+  },
+  "Close Settings, start the cameras and press REC. The REPLAY button appears once recording starts — it is hidden when you aren’t recording, because there is nothing in memory to replay.": {
+    ru: "Закройте настройки, запустите камеры и нажмите <b>ЗАПИСЬ</b>. Кнопка <b>ПОВТОР</b> появляется после начала записи — без записи она скрыта, потому что в памяти нечего повторять.",
+    uz: "Sozlamalarni yoping, kameralarni yoqing va <b>Yozish</b> ni bosing. <b>REPLAY</b> tugmasi yozish boshlanganda paydo bo‘ladi — yozilmayotganda u yashirin, chunki xotirada qayta ko‘rsatadigan hech narsa yo‘q."
+  },
+  "Press REPLAY (or T): every camera goes back by the Replay back (sec) amount (10 s by default) and plays together. Recording carries on without a break.": {
+    ru: "Нажмите <b>ПОВТОР</b> (или <kbd>T</kbd>): все камеры отматываются назад на <b>Откат повтора (сек)</b> (по умолчанию 10 с) и воспроизводятся вместе. Запись продолжается без перерыва.",
+    uz: "<b>REPLAY</b> ni bosing (yoki <kbd>T</kbd>): barcha kameralar <b>Replay orqaga (soniya)</b> qiymaticha (standart 10 s) orqaga qaytib, birga ijro etiladi. Yozuv to‘xtamasdan davom etadi."
+  },
+  "Press REPLAY again, Back to live or Esc to return to live. With Auto replay on, the replay returns to live by itself when it finishes (explained below).": {
+    ru: "Нажмите <b>ПОВТОР</b> ещё раз, <b>Вернуться в эфир</b> или <kbd>Esc</kbd>, чтобы вернуться в эфир. Если включён <b>Авто-повтор</b>, повтор сам возвращается в эфир по окончании (<a href=\"#auto-replay\">подробнее ниже</a>).",
+    uz: "Jonli efirga qaytish uchun yana <b>REPLAY</b>, <b>Jonli efirga qaytish</b> yoki <kbd>Esc</kbd> ni bosing. <b>Avto replay</b> yoqilgan bo‘lsa, replay tugagach o‘zi jonli efirga qaytadi (<a href=\"#auto-replay\">quyida tushuntirilgan</a>)."
+  },
+  "Settings → Replay: Live timeline switched off (grey).": {
+    ru: "Настройки → Повтор: <b>Таймлайн эфира</b> выключен (серый).",
+    uz: "Sozlamalar → Replay: <b>Jonli taymlayn</b> o‘chirilgan (kulrang)."
+  },
+  "While recording the yellow REPLAY T button sits in the bottom bar; no timeline.": {
+    ru: "Во время записи в нижней панели — жёлтая кнопка <b>ПОВТОР <kbd>T</kbd></b>; таймлайна нет.",
+    uz: "Yozish vaqtida pastki panelda sariq <b>REPLAY <kbd>T</kbd></b> tugmasi turadi; taymlayn yo‘q."
+  },
+  "Switch the timeline back on and the REPLAY button hides again. T works in both modes.": {
+    ru: "Включите таймлайн снова — и кнопка <b>ПОВТОР</b> опять скроется. <kbd>T</kbd> работает в обоих режимах.",
+    uz: "Taymlaynni qayta yoqsangiz, <b>REPLAY</b> tugmasi yana yashiriladi. <kbd>T</kbd> ikkala rejimda ham ishlaydi."
   },
   "Tagging a moment": {
     ru: "Добавление тега к моменту",
@@ -771,13 +795,117 @@ NRI18n.addTranslations({
     ru: "Во время записи нажмите <kbd>T</kbd> (или кнопку <b>ПОВТОР</b>, если таймлайн эфира выключен), чтобы открыть последний момент на всех камерах.",
     uz: "Yozish vaqtida barcha kameralarda eng so‘nggi lahzani ochish uchun <kbd>T</kbd> (yoki jonli taymlayn o‘chirilgan bo‘lsa, <b>REPLAY</b> tugmasi) ni bosing."
   },
-  "Auto replay": {
-    ru: "Авто-повтор",
-    uz: "Avto replay"
+  "Auto replay — what does it do?": {
+    ru: "Авто-повтор — что он делает?",
+    uz: "Avto replay — u nima qiladi?"
   },
-  "With Settings → Replay → Auto replay on, the replay plays the last seconds at the chosen speed (for example 0.5×) the set number of Plays, then goes back to live by itself. The top shows AUTO 0.5× · 1/1 · live in 4s. Pressing any button keeps the replay open; Hold stops the return.": {
-    ru: "Если включено <b>Настройки → Повтор → Авто-повтор</b>, повтор проигрывает последние секунды с выбранной скоростью (например, 0.5×) заданное число раз (<b>Повторов</b>), затем сам возвращается в эфир. Вверху видно <code>AUTO 0.5× · 1/1 · live in 4s</code>. Нажатие любой кнопки оставляет повтор открытым; <b>Держать</b> отменяет возврат.",
-    uz: "<b>Sozlamalar → Replay → Avto replay</b> yoqilgan bo‘lsa, replay so‘nggi soniyalarni tanlangan tezlikda (masalan, 0.5×) belgilangan <b>Takror</b> soni bo‘yicha ijro etadi, so‘ng o‘zi jonli efirga qaytadi. Yuqorida <code>AUTO 0.5× · 1/1 · live in 4s</code> ko‘rinadi. Istalgan tugmani bosish replayni ochiq qoldiradi; <b>Ushlash</b> qaytishni to‘xtatadi."
+  "Auto replay is a “press once and forget” mode. As soon as the referee presses REPLAY (or T), the app by itself:": {
+    ru: "Авто-повтор — это режим <b>«нажал и забыл»</b>. Как только судья нажимает <b>ПОВТОР</b> (или <kbd>T</kbd>), программа сама:",
+    uz: "Avto replay — <b>“bir bosing va unuting”</b> rejimi. Hakam <b>REPLAY</b> (yoki <kbd>T</kbd>) ni bosishi bilan dastur o‘zi:"
+  },
+  "takes every camera back by Replay back (sec) (default: 10 seconds);": {
+    ru: "отматывает все камеры назад на <b>Откат повтора (сек)</b> (по умолчанию 10 секунд);",
+    uz: "barcha kameralarni <b>Replay orqaga (soniya)</b> qiymaticha orqaga qaytaradi (standart: 10 soniya);"
+  },
+  "plays that stretch at the slow-motion Speed you chose (default 0.5× — half speed);": {
+    ru: "воспроизводит этот отрезок с выбранной замедленной <b>Скоростью</b> (по умолчанию 0.5× — вдвое медленнее);",
+    uz: "shu qismni siz tanlagan sekin <b>Tezlik</b> da ijro etadi (standart 0.5× — yarim tezlik);"
+  },
+  "plays it again from the start as many times as Plays says (1, 2 or 3);": {
+    ru: "проигрывает его с начала столько раз, сколько указано в <b>Повторов</b> (1, 2 или 3);",
+    uz: "uni <b>Takror</b> da ko‘rsatilgancha (1, 2 yoki 3) boshidan qayta ijro etadi;"
+  },
+  "then goes back to live on its own — nobody has to press anything.": {
+    ru: "затем <b>сама возвращается в эфир</b> — нажимать ничего не нужно.",
+    uz: "so‘ng <b>o‘zi jonli efirga qaytadi</b> — hech kim hech narsa bosishi shart emas."
+  },
+  "Setting": {
+    ru: "Настройка",
+    uz: "Sozlama"
+  },
+  "Values": {
+    ru: "Значения",
+    uz: "Qiymatlar"
+  },
+  "What it means": {
+    ru: "Что означает",
+    uz: "Ma’nosi"
+  },
+  "Auto replay (switch)": {
+    ru: "<b>Авто-повтор</b> (переключатель)",
+    uz: "<b>Avto replay</b> (kalit)"
+  },
+  "On (default) / off": {
+    ru: "Вкл. (по умолчанию) / выкл.",
+    uz: "Yoqilgan (standart) / o‘chiq"
+  },
+  "On — the replay plays and closes by itself. Off — the replay opens, plays at the Manual playback speed and stays open until you close it.": {
+    ru: "Вкл. — повтор проигрывается и закрывается сам. Выкл. — повтор открывается, идёт со <b>Скоростью ручного просмотра</b> и остаётся открытым, пока вы его не закроете.",
+    uz: "Yoqilgan — replay o‘zi ijro etiladi va yopiladi. O‘chiq — replay ochiladi, <b>Qoʻlda koʻrish tezligi</b> da ijro etiladi va siz yopmaguningizcha ochiq qoladi."
+  },
+  "Speed": {
+    ru: "<b>Скорость</b>",
+    uz: "<b>Tezlik</b>"
+  },
+  "How slowly the replay plays. 1× is real time, 0.5× twice as slow, 0.25× four times as slow. 0.5× or 0.25× suits fast actions (throws, strikes).": {
+    ru: "Насколько медленно идёт повтор. <code>1×</code> — реальное время, <code>0.5×</code> — вдвое медленнее, <code>0.25×</code> — вчетверо медленнее. Для быстрых действий (броски, удары) подходит 0.5× или 0.25×.",
+    uz: "Replay qanchalik sekin ijro etiladi. <code>1×</code> — real vaqt, <code>0.5×</code> — ikki baravar sekin, <code>0.25×</code> — to‘rt baravar sekin. Tez harakatlar (uloqtirish, zarba) uchun 0.5× yoki 0.25× mos."
+  },
+  "Plays": {
+    ru: "<b>Повторов</b>",
+    uz: "<b>Takror</b>"
+  },
+  "How many times the same stretch is played. With 2 it plays once, starts over from the beginning, then returns to live.": {
+    ru: "Сколько раз проигрывается один и тот же отрезок. При <code>2</code> он проигрывается, начинается заново с начала, затем возвращается эфир.",
+    uz: "Bir qism necha marta ijro etiladi. <code>2</code> bo‘lsa, bir marta ijro etilib, boshidan yana boshlanadi, so‘ng jonli efirga qaytadi."
+  },
+  "How long does it take? Total replay time ≈ Replay back (sec) ÷ Speed × Plays. For example:": {
+    ru: "<b>Сколько это длится?</b> Общее время повтора ≈ <b>Откат повтора (сек) ÷ Скорость × Повторов</b>. Например:",
+    uz: "<b>Qancha vaqt oladi?</b> Umumiy replay vaqti ≈ <b>Replay orqaga (soniya) ÷ Tezlik × Takror</b>. Masalan:"
+  },
+  "10 s, 0.5×, 1 play → 10 ÷ 0.5 = 20 seconds of replay, then live.": {
+    ru: "10 с, <code>0.5×</code>, <code>1</code> повтор → 10 ÷ 0.5 = <b>20 секунд</b> повтора, затем эфир.",
+    uz: "10 s, <code>0.5×</code>, <code>1</code> takror → 10 ÷ 0.5 = <b>20 soniya</b> replay, so‘ng jonli efir."
+  },
+  "10 s, 0.5×, 2 plays → 20 × 2 = 40 seconds.": {
+    ru: "10 с, <code>0.5×</code>, <code>2</code> повтора → 20 × 2 = <b>40 секунд</b>.",
+    uz: "10 s, <code>0.5×</code>, <code>2</code> takror → 20 × 2 = <b>40 soniya</b>."
+  },
+  "5 s, 0.25×, 1 play → 5 ÷ 0.25 = 20 seconds (a short moment, very slowly).": {
+    ru: "5 с, <code>0.25×</code>, <code>1</code> повтор → 5 ÷ 0.25 = <b>20 секунд</b> (короткий момент, очень медленно).",
+    uz: "5 s, <code>0.25×</code>, <code>1</code> takror → 5 ÷ 0.25 = <b>20 soniya</b> (qisqa lahza, juda sekin)."
+  },
+  "10 s, 1×, 1 play → 10 seconds at real speed.": {
+    ru: "10 с, <code>1×</code>, <code>1</code> повтор → <b>10 секунд</b> в реальном времени.",
+    uz: "10 s, <code>1×</code>, <code>1</code> takror → real tezlikda <b>10 soniya</b>."
+  },
+  "Auto replay running: the bottom reads AUTO 0.5× · 1/1 · live in 15s — at 0.5×, play 1 of 1, back to live in 15 seconds. Next to it is the Hold button.": {
+    ru: "Идёт авто-повтор: внизу написано <code>AUTO 0.5× · 1/1 · эфир через 15с</code> — скорость <b>0.5×</b>, повтор <b>1 из 1</b>, возврат в эфир <b>через 15 секунд</b>. Рядом — кнопка <b>Держать</b>.",
+    uz: "Avto replay ishlamoqda: pastda <code>AUTO 0.5× · 1/1 · 15s dan keyin jonli</code> yozuvi — <b>0.5×</b> tezlikda, <b>1 dan 1</b>-ijro, <b>15 soniyadan keyin</b> jonli efirga qaytadi. Yonida <b>Ushlash</b> tugmasi."
+  },
+  "Stopping auto replay and taking control": {
+    ru: "Как остановить авто-повтор и взять управление",
+    uz: "Avto replayni to‘xtatish va boshqaruvni olish"
+  },
+  "Hold — cancels the automatic return to live. The replay stays open and you take over.": {
+    ru: "<b>Держать</b> — отменяет автоматический возврат в эфир. Повтор остаётся открытым, управление у вас.",
+    uz: "<b>Ushlash</b> — jonli efirga avtomatik qaytishni bekor qiladi. Replay ochiq qoladi va boshqaruv sizga o‘tadi."
+  },
+  "Using any control while it plays (pause Space, frame step ←/→, dragging the timeline, changing speed, reverse J, jumping to a tag) also cancels auto mode and keeps the replay open, so a disputed moment can be checked calmly.": {
+    ru: "Использование <b>любого элемента управления</b> во время воспроизведения (пауза <kbd>Space</kbd>, покадровый шаг <kbd>←</kbd>/<kbd>→</kbd>, перетаскивание таймлайна, смена скорости, реверс <kbd>J</kbd>, переход к тегу) тоже отменяет авторежим и оставляет повтор открытым, чтобы спокойно разобрать спорный момент.",
+    uz: "Ijro paytida <b>istalgan boshqaruv</b> ishlatilsa (pauza <kbd>Space</kbd>, kadrma-kadr <kbd>←</kbd>/<kbd>→</kbd>, taymlaynni surish, tezlikni o‘zgartirish, teskari ijro <kbd>J</kbd>, tegga o‘tish) ham avto rejim bekor bo‘ladi va replay ochiq qoladi — bahsli lahzani xotirjam tekshirish mumkin."
+  },
+  "When done press Back to live, T or Esc.": {
+    ru: "Закончив, нажмите <b>Вернуться в эфир</b>, <kbd>T</kbd> или <kbd>Esc</kbd>.",
+    uz: "Tugatgach <b>Jonli efirga qaytish</b>, <kbd>T</kbd> yoki <kbd>Esc</kbd> ni bosing."
+  },
+  "Auto replay applies only to the REPLAY button / T. A replay opened by clicking a moment on the live timeline never closes by itself — it stays open until you press ● LIVE.": {
+    ru: "Авто-повтор действует только для кнопки <b>ПОВТОР</b> / <kbd>T</kbd>. Повтор, открытый щелчком по моменту на <b>таймлайне эфира</b>, сам не закрывается — он остаётся открытым, пока вы не нажмёте <b>● LIVE</b>.",
+    uz: "Avto replay faqat <b>REPLAY</b> tugmasi / <kbd>T</kbd> ga tegishli. <b>Jonli taymlayn</b>dagi lahzani bosib ochilgan replay hech qachon o‘zi yopilmaydi — <b>● LIVE</b> ni bosmaguningizcha ochiq qoladi."
+  },
+  "The replay screen": {
+    ru: "Экран повтора",
+    uz: "Replay ekrani"
   },
   "Instant Replay: every camera together, the frame ruler, « ‹ ◀ ❚❚ › », AUTO slow motion, 0.25×–1× speed and Back to live.": {
     ru: "Instant Replay: все камеры вместе, линейка кадров, <code>« ‹ ◀ ❚❚ › »</code>, AUTO-замедление, скорость 0.25×–1× и <b>Вернуться в эфир</b>.",
@@ -1119,9 +1247,17 @@ NRI18n.addTranslations({
     ru: "Панель настроек (⚙ или <kbd>Ctrl</kbd>+<kbd>,</kbd>)",
     uz: "Sozlamalar paneli (⚙ yoki <kbd>Ctrl</kbd>+<kbd>,</kbd>)"
   },
+  "Press ⚙ in the top-right corner, View → Open Settings or Ctrl+,: a panel slides in from the right on the Settings tab. Every change is saved immediately — there is no “Save” button, and it survives closing the app. The table below is a quick overview; every option is explained in detail after it.": {
+    ru: "Нажмите <b>⚙</b> в правом верхнем углу, <b>Вид → Открыть настройки</b> или <kbd>Ctrl</kbd>+<kbd>,</kbd>: справа выдвигается панель на вкладке <b>Настройки</b>. Каждое изменение <b>сохраняется сразу</b> — кнопки «Сохранить» нет, и настройки сохраняются после закрытия программы. Таблица ниже — краткий обзор; каждая опция подробно описана после неё.",
+    uz: "O‘ng yuqori burchakdagi <b>⚙</b> ni, <b>Koʻrinish → Sozlamalarni ochish</b> ni yoki <kbd>Ctrl</kbd>+<kbd>,</kbd> ni bosing: o‘ngdan <b>Sozlamalar</b> yorlig‘idagi panel chiqadi. Har bir o‘zgarish <b>darhol saqlanadi</b> — “Saqlash” tugmasi yo‘q, dastur yopilgandan keyin ham saqlanib qoladi. Quyidagi jadval — qisqa sharh; har bir parametr undan keyin batafsil tushuntirilgan."
+  },
   "Section": {
     ru: "Раздел",
     uz: "Bo‘lim"
+  },
+  "Settings": {
+    ru: "Настройки",
+    uz: "Sozlamalar"
   },
   "Auto replay (speed, plays) · Live timeline · Replay back (sec) · Manual playback speed · Instant replay buffer and how long it keeps.": {
     ru: "Авто-повтор (скорость, повторов) · <b>Таймлайн эфира</b> · Откат повтора (сек) · Скорость ручного просмотра · Буфер мгновенного повтора и сколько он хранит.",
@@ -1154,6 +1290,170 @@ NRI18n.addTranslations({
   "Computer performance (threads, RAM, hardware/software encoder) · Recordings folder (Change… / Default).": {
     ru: "Производительность компьютера (потоки, RAM, аппаратный/программный кодировщик) · Папка записей (Изменить… / По умолчанию).",
     uz: "Kompyuter quvvati (oqimlar, RAM, apparat/dasturiy enkoder) · Yozuvlar papkasi (O‘zgartirish… / Standart)."
+  },
+  "Replay section — in detail": {
+    ru: "Раздел «Повтор» — подробно",
+    uz: "Replay bo‘limi — batafsil"
+  },
+  "Settings → Replay section (default values).": {
+    ru: "Настройки → раздел «Повтор» (значения по умолчанию).",
+    uz: "Sozlamalar → Replay bo‘limi (standart qiymatlar)."
+  },
+  "Auto replay · Speed · Plays": {
+    ru: "Авто-повтор · Скорость · Повторов",
+    uz: "Avto replay · Tezlik · Takror"
+  },
+  "Whether REPLAY / T plays the last seconds in slow motion and then returns to live by itself. Speed (0.25× / 0.5× / 1×, default 0.5×) — how slowly; Plays (1 / 2 / 3, default 1) — how many times. Examples and timing: Auto replay.": {
+    ru: "Проигрывает ли <b>ПОВТОР</b> / <kbd>T</kbd> последние секунды в замедлении и затем сам возвращается в эфир. <b>Скорость</b> (0.25× / 0.5× / 1×, по умолчанию 0.5×) — насколько медленно; <b>Повторов</b> (1 / 2 / 3, по умолчанию 1) — сколько раз. Примеры и расчёт времени: <a href=\"#auto-replay\">Авто-повтор</a>.",
+    uz: "<b>REPLAY</b> / <kbd>T</kbd> so‘nggi soniyalarni sekin ijro etib, so‘ng o‘zi jonli efirga qaytishi. <b>Tezlik</b> (0.25× / 0.5× / 1×, standart 0.5×) — qanchalik sekin; <b>Takror</b> (1 / 2 / 3, standart 1) — necha marta. Misollar va vaqt: <a href=\"#auto-replay\">Avto replay</a>."
+  },
+  "On (default) — while recording a timeline sits above the bottom bar; click any moment to replay it; the REPLAY button is hidden. Off — no timeline; the REPLAY button appears instead. Step by step: Use the REPLAY button.": {
+    ru: "Вкл. (по умолчанию) — во время записи над нижней панелью виден таймлайн; щёлкните любой момент, чтобы повторить его; кнопка <b>ПОВТОР</b> скрыта. Выкл. — таймлайна нет, вместо него появляется кнопка <b>ПОВТОР</b>. Пошагово: <a href=\"#replay-button\">Кнопка ПОВТОР</a>.",
+    uz: "Yoqilgan (standart) — yozish vaqtida pastki panel ustida taymlayn turadi; istalgan lahzani bosib qayta ko‘ring; <b>REPLAY</b> tugmasi yashirin. O‘chiq — taymlayn yo‘q; uning o‘rniga <b>REPLAY</b> tugmasi chiqadi. Qadamma-qadam: <a href=\"#replay-button\">REPLAY tugmasidan foydalanish</a>."
+  },
+  "Replay back (sec)": {
+    ru: "Откат повтора (сек)",
+    uz: "Replay orqaga (soniya)"
+  },
+  "How many seconds back REPLAY / T starts. 1–120, default 10. The action usually happened 5–8 seconds before the press, so 8–10 s works well. A large value (say 60) makes every replay long, auto replay included.": {
+    ru: "На сколько секунд назад начинается <b>ПОВТОР</b> / <kbd>T</kbd>. 1–120, по умолчанию <b>10</b>. Обычно действие происходит за 5–8 секунд до нажатия, поэтому хорошо подходит 8–10 с. Большое значение (например, 60) делает каждый повтор длинным, включая авто-повтор.",
+    uz: "<b>REPLAY</b> / <kbd>T</kbd> necha soniya orqadan boshlanishi. 1–120, standart <b>10</b>. Harakat odatda bosishdan 5–8 soniya oldin sodir bo‘ladi, shuning uchun 8–10 s yaxshi ishlaydi. Katta qiymat (masalan 60) har bir replayni, jumladan avto replayni ham uzun qiladi."
+  },
+  "Manual playback speed": {
+    ru: "Скорость ручного просмотра",
+    uz: "Qoʻlda koʻrish tezligi"
+  },
+  "The speed a replay opens at when Auto replay is off: 0.25× / 0.5× / 1× / 1.5× / 2×. Changing speed inside a replay (buttons or 1–5) updates it too.": {
+    ru: "Скорость, с которой открывается повтор, когда Авто-повтор <b>выключен</b>: 0.25× / 0.5× / 1× / 1.5× / 2×. Смена скорости внутри повтора (кнопками или <kbd>1</kbd>–<kbd>5</kbd>) тоже меняет это значение.",
+    uz: "Avto replay <b>o‘chiq</b> bo‘lganda replay ochiladigan tezlik: 0.25× / 0.5× / 1× / 1.5× / 2×. Replay ichida tezlikni o‘zgartirish (tugmalar yoki <kbd>1</kbd>–<kbd>5</kbd>) ham uni yangilaydi."
+  },
+  "Instant replay buffer · Keep last": {
+    ru: "Буфер мгновенного повтора · Хранить",
+    uz: "Tezkor replay buferi · Saqlash muddati"
+  },
+  "On (default) — while recording, the last 1 / 2 / 3 / 5 / 10 minutes (default 3) of every camera are kept in memory (RAM), so replays and the live timeline open instantly. Longer needs more RAM — keep 1–3 minutes on a weaker computer. Off — replays read the recording file from disk (they open a little slower) and the live timeline doesn’t work. It never affects the recording itself — the full recording is always saved to disk.": {
+    ru: "Вкл. (по умолчанию) — во время записи последние <b>1 / 2 / 3 / 5 / 10 минут</b> (по умолчанию 3) каждой камеры хранятся в памяти (RAM), поэтому повторы и таймлайн эфира открываются <b>мгновенно</b>. Чем дольше, тем больше нужно RAM — на слабом компьютере оставьте 1–3 минуты. Выкл. — повторы читают файл записи с диска (открываются чуть медленнее), а <b>таймлайн эфира не работает</b>. На саму запись это не влияет — полная запись всегда сохраняется на диск.",
+    uz: "Yoqilgan (standart) — yozish vaqtida har bir kameraning oxirgi <b>1 / 2 / 3 / 5 / 10 daqiqasi</b> (standart 3) xotirada (RAM) saqlanadi, shuning uchun replay va jonli taymlayn <b>darhol</b> ochiladi. Uzunroq muddat ko‘proq RAM talab qiladi — kuchsiz kompyuterda 1–3 daqiqa qo‘ying. O‘chiq — replay yozuv faylini diskdan o‘qiydi (biroz sekinroq ochiladi) va <b>jonli taymlayn ishlamaydi</b>. Yozuvning o‘ziga hech qachon ta’sir qilmaydi — to‘liq yozuv har doim diskka saqlanadi."
+  },
+  "Tags section": {
+    ru: "Раздел «Теги»",
+    uz: "Teglar bo‘limi"
+  },
+  "Use TAG": {
+    ru: "Использовать TAG",
+    uz: "TAG dan foydalanish"
+  },
+  "Off hides the TAG button, the Tags tab and tag marks in the replay. Handy if you never tag. Existing tags are not deleted.": {
+    ru: "Выключение скрывает кнопку <b>МЕТКА</b>, вкладку <b>Метки</b> и отметки тегов в повторе. Удобно, если вы не ставите теги. Существующие теги не удаляются.",
+    uz: "O‘chirilsa, <b>TAG</b> tugmasi, <b>Teglar</b> yorlig‘i va replaydagi teg belgilari yashiriladi. Hech qachon teg qo‘ymasangiz qulay. Mavjud teglar o‘chirilmaydi."
+  },
+  "TAG categories · Default": {
+    ru: "Категории TAG · По умолчанию",
+    uz: "TAG toifalari · Standart"
+  },
+  "The buttons in the tag window. One name per line (up to 9); they get keys 1–9 in order. Example: Throw, Penalty, Disputed. Default restores the original list.": {
+    ru: "Кнопки в окне метки. По одному названию в строке (до 9); по порядку им назначаются клавиши <kbd>1</kbd>–<kbd>9</kbd>. Пример: <code>Бросок</code>, <code>Штраф</code>, <code>Спорный</code>. <b>По умолчанию</b> восстанавливает исходный список.",
+    uz: "Teg oynasidagi tugmalar. Har qatorda bitta nom (9 tagacha); ular tartib bilan <kbd>1</kbd>–<kbd>9</kbd> tugmalarini oladi. Misol: <code>Uloqtirish</code>, <code>Jarima</code>, <code>Bahsli</code>. <b>Standart</b> asl ro‘yxatni qaytaradi."
+  },
+  "Alerts & control section": {
+    ru: "Раздел «Оповещения и управление»",
+    uz: "Ogohlantirish va boshqaruv bo‘limi"
+  },
+  "Tags and Alerts & control: alarm, iPad control and display delay (Off / 3s / 5s / 10s).": {
+    ru: "Теги и Оповещения и управление: сигнал, управление с iPad и задержка экрана (Off / 3s / 5s / 10s).",
+    uz: "Teglar hamda Ogohlantirish va boshqaruv: signal, iPad boshqaruvi va ekran kechikishi (Off / 3s / 5s / 10s)."
+  },
+  "Alarm sound when a camera fails · Test": {
+    ru: "Звуковой сигнал при сбое камеры · Проверить",
+    uz: "Kamera uzilganda ovozli signal · Sinash"
+  },
+  "Sounds an alarm when a camera drops out or its picture freezes (on top of the red on-screen warning). On by default. Test plays the sound — check the computer’s volume before a competition. Silence a running alarm with Mute alarm.": {
+    ru: "Подаёт звуковой сигнал, когда камера отключается или её изображение зависает (в дополнение к красному предупреждению на экране). По умолчанию включено. <b>Проверить</b> проигрывает звук — проверьте громкость компьютера перед соревнованием. Звучащий сигнал выключается кнопкой <b>Выключить звук</b>.",
+    uz: "Kamera uzilganda yoki tasviri qotib qolganda signal chaladi (ekrandagi qizil ogohlantirishga qo‘shimcha). Standart bo‘yicha yoqilgan. <b>Sinash</b> ovozni chaladi — musobaqadan oldin kompyuter ovoz balandligini tekshiring. Chalinayotgan signalni <b>Ovozni oʻchirish</b> bilan o‘chiring."
+  },
+  "Control from iPad / phone": {
+    ru: "Управление с iPad / телефона",
+    uz: "iPad / telefondan boshqarish"
+  },
+  "Off by default. Turn it on to see the address to open on a tablet/phone on the same Wi-Fi, a control PIN (can REC and TAG) and a view-only PIN. New PINs invalidates the old ones. Details: Tablet.": {
+    ru: "По умолчанию выключено. Включите, чтобы увидеть адрес для открытия на планшете/телефоне в той же сети Wi-Fi, <b>PIN управления</b> (может запускать запись и ставить метки) и <b>PIN только для просмотра</b>. <b>Новые PIN</b> делают старые недействительными. Подробнее: <a href=\"#tablet\">Планшет</a>.",
+    uz: "Standart bo‘yicha o‘chiq. Yoqsangiz, bir xil Wi-Fi dagi planshet/telefonda ochiladigan manzil, <b>boshqaruv PIN</b> (REC va TAG mumkin) va <b>faqat ko‘rish PIN</b> ko‘rinadi. <b>Yangi PIN</b> eskilarini bekor qiladi. Batafsil: <a href=\"#tablet\">Planshet</a>."
+  },
+  "Display delay (sec) · Off / 3s / 5s / 10s": {
+    ru: "Задержка экрана (сек) · Off / 3s / 5s / 10s",
+    uz: "Ekran kechikishi (soniya) · Off / 3s / 5s / 10s"
+  },
+  "While recording, shows the live picture delayed by this many seconds (0–60, default 0 = no delay). Example: athletes watch their own technique on screen 5 seconds later. A countdown runs first, then a DELAY badge shows on the tile; the external monitor and iPad are delayed too. The recording itself is not delayed — only what is shown.": {
+    ru: "Во время записи показывает живое изображение с задержкой на заданное число секунд (0–60, по умолчанию <b>0</b> = без задержки). Пример: спортсмены смотрят свою технику на экране через 5 секунд. Сначала идёт обратный отсчёт, затем на плитке появляется значок <b>ЗАДЕРЖКА</b>; внешний монитор и iPad тоже показывают с задержкой. Сама запись не задерживается — только то, что показывается.",
+    uz: "Yozish vaqtida jonli tasvirni shuncha soniya kechiktirib ko‘rsatadi (0–60, standart <b>0</b> = kechikishsiz). Misol: sportchilar o‘z texnikasini ekranda 5 soniyadan keyin ko‘radi. Avval ortga sanash boshlanadi, so‘ng katakda <b>DELAY</b> belgisi chiqadi; tashqi monitor va iPad ham kechikadi. Yozuvning o‘zi kechikmaydi — faqat ko‘rsatilayotgan tasvir."
+  },
+  "Analyze tools section": {
+    ru: "Раздел «Инструменты анализа»",
+    uz: "Tahlil vositalari bo‘limi"
+  },
+  "Techniques (with points) and positions.": {
+    ru: "Техники (с очками) и позиции.",
+    uz: "Texnikalar (ochkolari bilan) va pozitsiyalar."
+  },
+  "Analyze switches and the Storage section.": {
+    ru: "Переключатели Analyze и раздел «Хранение».",
+    uz: "Analyze kalitlari va Saqlash bo‘limi."
+  },
+  "These tools need a license that includes Analyze.": {
+    ru: "Эти инструменты требуют лицензии с <b>Analyze</b>.",
+    uz: "Bu vositalar <b>Analyze</b> kiritilgan litsenziyani talab qiladi."
+  },
+  "Techniques (Analyze buttons) · Default": {
+    ru: "Техники (кнопки Analyze) · По умолчанию",
+    uz: "Texnikalar (Analyze tugmalari) · Standart"
+  },
+  "The technique buttons on the Analyze screen. One per line (up to 12). Add points after =: Throw = 4, Pass = 3. They get keys 1–9, 0, -, = in order.": {
+    ru: "Кнопки техник на экране Analyze. По одной в строке (до 12). Очки указываются после <code>=</code>: <code>Бросок = 4</code>, <code>Проход = 3</code>. По порядку им назначаются клавиши <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>.",
+    uz: "Analyze ekranidagi texnika tugmalari. Har qatorda bitta (12 tagacha). Ochkoni <code>=</code> dan keyin yozing: <code>Uloqtirish = 4</code>, <code>O‘tish = 3</code>. Ular tartib bilan <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd> tugmalarini oladi."
+  },
+  "Positions (timed) · Default": {
+    ru: "Позиции (с хронометражем) · По умолчанию",
+    uz: "Pozitsiyalar (vaqt o‘lchanadi) · Standart"
+  },
+  "The positions whose time is measured (e.g. Standing, Top, Bottom, Back). One per line, up to 8.": {
+    ru: "Позиции, время в которых измеряется (например, Стойка, Сверху, Снизу, Спина). По одной в строке, до 8.",
+    uz: "Vaqti o‘lchanadigan pozitsiyalar (masalan Tik turish, Tepada, Pastda, Orqada). Har qatorda bitta, 8 tagacha."
+  },
+  "Show Analyze button": {
+    ru: "Показывать кнопку Analyze",
+    uz: "Analyze tugmasini koʻrsatish"
+  },
+  "Off hides the Analyze button — simpler for referees who only use replay.": {
+    ru: "Выключение скрывает кнопку Analyze — проще для судей, которым нужен только повтор.",
+    uz: "O‘chirilsa, Analyze tugmasi yashiriladi — faqat replaydan foydalanadigan hakamlar uchun soddaroq."
+  },
+  "Drawing tools · Measurement · Low speeds · Smooth slow-mo export · Compare": {
+    ru: "Инструменты рисования · Измерение · Низкие скорости · Плавный slow-mo экспорт · Сравнение",
+    uz: "Chizish vositalari · O‘lchash · Past tezliklar · Silliq sekin harakat eksporti · Solishtirish"
+  },
+  "Switching one off hides that tool from the replay/Analyze screens: Drawing — lines and arrows on the picture (telestration); Measurement — angles and distances; Low speeds — very slow 0.1× and 0.15×; Smooth slow-mo export — export slowed clips with smooth motion; Compare — two recordings side by side. All on by default.": {
+    ru: "Выключение скрывает соответствующий инструмент на экранах повтора/Analyze: <b>Рисование</b> — линии и стрелки на изображении (телестрация); <b>Измерение</b> — углы и расстояния; <b>Низкие скорости</b> — очень медленные 0.1× и 0.15×; <b>Плавный slow-mo экспорт</b> — экспорт замедленных клипов с плавным движением; <b>Сравнение</b> — две записи рядом. По умолчанию всё включено.",
+    uz: "Birortasini o‘chirsangiz, o‘sha vosita replay/Analyze ekranlaridan yashiriladi: <b>Chizish</b> — tasvir ustida chiziq va strelkalar (telestratsiya); <b>Oʻlchash</b> — burchak va masofalar; <b>Past tezliklar</b> — juda sekin 0.1× va 0.15×; <b>Silliq sekin harakat eksporti</b> — sekinlashtirilgan kliplarni silliq harakat bilan eksport qilish; <b>Solishtirish</b> — ikki yozuvni yonma-yon. Hammasi standart bo‘yicha yoqilgan."
+  },
+  "Storage section": {
+    ru: "Раздел «Хранение»",
+    uz: "Saqlash bo‘limi"
+  },
+  "Computer performance": {
+    ru: "Производительность компьютера",
+    uz: "Kompyuter quvvati"
+  },
+  "Information only: Good or Weak computer, thread count, RAM and the video encoder (hardware — the graphics chip encodes, fast; software — the CPU encodes, heavier). If it says weak, use fewer cameras or a lower resolution.": {
+    ru: "Только информация: <b>Достаточно</b> или <b>Слабый компьютер</b>, число потоков, RAM и видеокодировщик (аппаратный — кодирует видеочип, быстро; программный — кодирует процессор, нагрузка выше). Если компьютер слабый, используйте меньше камер или меньшее разрешение.",
+    uz: "Faqat ma’lumot uchun: <b>Yetarli</b> yoki <b>Kuchsiz kompyuter</b>, oqimlar soni, RAM va video enkoder (apparat — grafik chip kodlaydi, tez; dasturiy — CPU kodlaydi, og‘irroq). Kuchsiz deb ko‘rsatilsa, kameralar sonini yoki o‘lchamni kamaytiring."
+  },
+  "Recordings folder · Change… · Default": {
+    ru: "Папка записей · Изменить… · По умолчанию",
+    uz: "Yozuvlar papkasi · Oʻzgartirish… · Standart"
+  },
+  "Where recordings are saved. Default: Videos\\NeuroReplay (Mac: Movies/NeuroReplay). Change… — pick another folder or an external drive (useful for long events). Default — back to the original folder. Existing recordings are not moved — the Library lists the new folder, so switch back to see the old ones.": {
+    ru: "Куда сохраняются записи. По умолчанию: <code>Videos\\NeuroReplay</code> (Mac: <code>Movies/NeuroReplay</code>). <b>Изменить…</b> — выбрать другую папку или внешний диск (полезно для долгих соревнований). <b>По умолчанию</b> — вернуться к исходной папке. Существующие записи не переносятся — вкладка <b>Записи</b> показывает новую папку, поэтому, чтобы увидеть старые, переключитесь обратно.",
+    uz: "Yozuvlar saqlanadigan joy. Standart: <code>Videos\\NeuroReplay</code> (Mac: <code>Movies/NeuroReplay</code>). <b>Oʻzgartirish…</b> — boshqa papka yoki tashqi diskni tanlang (uzoq tadbirlar uchun qulay). <b>Standart</b> — asl papkaga qaytarish. Mavjud yozuvlar ko‘chirilmaydi — <b>Yozuvlar</b> (kutubxona) yangi papkani ko‘rsatadi, eskilarini ko‘rish uchun qaytadan almashtiring."
   },
   "External monitor (projector, TV)": {
     ru: "Внешний монитор (проектор, ТВ)",
