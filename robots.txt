@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://neuroreplay.vercel.app/sitemap.xml
+Sitemap: https://www.neuroreplay.space/sitemap.xml
