@@ -25,7 +25,7 @@
     { code: 'ru', name: 'Русский',  short: 'RU', label: 'Язык',     flag: 'assets/flags/ru.svg' },
     { code: 'uz', name: 'Oʻzbekcha', short: 'UZ', label: 'Til',      flag: 'assets/flags/uz.svg' }
   ];
-  var DEFAULT_LANG = LANGUAGES[0].code;
+  var DEFAULT_LANG = 'en';                    // first visit without ?lang= or a saved choice
   var SOURCE_LANG = 'en';                      // the inline copy that dictionary languages translate from
   var STORAGE_KEY = 'nr.lang';
   var LEGACY_STORAGE_KEYS = ['nr.site.lang', 'nr.help.lang'];
