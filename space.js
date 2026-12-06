@@ -124,3 +124,20 @@
     io.observe(launchPad);
   }
 })();
+
+/* Hero mockup: switch the layout between 1, 2 and 4 cameras. */
+(function () {
+  'use strict';
+  var box = document.getElementById('camCount');
+  if (!box) return;
+  var rig = box.closest('.rig');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-n]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    box.querySelectorAll('button').forEach(function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    rig.setAttribute('data-cams', b.getAttribute('data-n'));
+    rig.classList.remove('is-switching'); void rig.offsetWidth; rig.classList.add('is-switching');
+  });
+})();

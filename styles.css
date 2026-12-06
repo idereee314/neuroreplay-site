@@ -883,3 +883,24 @@ html.is-loading .loader { background: var(--bg); }
   .cta-inner > .launch { display: none; }
   .mission-bar .ok::before { animation: none; }
 }
+
+/* Hero mockup camera-count switch (1 / 2 / 4). The grid keeps the same height in every layout. */
+.cam-count { display: inline-flex; align-items: center; gap: 2px; margin-left: 12px; padding: 2px; border: 1px solid var(--line-2); border-radius: 5px; flex: none; }
+.cam-count__lbl { font: 500 9.5px var(--mono); letter-spacing: .12em; color: var(--faint); padding: 0 6px 0 5px; }
+.cam-count button { min-width: 26px; height: 22px; padding: 0 6px; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font: 600 11px var(--mono); cursor: pointer; transition: background .15s, color .15s; }
+.cam-count button:hover { color: var(--ink); background: rgba(236,235,230,.06); }
+.cam-count button[aria-pressed="true"] { background: var(--ignite); color: var(--on-accent); }
+.cam-count button:focus-visible { outline: 2px solid var(--ion); outline-offset: 1px; }
+.rig[data-cams="1"] .rig__grid { grid-template-columns: 1fr; }
+.rig[data-cams="1"] .cam:nth-of-type(n+2),
+.rig[data-cams="2"] .cam:nth-of-type(n+3) { display: none; }
+.rig[data-cams] .rig__grid { aspect-ratio: 16 / 10; grid-template-rows: 1fr 1fr; }
+.rig[data-cams] .cam { aspect-ratio: auto; height: 100%; min-height: 0; }
+.rig[data-cams="1"] .rig__grid, .rig[data-cams="2"] .rig__grid { grid-template-rows: 1fr; }
+.rig.is-switching .cam { animation: camIn .35s ease both; }
+.rig.is-switching .cam:nth-of-type(2) { animation-delay: .04s; }
+.rig.is-switching .cam:nth-of-type(3) { animation-delay: .08s; }
+.rig.is-switching .cam:nth-of-type(4) { animation-delay: .12s; }
+@keyframes camIn { from { opacity: 0; transform: scale(.97); } }
+@media (max-width: 520px) { .cam-count__lbl { display: none; } .cam-count { margin-left: 8px; } }
+@media (prefers-reduced-motion: reduce) { .rig.is-switching .cam { animation: none; } }

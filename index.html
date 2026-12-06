@@ -235,14 +235,20 @@
     </div>
 
     <div class="rig-wrap" id="rigWrap">
-      <div class="rig" role="img" aria-label="NeuroReplay software mockup: four camera feeds with REC state, timeline, replay offset and telestration">
+      <div class="rig" data-cams="4" role="group" aria-label="NeuroReplay software mockup: camera feeds with REC state, timeline and replay offset">
         <div class="rig__top">
           <span class="rig__dots"><i></i><i></i><i></i></span>
           <span class="rig__name">NeuroReplay · Live</span>
+          <div class="cam-count" id="camCount" role="group" aria-label="Cameras">
+            <span class="cam-count__lbl" aria-hidden="true">CAM</span>
+            <button type="button" data-n="1" aria-pressed="false" aria-label="1 camera">1</button>
+            <button type="button" data-n="2" aria-pressed="false" aria-label="2 cameras">2</button>
+            <button type="button" data-n="4" aria-pressed="true" aria-label="4 cameras">4</button>
+          </div>
           <span class="rig__state"><span class="chip-live">LIVE</span><span class="chip-rec">REC 12:47</span></span>
         </div>
-        <div class="rig__grid">
-          <span class="slowmo" aria-hidden="true">REPLAY · SLOW-MO</span>
+        <div class="rig__grid" aria-hidden="true">
+          <span class="slowmo">REPLAY · SLOW-MO</span>
           <div class="cam"><span class="cam__tag">CAM 1 · USB</span><span class="cam__tc">00:12:47:03</span>
             <div class="cam__mark"><svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="64" cy="52" r="20" fill="none" stroke="#7fd1ff" stroke-width="2"/><path d="M64 52 L96 30" stroke="#7fd1ff" stroke-width="2" fill="none"/><path d="M90 28 l8 2 -3 7" stroke="#7fd1ff" stroke-width="2" fill="none"/></svg></div>
           </div>
