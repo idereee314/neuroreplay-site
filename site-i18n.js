@@ -1621,11 +1621,11 @@ NRI18n.addTranslations({
     kk: "Екі ракурс синхронды, бір уақыт шкаласында қатар",
     th: "ทั้งสองมุมซิงค์กัน แสดงเคียงข้างบนไทม์ไลน์เดียว"
   },
-  "Draw and measure on the frame to explain the call to the panel": {
-    ru: "Рисуйте и измеряйте на кадре, чтобы объяснить решение судейской коллегии",
-    uz: "Qarorni hakamlar hay’atiga tushuntirish uchun kadrda chizing va o‘lchang",
-    kk: "Шешімді төрешілер алқасына түсіндіру үшін кадрда сызып, өлшеңіз",
-    th: "วาดและวัดบนเฟรมเพื่ออธิบายคำตัดสินต่อคณะกรรมการ"
+  "Auto replay shows the moment in slow motion, then returns to LIVE on its own": {
+    ru: "Auto replay показывает момент в замедлении и сам возвращается в LIVE",
+    uz: "Auto replay lahzani sekinlashtirib ko‘rsatadi va o‘zi LIVE’ga qaytadi",
+    kk: "Auto replay сәтті баяулатып көрсетіп, LIVE-қа өзі қайтады",
+    th: "Auto replay เล่นช่วงเวลานั้นแบบสโลว์โมชัน แล้วกลับสู่ LIVE เอง"
   },
   "Save the decision clip as MP4 and keep it as a record": {
     ru: "Сохраняйте клип с решением в MP4 как <b>доказательство</b>",
