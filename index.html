@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title data-i18n-en="NeuroReplay — Multi-camera Instant Replay & Video Review">NeuroReplay — Олон камерын Instant Replay & Video Review</title>
 <meta name="description" data-i18n-en="NeuroReplay — multi-camera instant replay software for Windows and Mac. Record USB and RTSP/IP cameras at once with live DVR rewind, slow motion, frame stepping, tagging and MP4 export; the Analyze module adds drawing, comparison and stats. For combat sports, competitions, coaching and VR training." content="NeuroReplay — Windows, Mac дээрх олон камерын instant replay программ хангамж. USB болон RTSP/IP камер зэрэг бичиж, амьд DVR ухраалт, slow-motion, кадр алхам, тэмдэглэл, MP4 экспорт, Analyze модульд зураглал, харьцуулалт, статистик. Тулааны спорт, тэмцээн, дасгалжуулалт, VR сургалтад тохирно." />
-<meta name="theme-color" content="#060912" />
+<meta name="theme-color" content="#07080c" />
 <link rel="canonical" href="https://www.neuroreplay.space/" />
 <meta name="author" content="Iderbat Myagmardorj" />
 
@@ -20,15 +20,17 @@
 <meta property="og:locale:alternate" content="th_TH" />
 <meta property="og:site_name" content="NeuroReplay" />
 <meta property="og:url" content="https://www.neuroreplay.space/" />
-<meta property="og:image" content="https://www.neuroreplay.space/assets/og-mark.png?v=2" />
+<meta property="og:image" content="https://www.neuroreplay.space/assets/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="NeuroReplay — Multi-camera Instant Replay software" />
 <meta name="twitter:description" content="Record multiple USB/RTSP cameras on Windows or Mac, rewind a live DVR buffer, slow-mo, telestrate, tag and export MP4. Built for combat sports and tournaments." />
-<meta name="twitter:image" content="https://www.neuroreplay.space/assets/og-mark.png?v=2" />
+<meta name="twitter:image" content="https://www.neuroreplay.space/assets/og-card.png" />
 
-<link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
-<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png?v=2" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
+<link rel="icon" href="assets/favicon.ico?v=3" sizes="any" />
+<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png?v=3" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,7 +56,7 @@
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Windows, macOS",
       "description": "Multi-camera instant replay and video review software for Windows and Mac: record USB and RTSP/IP cameras at once, live DVR rewind, slow motion, frame stepping, tagging, telestration and MP4 export. Built for combat sports, competitions and coaching.",
-      "image": "https://www.neuroreplay.space/assets/og-mark.png",
+      "image": "https://www.neuroreplay.space/assets/og-card.png",
       "publisher": { "@id": "https://www.neuroreplay.space/#org" }
     }
   ]
@@ -63,7 +65,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <!--
   NeuroReplay configuration. All values are safe to expose (no secrets here).
@@ -112,6 +114,15 @@
 </head>
 <body>
 
+<canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+
+<div class="altimeter" id="altimeter" aria-hidden="true">
+  <span class="altimeter__top">LEO · 408 km</span>
+  <span class="altimeter__rail"></span><span class="altimeter__ticks"></span>
+  <span class="altimeter__ship" id="altShip"><svg viewBox="0 0 44 70" fill="currentColor"><path d="M22 2 C34 14 36 34 34 58 H10 C8 34 10 14 22 2Z M22 22 a6 6 0 1 0 .01 0Z" fill-rule="evenodd"/><path d="M10 40 L2 62 L11 57Z M34 40 L42 62 L33 57Z"/></svg></span>
+  <span class="altimeter__val" id="altVal">000 km<small>ALT</small></span>
+</div>
+
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__in">
     <div class="loader__sky">
@@ -119,18 +130,17 @@
       <span class="loader__trail"></span>
       <svg class="loader__rocket" viewBox="0 0 44 96" aria-hidden="true">
         <defs>
-          <linearGradient id="ldBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bda4ff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#9b8cff"/></linearGradient>
-          <linearGradient id="ldFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff4fd0" stop-opacity="0"/></linearGradient>
-          <linearGradient id="ldFin" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a2cff"/><stop offset="1" stop-color="#ff4fd0"/></linearGradient>
+          <linearGradient id="ldBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9b8b2"/><stop offset=".45" stop-color="#f4f3ee"/><stop offset="1" stop-color="#a3a29c"/></linearGradient>
+          <linearGradient id="ldFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset=".45" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient>
         </defs>
         <path class="loader__flame" d="M13 64 Q22 98 31 64Z" fill="url(#ldFlame)"/>
-        <path d="M10 44 L2 66 L11 61Z M34 44 L42 66 L33 61Z" fill="url(#ldFin)"/>
+        <path d="M10 44 L2 66 L11 61Z M34 44 L42 66 L33 61Z" fill="#ff5a1f"/>
         <path d="M22 2 C34 14 36 34 34 58 H10 C8 34 10 14 22 2Z" fill="url(#ldBody)"/>
-        <rect x="14" y="57" width="16" height="7" rx="2" fill="#5b7bff"/>
-        <circle cx="22" cy="28" r="6" fill="#0b0d1a" stroke="#9b5cff" stroke-width="2.5"/>
+        <rect x="14" y="57" width="16" height="7" rx="2" fill="#2a2b31"/>
+        <circle cx="22" cy="28" r="6" fill="#07080c" stroke="#ff5a1f" stroke-width="2.5"/>
       </svg>
       <span class="loader__flash"></span>
-      <img class="loader__mark" src="assets/neuroreplay-mark.svg" alt="" width="110" height="60" />
+      <img class="loader__mark" src="assets/neuroreplay-mark.svg?v=3" alt="" width="110" height="60" />
       <div class="loader__brand">Neuro<em>Replay</em></div>
     </div>
     <div class="loader__state">
@@ -147,7 +157,7 @@
 <!-- ══ NAV ══ -->
 <nav class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.png" alt="" width="55" height="30" /><span>Neuro<em>Replay</em></span></a>
+    <a class="brand" href="#top" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.svg?v=3" alt="" width="55" height="30" /><span>Neuro<em>Replay</em></span></a>
     <div class="nav__spacer"></div>
     <div class="nav__links" id="navLinks">
       <a href="#features"><span data-mn>Боломжууд</span><span data-en>Features</span></a>
@@ -185,7 +195,21 @@
 
 <!-- ══ HERO ══ -->
 <header class="hero">
-  <div class="hero__bg" aria-hidden="true"></div>
+  <svg class="trajectory" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <ellipse class="orbit" cx="1500" cy="-120" rx="760" ry="420"/>
+    <ellipse class="orbit" cx="1500" cy="-120" rx="560" ry="300"/>
+    <path class="arc" d="M-40 900 C 420 880 900 640 1500 -40"/>
+    <path class="arc-live" pathLength="1" d="M-40 900 C 420 880 900 640 1500 -40"/>
+  </svg>
+  <div class="wrap">
+    <div class="mission-bar" aria-hidden="true">
+      <span><b>NR</b>·<span id="mVer">1.1</span></span>
+      <span class="hide-s">47.92°N 106.92°E</span>
+      <span>T+ <b id="mClock">00:00:00</b></span>
+      <span class="sp"></span>
+      <span class="ok">All systems nominal</span>
+    </div>
+  </div>
   <div class="wrap hero__grid">
     <div class="hero__intro">
       <p class="hero__eyebrow">Windows · macOS · <span data-mn>Бөх, жүдо, БЖЖ, MMA, самбо</span><span data-en>Wrestling, judo, BJJ, MMA, sambo</span></p>
@@ -220,11 +244,11 @@
         <div class="rig__grid">
           <span class="slowmo" aria-hidden="true">REPLAY · SLOW-MO</span>
           <div class="cam"><span class="cam__tag">CAM 1 · USB</span><span class="cam__tc">00:12:47:03</span>
-            <div class="cam__mark"><svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="64" cy="52" r="20" fill="none" stroke="#ffb02e" stroke-width="2"/><path d="M64 52 L96 30" stroke="#67e8f9" stroke-width="2" fill="none"/><path d="M90 28 l8 2 -3 7" stroke="#67e8f9" stroke-width="2" fill="none"/></svg></div>
+            <div class="cam__mark"><svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="64" cy="52" r="20" fill="none" stroke="#7fd1ff" stroke-width="2"/><path d="M64 52 L96 30" stroke="#7fd1ff" stroke-width="2" fill="none"/><path d="M90 28 l8 2 -3 7" stroke="#7fd1ff" stroke-width="2" fill="none"/></svg></div>
           </div>
           <div class="cam"><span class="cam__tag">CAM 2 · USB</span><span class="cam__tc">00:12:47:03</span></div>
           <div class="cam"><span class="cam__tag">CAM 3 · RTSP</span><span class="cam__tc">00:12:47:03</span>
-            <div class="cam__mark"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M40 70 L80 40 L120 66" fill="none" stroke="#ffb02e" stroke-width="2"/><text x="84" y="36" fill="#67e8f9" font-family="monospace" font-size="9">47.5°</text></svg></div>
+            <div class="cam__mark"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M40 70 L80 40 L120 66" fill="none" stroke="#7fd1ff" stroke-width="2"/><text x="84" y="36" fill="#7fd1ff" font-family="monospace" font-size="9">47.5°</text></svg></div>
           </div>
           <div class="cam"><span class="cam__tag">CAM 4 · RTSP</span><span class="cam__tc">00:12:47:03</span></div>
         </div>
@@ -377,15 +401,15 @@
           <div class="rig__top"><span class="rig__dots"><i></i><i></i><i></i></span><span class="rig__name">Analyze · Compare</span><span class="rig__state"><span class="chip-ab">A | B</span></span></div>
           <div class="rig__grid rig__grid--ab">
             <div class="cam"><span class="cam__tag">A · CAM 1</span><span class="cam__tc">0.25×</span>
-              <div class="cam__mark"><svg viewBox="0 0 160 100"><path d="M46 74 L78 44 L112 70" fill="none" stroke="#ffb02e" stroke-width="2"/><text x="82" y="38" fill="#67e8f9" font-family="monospace" font-size="10">52°</text></svg></div>
+              <div class="cam__mark"><svg viewBox="0 0 160 100"><path d="M46 74 L78 44 L112 70" fill="none" stroke="#7fd1ff" stroke-width="2"/><text x="82" y="38" fill="#7fd1ff" font-family="monospace" font-size="10">52°</text></svg></div>
             </div>
             <div class="cam"><span class="cam__tag">B · CAM 2</span><span class="cam__tc">Δ +0.12s</span>
-              <div class="cam__mark"><svg viewBox="0 0 160 100"><circle cx="80" cy="52" r="22" fill="none" stroke="#ffb02e" stroke-width="2"/><path d="M104 36 l18 -12" stroke="#67e8f9" stroke-width="2"/></svg></div>
+              <div class="cam__mark"><svg viewBox="0 0 160 100"><circle cx="80" cy="52" r="22" fill="none" stroke="#7fd1ff" stroke-width="2"/><path d="M104 36 l18 -12" stroke="#7fd1ff" stroke-width="2"/></svg></div>
             </div>
           </div>
           <div class="an-stats">
             <div class="an-tags"><span class="m">Takedown +2</span><span class="m">Pass +3</span><span class="o">Sweep +2</span><span class="m">Mount +4</span></div>
-            <svg class="an-mom" viewBox="0 0 300 54" preserveAspectRatio="none"><path d="M0 27H300" stroke="rgba(255,255,255,.14)"/><path d="M0 27 L30 24 L60 18 L90 22 L120 34 L150 38 L180 26 L210 14 L240 10 L270 16 L300 12" fill="none" stroke="#8fa1ff" stroke-width="2"/></svg>
+            <svg class="an-mom" viewBox="0 0 300 54" preserveAspectRatio="none"><path d="M0 27H300" stroke="rgba(255,255,255,.14)"/><path d="M0 27 L30 24 L60 18 L90 22 L120 34 L150 38 L180 26 L210 14 L240 10 L270 16 L300 12" fill="none" stroke="#ff8a5c" stroke-width="2"/></svg>
             <div class="an-score"><b>11</b><span>:</span><b class="o">2</b></div>
           </div>
         </div>
@@ -533,7 +557,7 @@
     <div class="layout-card reveal">
       <svg class="layout-svg" viewBox="0 0 800 520" role="img" aria-label="Top-down JJIF diagram: 8 by 8 metre blue fighting area, a 1 metre red safety ring and a 1 metre outer blue ring (12 by 12 metre match area), laid from 1 by 2 metre tatami mats in a basket-weave pattern, with two cameras at opposite corners feeding one computer">
         <defs>
-          <linearGradient id="coneG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f5bff"/><stop offset="1" stop-color="#ff3bc7"/></linearGradient>
+          <linearGradient id="coneG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
         </defs>
 
         <!-- tatami mats: 1x2 m, basket-weave (blue fighting / red safety / blue outer) -->
@@ -658,9 +682,9 @@
       <div class="layout-legend">
         <span class="lg"><i style="background:#2f6fd6"></i><span data-mn>Fighting area · 8×8 м</span><span data-en>Fighting area · 8×8 m</span></span>
         <span class="lg"><i style="background:#e23c3c"></i><span data-mn>Safety area · 2 м</span><span data-en>Safety area · 2 m</span></span>
-        <span class="lg"><i style="background:linear-gradient(135deg,#3f5bff,#ff3bc7)"></i><span data-mn>Камерын өнцөг</span><span data-en>Camera FOV</span></span>
-        <span class="lg"><i style="background:#b6a6ff"></i><span data-mn>USB / LAN</span><span data-en>USB / LAN</span></span>
-        <span class="lg"><i style="background:#1a2342;box-shadow:0 0 0 1px #8f9eff inset"></i><span data-mn>Компьютер</span><span data-en>Computer</span></span>
+        <span class="lg"><i style="background:linear-gradient(135deg,#ff5a1f,#ffb347)"></i><span data-mn>Камерын өнцөг</span><span data-en>Camera FOV</span></span>
+        <span class="lg"><i style="background:#ff8a5c"></i><span data-mn>USB / LAN</span><span data-en>USB / LAN</span></span>
+        <span class="lg"><i style="background:#17181f;box-shadow:0 0 0 1px #ff8a5c inset"></i><span data-mn>Компьютер</span><span data-en>Computer</span></span>
       </div>
     </div>
 
@@ -1133,7 +1157,8 @@
 <!-- ══ CTA BAND ══ -->
 <section>
   <div class="wrap">
-    <div class="cta-inner reveal">
+    <div class="cta-inner reveal" id="launchPad">
+      <div class="launch" aria-hidden="true"><svg viewBox="0 0 44 96"><path class="launch__flame" d="M13 64 Q22 100 31 64Z" fill="#fff3d6"/><path d="M10 44 L2 66 L11 61Z M34 44 L42 66 L33 61Z" fill="#160800"/><path d="M22 2 C34 14 36 34 34 58 H10 C8 34 10 14 22 2Z" fill="#160800"/><rect x="14" y="57" width="16" height="7" rx="2" fill="#160800"/><circle cx="22" cy="28" r="5.5" fill="#ff5a1f"/></svg></div>
       <h2><span data-mn>Тэмцээнээ дараагийн түвшинд гаргах уу?</span><span data-en>Ready to level up your event?</span></h2>
       <p><span data-mn>License худалдаж аваад NeuroReplay-г өөрийн камер, тохиргоон дээр ажиллуулаарай.</span><span data-en>Buy a license and run NeuroReplay with your own cameras and setup.</span></p>
       <a class="btn btn--white" href="#order"><span data-mn>License худалдаж авах</span><span data-en>Buy a license</span></a>
@@ -1146,7 +1171,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-col">
-        <a class="brand" href="#top" style="font-size:16px;margin-bottom:12px" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.png" alt="" width="48" height="26" style="height:26px" /><span>Neuro<em>Replay</em></span></a>
+        <a class="brand" href="#top" style="font-size:16px;margin-bottom:12px" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.svg?v=3" alt="" width="48" height="26" style="height:26px" /><span>Neuro<em>Replay</em></span></a>
         <p style="max-width:34em"><span data-mn>Windows, Mac дээрх олон камерын instant replay ба видео шинжилгээний программ хангамж. Тулааны спортын тэмцээн, клуб, дасгалжуулалт, VR сургалтад тохирно.</span><span data-en>Multi-camera instant replay & video review software for Windows and Mac. For combat-sport competitions, gyms, coaching and VR training.</span></p>
       </div>
       <div class="foot-col">
@@ -1220,6 +1245,7 @@
 <script src="i18n.js" defer></script>
 <script src="site-i18n.js" defer></script>
 <script src="app.js" defer></script>
+<script src="space.js" defer></script>
 <script src="track.js" defer></script>
 </body>
 </html>

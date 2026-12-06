@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title data-i18n-en="Try NeuroReplay in your browser — instant replay demo">NeuroReplay-г браузер дээрээ турших — instant replay demo</title>
 <meta name="description" data-i18n-en="Try NeuroReplay's instant replay in your browser with your own camera: rewind, slow down, step frame by frame and draw on the video. Nothing is uploaded." content="NeuroReplay-ийн instant replay-г өөрийн камераар браузер дээрээ туршаад үз: буцааж, удаашруулж, кадр кадраар үзэж, дээр нь зур. Юу ч илгээгдэхгүй." />
-<meta name="theme-color" content="#060912" />
+<meta name="theme-color" content="#07080c" />
 <link rel="canonical" href="https://www.neuroreplay.space/try" />
-<link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
-<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png?v=2" />
+<link rel="icon" href="assets/favicon.ico?v=3" sizes="any" />
+<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png?v=3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <style>
   .try { padding-top: 36px; padding-bottom: 80px; }
@@ -137,8 +137,8 @@
   .nr-start__card p { color: var(--muted); margin: 0 auto; max-width: 34em; }
   .nr-steps { list-style: none; padding: 0; margin: 22px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .nr-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 6px 12px 6px 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); }
-  .nr-steps b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--mono); color: #111; background: #ffb02e; }
-  .nr-start .btn--cam { background: linear-gradient(180deg, #ffc04d, #ffa618); color: #1c1404; box-shadow: 0 10px 30px rgba(255,176,46,.3); font-size: 16px; padding: 15px 26px; }
+  .nr-steps b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--mono); color: #160800; background: var(--ignite); }
+  .nr-start .btn--cam { background: var(--ignite); color: #160800; box-shadow: none; font-size: 16px; padding: 15px 26px; }
   .nr-start .btn--cam:hover { transform: translateY(-2px); }
   .nr-err { margin: 18px auto 0; max-width: 34em; text-align: left; border-left: 3px solid #ff4b5c; background: rgba(255,75,92,.1); color: var(--ink); padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 14px; }
   .nr-err[hidden], .nr-wait[hidden], .nr-demo[hidden] { display: none; }
@@ -162,7 +162,7 @@
 <body>
 <nav class="nav scrolled" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.png" alt="" width="55" height="30" /><span>Neuro<em>Replay</em></span></a>
+    <a class="brand" href="index.html" aria-label="NeuroReplay — home"><img class="brand__mark" src="assets/neuroreplay-mark.svg?v=3" alt="" width="55" height="30" /><span>Neuro<em>Replay</em></span></a>
     <div class="nav__spacer"></div>
     <div class="nav__links">
       <a href="index.html#features"><span data-mn>Боломжууд</span><span data-en>Features</span></a>
@@ -729,7 +729,7 @@
     if (!ref.length) return;
     var pad = 14 * dpr, span = Math.max(1, R.t1 - R.t0);
     var x = function (t) { return pad + (W - 2 * pad) * (t - R.t0) / span; };
-    ctx.font = 500 * 1 + ' ' + Math.round(10 * dpr) + 'px IBM Plex Mono, monospace';
+    ctx.font = 500 * 1 + ' ' + Math.round(10 * dpr) + 'px JetBrains Mono, monospace';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     var stepN = ref.length > 450 ? 50 : 25;
     for (var i = 0; i < ref.length; i += 5) {
@@ -745,7 +745,7 @@
     });
     var px = x(R.t), idx = idxAt(ref, R.t) + 1;
     ctx.fillStyle = '#ffb02e'; ctx.fillRect(px - 1 * dpr, 12 * dpr, 2 * dpr, H - 12 * dpr);
-    ctx.font = 700 + ' ' + Math.round(10 * dpr) + 'px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
+    ctx.font = 700 + ' ' + Math.round(10 * dpr) + 'px JetBrains Mono, monospace'; ctx.textAlign = 'left';
     ctx.fillText(String(idx), Math.min(px + 4 * dpr, W - 30 * dpr), 2 * dpr);
   }
   function tlSeek(e) {

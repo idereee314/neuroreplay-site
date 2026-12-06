@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607 331" width="607" height="331">
   <title>NeuroReplay</title>
-  <defs>
-    <linearGradient id="nr" x1="0" y1="331" x2="607" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3a2cf2"/>
-      <stop offset=".45" stop-color="#8c3dff"/>
-      <stop offset=".75" stop-color="#bf34ee"/>
-      <stop offset="1" stop-color="#ff3fb4"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#nr)">
+  <g fill="#ecebe6">
     <path d="M33 84 L109 173 V329.5 H33 Z"/>
     <path d="M2 2 L224 133 L392 329.5 H321.5 Z"/>
     <path d="M291 7 H460 A146 156 0 0 1 545.5 288.5 L515 252 A95 102 0 0 0 460 61 H343 V233 L291 173 Z"/>
+  </g>
+  <g fill="#ff5a1f">
     <g transform="translate(452 164) rotate(40) scale(1.2)">
       <path fill-rule="evenodd" d="M0 -72 C26 -46 31 -12 26 34 H-26 C-31 -12 -26 -46 0 -72 Z M0 -34 A11 11 0 1 0 0.01 -34 Z"/>
       <path d="M-26 2 L-46 52 L-23 43 Z M26 2 L46 52 L23 43 Z"/>
