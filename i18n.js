@@ -11,6 +11,8 @@
  *     <meta name="description" data-i18n-en="…"> hold the English, the element itself holds Mongolian.
  *   - Links that depend on the language: <a data-i18n-href="file-{lang}.pdf">.
  *   - Images that depend on the language: <img data-i18n-src="shot-{lang}.png">.
+ *     A language without its own screenshots / PDFs names the language whose files it uses
+ *     (LANGUAGES[].assets); {lang} then becomes that code.
  *   - The switcher is rendered into every [data-lang-switch] mount point.
  *
  * Adding a language = add one entry to LANGUAGES, a flag in assets/flags/, and its column in the
@@ -23,7 +25,9 @@
     { code: 'mn', name: 'Монгол',   short: 'МН', label: 'Хэл',      flag: 'assets/flags/mn.svg', inline: true },
     { code: 'en', name: 'English',  short: 'EN', label: 'Language', flag: 'assets/flags/gb.svg', inline: true },
     { code: 'ru', name: 'Русский',  short: 'RU', label: 'Язык',     flag: 'assets/flags/ru.svg' },
-    { code: 'uz', name: 'Oʻzbekcha', short: 'UZ', label: 'Til',      flag: 'assets/flags/uz.svg' }
+    { code: 'uz', name: 'Oʻzbekcha', short: 'UZ', label: 'Til',      flag: 'assets/flags/uz.svg' },
+    { code: 'kk', name: 'Қазақша',   short: 'KK', label: 'Тіл',      flag: 'assets/flags/kz.svg', assets: 'ru' },
+    { code: 'th', name: 'ไทย',        short: 'TH', label: 'ภาษา',     flag: 'assets/flags/th.svg', assets: 'en' }
   ];
   var DEFAULT_LANG = 'en';                    // first visit without ?lang= or a saved choice
   var SOURCE_LANG = 'en';                      // the inline copy that dictionary languages translate from
@@ -103,11 +107,12 @@
     metaNodes.forEach(function (n) {
       n.set(code === MARKUP_LANG ? n.base : code === SOURCE_LANG ? n.en : (translate(keyOf(n.en), code) || n.en));
     });
+    var assetCode = lang.assets || code;          // whose screenshots / PDFs this language uses
     [].forEach.call(document.querySelectorAll('[data-i18n-href]'), function (a) {
-      a.setAttribute('href', a.getAttribute('data-i18n-href').replace(/\{lang\}/g, code));
+      a.setAttribute('href', a.getAttribute('data-i18n-href').replace(/\{lang\}/g, assetCode));
     });
     [].forEach.call(document.querySelectorAll('[data-i18n-src]'), function (img) {
-      var src = img.getAttribute('data-i18n-src').replace(/\{lang\}/g, code);
+      var src = img.getAttribute('data-i18n-src').replace(/\{lang\}/g, assetCode);
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
     switchers.forEach(function (s) { s.update(lang); });

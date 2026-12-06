@@ -5,39 +5,45 @@
   // Shape: { key: { <language code>: text } } — a missing language falls back to English.
   // Markup elements opt in with data-i18n="key".
   var MESSAGES = {
-    required: { mn: "Энэ талбарыг бөглөнө үү.", en: "Please fill in this field.", ru: "Заполните это поле.", uz: "Ushbu maydonni to‘ldiring." },
-    email: { mn: "Зөв и-мэйл хаяг оруулна уу.", en: "Please enter a valid email address.", ru: "Введите корректный адрес эл. почты.", uz: "To‘g‘ri e-pochta manzilini kiriting." },
-    phone: { mn: "Зөв утасны дугаар оруулна уу.", en: "Please enter a valid phone number.", ru: "Введите корректный номер телефона.", uz: "To‘g‘ri telefon raqamini kiriting." },
-    cameras: { mn: "1–64 хооронд тоо оруулна уу.", en: "Enter a number between 1 and 64.", ru: "Введите число от 1 до 64.", uz: "1 dan 64 gacha son kiriting." },
-    consent: { mn: "Үргэлжлүүлэхийн тулд зөвшөөрнө үү.", en: "Please agree to continue.", ru: "Чтобы продолжить, дайте согласие.", uz: "Davom etish uchun rozilik bering." },
-    sending: { mn: "Илгээж байна…", en: "Sending…", ru: "Отправка…", uz: "Yuborilmoqda…" },
-    submit: { mn: "License худалдаж авах", en: "Buy a license", ru: "Купить лицензию", uz: "Litsenziya sotib olish" },
+    required: { mn: "Энэ талбарыг бөглөнө үү.", en: "Please fill in this field.", ru: "Заполните это поле.", uz: "Ushbu maydonni to‘ldiring.", kk: "Бұл өрісті толтырыңыз.", th: "กรุณากรอกช่องนี้" },
+    email: { mn: "Зөв и-мэйл хаяг оруулна уу.", en: "Please enter a valid email address.", ru: "Введите корректный адрес эл. почты.", uz: "To‘g‘ri e-pochta manzilini kiriting.", kk: "Дұрыс электрондық пошта мекенжайын енгізіңіз.", th: "กรุณากรอกอีเมลให้ถูกต้อง" },
+    phone: { mn: "Зөв утасны дугаар оруулна уу.", en: "Please enter a valid phone number.", ru: "Введите корректный номер телефона.", uz: "To‘g‘ri telefon raqamini kiriting.", kk: "Дұрыс телефон нөмірін енгізіңіз.", th: "กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง" },
+    cameras: { mn: "1–64 хооронд тоо оруулна уу.", en: "Enter a number between 1 and 64.", ru: "Введите число от 1 до 64.", uz: "1 dan 64 gacha son kiriting.", kk: "1 мен 64 аралығындағы санды енгізіңіз.", th: "กรอกตัวเลขระหว่าง 1 ถึง 64" },
+    consent: { mn: "Үргэлжлүүлэхийн тулд зөвшөөрнө үү.", en: "Please agree to continue.", ru: "Чтобы продолжить, дайте согласие.", uz: "Davom etish uchun rozilik bering.", kk: "Жалғастыру үшін келісіміңізді беріңіз.", th: "กรุณายอมรับเพื่อดำเนินการต่อ" },
+    sending: { mn: "Илгээж байна…", en: "Sending…", ru: "Отправка…", uz: "Yuborilmoqda…", kk: "Жіберілуде…", th: "กำลังส่ง…" },
+    submit: { mn: "License худалдаж авах", en: "Buy a license", ru: "Купить лицензию", uz: "Litsenziya sotib olish", kk: "Лицензия сатып алу", th: "ซื้อไลเซนส์" },
     success: {
       mn: "Баярлалаа! Таны хүсэлтийг хүлээн авлаа — бид удахгүй холбогдоно.",
       en: "Thank you! Your request has been received — we'll be in touch shortly.",
       ru: "Спасибо! Ваша заявка принята — мы скоро свяжемся с вами.",
-      uz: "Rahmat! So‘rovingiz qabul qilindi — tez orada siz bilan bog‘lanamiz."
+      uz: "Rahmat! So‘rovingiz qabul qilindi — tez orada siz bilan bog‘lanamiz.",
+      kk: "Рахмет! Өтінішіңіз қабылданды — жақын арада сізбен хабарласамыз.",
+      th: "ขอบคุณ! เราได้รับคำขอของคุณแล้ว — เราจะติดต่อกลับโดยเร็ว"
     },
     neterr: {
       mn: "Илгээж чадсангүй. Холболтоо шалгаад дахин оролдоно уу, эсвэл шууд и-мэйл бичнэ үү.",
       en: "Couldn't send. Check your connection and try again, or email us directly.",
       ru: "Не удалось отправить. Проверьте подключение и попробуйте снова или напишите нам на почту.",
-      uz: "Yuborib bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring yoki bizga to‘g‘ridan-to‘g‘ri e-pochta yozing."
+      uz: "Yuborib bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring yoki bizga to‘g‘ridan-to‘g‘ri e-pochta yozing.",
+      kk: "Жіберу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз немесе бізге тікелей email жазыңыз.",
+      th: "ส่งไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง หรือส่งอีเมลถึงเราโดยตรง"
     },
     mailinfo: {
       mn: "И-мэйл клиент нээгдэж байна. Нээгдээгүй бол {email} рүү бичнэ үү.",
       en: "Opening your email client. If nothing happens, email {email}.",
       ru: "Открывается почтовый клиент. Если ничего не произошло, напишите на {email}.",
-      uz: "E-pochta dasturi ochilmoqda. Hech narsa bo‘lmasa, {email} manziliga yozing."
+      uz: "E-pochta dasturi ochilmoqda. Hech narsa bo‘lmasa, {email} manziliga yozing.",
+      kk: "Пошта бағдарламасы ашылуда. Ештеңе болмаса, {email} мекенжайына жазыңыз.",
+      th: "กำลังเปิดโปรแกรมอีเมล หากไม่มีอะไรเกิดขึ้น ส่งอีเมลถึง {email}"
     },
-    fixerrors: { mn: "Тодоор тэмдэглэсэн талбаруудыг засна уу.", en: "Please fix the highlighted fields.", ru: "Исправьте выделенные поля.", uz: "Belgilangan maydonlarni tuzating." },
-    select_ph: { mn: "— Сонгоно уу —", en: "— Select —", ru: "— Выберите —", uz: "— Tanlang —" },
-    uc_coach: { mn: "Дасгалжуулагч", en: "Coach", ru: "Тренер", uz: "Murabbiy" },
-    uc_club: { mn: "Тулааны спортын клуб", en: "Combat gym / club", ru: "Клуб единоборств", uz: "Yakkakurash klubi" },
-    uc_competition: { mn: "Тэмцээн / зохион байгуулагч", en: "Competition / event", ru: "Соревнования / организатор", uz: "Musobaqa / tashkilotchi" },
-    uc_vr: { mn: "VR сургалтын төв", en: "VR training facility", ru: "VR-тренировочный центр", uz: "VR mashg‘ulot markazi" },
-    uc_other: { mn: "Бусад", en: "Other", ru: "Другое", uz: "Boshqa" },
-    undecided: { mn: "Шийдээгүй", en: "Undecided", ru: "Пока не решено", uz: "Hali tanlanmagan" }
+    fixerrors: { mn: "Тодоор тэмдэглэсэн талбаруудыг засна уу.", en: "Please fix the highlighted fields.", ru: "Исправьте выделенные поля.", uz: "Belgilangan maydonlarni tuzating.", kk: "Белгіленген өрістерді түзетіңіз.", th: "กรุณาแก้ไขช่องที่ไฮไลต์ไว้" },
+    select_ph: { mn: "— Сонгоно уу —", en: "— Select —", ru: "— Выберите —", uz: "— Tanlang —", kk: "— Таңдаңыз —", th: "— เลือก —" },
+    uc_coach: { mn: "Дасгалжуулагч", en: "Coach", ru: "Тренер", uz: "Murabbiy", kk: "Жаттықтырушы", th: "โค้ช" },
+    uc_club: { mn: "Тулааны спортын клуб", en: "Combat gym / club", ru: "Клуб единоборств", uz: "Yakkakurash klubi", kk: "Жекпе-жек спорт клубы", th: "ยิม / สโมสรศิลปะการต่อสู้" },
+    uc_competition: { mn: "Тэмцээн / зохион байгуулагч", en: "Competition / event", ru: "Соревнования / организатор", uz: "Musobaqa / tashkilotchi", kk: "Жарыс / ұйымдастырушы", th: "การแข่งขัน / ผู้จัดงาน" },
+    uc_vr: { mn: "VR сургалтын төв", en: "VR training facility", ru: "VR-тренировочный центр", uz: "VR mashg‘ulot markazi", kk: "VR жаттығу орталығы", th: "ศูนย์ฝึก VR" },
+    uc_other: { mn: "Бусад", en: "Other", ru: "Другое", uz: "Boshqa", kk: "Басқа", th: "อื่น ๆ" },
+    undecided: { mn: "Шийдээгүй", en: "Undecided", ru: "Пока не решено", uz: "Hali tanlanmagan", kk: "Әлі шешілмеген", th: "ยังไม่ได้ตัดสินใจ" }
   };
   var MESSAGE_VARS = { email: CONFIG.contactEmail || '' };
   function t(key) {
