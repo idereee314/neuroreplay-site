@@ -319,12 +319,12 @@
 })();
 
 /* Preloader: rocket launch → rewind (timecode counts down) → slow-motion REPLAY → logo, then fades out.
-   A click or any key skips it. Its length is --ld in styles.css. */
+   A click or any key skips it. Its length is --ld in styles.css; DUR must match it. */
 (function () {
   var root = document.documentElement, loader = document.getElementById('loader');
   if (!loader || !root.classList.contains('is-loading')) return;
   var DUR = 1900, REW_FROM = .31, REW_TO = .55;           // share of DUR, as in the CSS keyframes
-  var tc = document.getElementById('loaderTc'), start = Date.now();
+  var tc = document.getElementById('loaderTc'), start = window.nrLoaderStart || Date.now();
   var tick = setInterval(function () {
     var p = (Date.now() - start) / DUR, r = Math.min(1, Math.max(0, (p - REW_FROM) / (REW_TO - REW_FROM)));
     tc.textContent = '−00:0' + (2 * (1 - r)).toFixed(1);
@@ -340,8 +340,6 @@
   }
   loader.addEventListener('click', finish);
   document.addEventListener('keydown', finish);
-  var loaded = document.readyState === 'complete', waited = false;
-  function check() { if (loaded && waited) finish(); }
-  setTimeout(function () { waited = true; check(); }, DUR);
-  if (!loaded) window.addEventListener('load', function () { loaded = true; check(); });
+  // always ends on time (no wait for window.load), so the whole thing never takes more than DUR + the fade
+  setTimeout(finish, Math.max(0, DUR - (Date.now() - start)));
 })();

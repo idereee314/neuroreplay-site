@@ -577,13 +577,13 @@ html.is-loading .hero__intro > *, html.is-loading .rig-wrap { animation-play-sta
 .loader__in { display: grid; justify-items: center; gap: 18px; width: min(320px, 78vw); }
 .loader__sky { position: relative; width: 100%; height: 260px; }
 .loader__sky > * { position: absolute; left: 50%; animation-duration: var(--ld); animation-fill-mode: both; animation-timing-function: linear; }
-.loader__pad { top: 224px; width: 120px; height: 3px; margin-left: -60px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--brand-a), var(--brand-c), transparent); opacity: .7; }
+.loader__pad { top: 224px; width: 120px; height: 3px; margin-left: -60px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--brand-a), var(--brand-c), transparent); animation-name: ldPad; }
 .loader__trail { bottom: 42px; width: 12px; margin-left: -6px; border-radius: 6px; background: linear-gradient(0deg, rgba(91,123,255,0), rgba(91,123,255,.55) 30%, var(--brand-b) 70%, var(--brand-c)); filter: blur(3px); animation-name: ldTrail; }
 .loader__rocket { top: 160px; width: 40px; height: 87px; margin-left: -20px; animation-name: ldRocket; }
 .loader__flame { transform-origin: 22px 64px; animation: ldFlicker .09s steps(2) infinite; }
 .loader__flash { top: -10px; width: 140px; height: 140px; margin-left: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.8), rgba(255,79,208,.33) 40%, transparent 70%); animation-name: ldFlash; }
 .loader__mark { top: 30px; width: 110px; height: auto; margin-left: -55px; animation-name: ldMark; }
-.loader__brand { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; animation: ldBrand var(--ld) linear both; }
+.loader__sky > .loader__brand { top: 96px; left: 0; width: 100%; text-align: center; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; animation: ldBrand var(--ld) linear both; }
 .loader__brand em { font-style: normal; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .loader__state { position: relative; height: 24px; width: 100%; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; }
 .loader__live, .loader__rew, .loader__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; animation-duration: var(--ld); animation-fill-mode: both; animation-timing-function: steps(1); }
@@ -611,6 +611,7 @@ html.is-loading .hero__intro > *, html.is-loading .rig-wrap { animation-play-sta
   86% { height: 150px; opacity: 1; }
   100% { height: 150px; opacity: 0; }
 }
+@keyframes ldPad { 0%, 86% { opacity: .7; } 100% { opacity: 0; } }
 @keyframes ldFlicker { to { transform: scaleY(.78); } }
 @keyframes ldFlash { 0%, 84% { opacity: 0; transform: scale(.2); } 90% { opacity: .9; } 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes ldMark { 0%, 84% { opacity: 0; transform: scale(.7); } 94% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }

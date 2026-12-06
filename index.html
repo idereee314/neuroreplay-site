@@ -104,6 +104,7 @@
     } catch (e) { return; }
     var r = document.documentElement;
     r.classList.add('is-loading');
+    window.nrLoaderStart = Date.now();          // the loader script times its countdown from here
     setTimeout(function () { r.classList.remove('is-loading'); }, 4000);
   })();
 </script>
@@ -130,8 +131,8 @@
       </svg>
       <span class="loader__flash"></span>
       <img class="loader__mark" src="assets/neuroreplay-mark.svg" alt="" width="110" height="60" />
+      <div class="loader__brand">Neuro<em>Replay</em></div>
     </div>
-    <div class="loader__brand">Neuro<em>Replay</em></div>
     <div class="loader__state">
       <span class="loader__live"><i></i><b>LIVE</b></span>
       <span class="loader__rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b id="loaderTc">−00:02.0</b></span>
