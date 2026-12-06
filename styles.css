@@ -568,32 +568,57 @@ footer { border-top: 1px solid var(--line); padding: 64px 0 36px; background: va
 .cam:nth-of-type(1)::after { animation-delay: 0s; } .cam:nth-of-type(2)::after { animation-delay: -1.1s; }
 .cam:nth-of-type(3)::after { animation-delay: -2.2s; } .cam:nth-of-type(4)::after { animation-delay: -3.3s; }
 
-/* ── Preloader (rewind → REPLAY) ── */
-.loader { display: none; }
+/* ── Preloader: a rocket launches, rewinds, relaunches in slow motion and becomes the logo ── */
+.loader { display: none; --ld: 1.9s; }
 html.is-loading { overflow: hidden; }
-html.is-loading .loader { display: flex; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 40%, #121a35, var(--bg) 70%); transition: opacity .55s ease, visibility .55s; }
+html.is-loading .loader { display: flex; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; cursor: pointer; background: radial-gradient(ellipse at 50% 40%, #121a35, var(--bg) 70%); transition: opacity .5s ease, visibility .5s; }
 html.is-loading .loader.is-done { opacity: 0; visibility: hidden; }
 html.is-loading .hero__intro > *, html.is-loading .rig-wrap { animation-play-state: paused; }
-.loader__in { display: grid; justify-items: center; gap: 22px; width: min(320px, 78vw); }
-.loader__logo { position: relative; display: grid; place-items: center; width: 120px; height: 120px; }
-.loader__logo img { width: 66px; height: auto; position: relative; z-index: 1; animation: lgPulse 1.4s ease-in-out infinite; }
-.loader__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--brand-b); border-left-color: var(--brand-c); box-shadow: 0 0 30px rgba(155,92,255,.4); animation: rewind 1s linear infinite; }
-.loader__ring::after { content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-.loader__brand { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
+.loader__in { display: grid; justify-items: center; gap: 18px; width: min(320px, 78vw); }
+.loader__sky { position: relative; width: 100%; height: 260px; }
+.loader__sky > * { position: absolute; left: 50%; animation-duration: var(--ld); animation-fill-mode: both; animation-timing-function: linear; }
+.loader__pad { top: 224px; width: 120px; height: 3px; margin-left: -60px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--brand-a), var(--brand-c), transparent); opacity: .7; }
+.loader__trail { bottom: 42px; width: 12px; margin-left: -6px; border-radius: 6px; background: linear-gradient(0deg, rgba(91,123,255,0), rgba(91,123,255,.55) 30%, var(--brand-b) 70%, var(--brand-c)); filter: blur(3px); animation-name: ldTrail; }
+.loader__rocket { top: 160px; width: 40px; height: 87px; margin-left: -20px; animation-name: ldRocket; }
+.loader__flame { transform-origin: 22px 64px; animation: ldFlicker .09s steps(2) infinite; }
+.loader__flash { top: -10px; width: 140px; height: 140px; margin-left: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.8), rgba(255,79,208,.33) 40%, transparent 70%); animation-name: ldFlash; }
+.loader__mark { top: 30px; width: 110px; height: auto; margin-left: -55px; animation-name: ldMark; }
+.loader__brand { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; animation: ldBrand var(--ld) linear both; }
 .loader__brand em { font-style: normal; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .loader__state { position: relative; height: 24px; width: 100%; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; }
-.loader__rew, .loader__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
-.loader__rew { color: var(--muted); animation: swapOut 1.9s steps(1) forwards; }
-.loader__play { color: var(--amber); opacity: 0; animation: swapIn 1.9s steps(1) forwards; }
+.loader__live, .loader__rew, .loader__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; animation-duration: var(--ld); animation-fill-mode: both; animation-timing-function: steps(1); }
+.loader__live { color: #ff5a6e; animation-name: ldLive; }
+.loader__live i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.loader__rew { color: var(--muted); animation-name: ldRew; }
+.loader__play { color: var(--amber); animation-name: ldPlay; }
 .loader__state svg { width: 15px; height: 15px; }
 .loader__state b { font-weight: 500; }
 .loader__track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
-.loader__fill { height: 100%; width: 0; background: var(--brand-grad); box-shadow: 0 0 12px rgba(155,92,255,.8); animation: loadFill 1.9s cubic-bezier(.6,.05,.3,1) forwards; }
-@keyframes rewind { to { transform: rotate(-360deg); } }
-@keyframes lgPulse { 50% { transform: scale(1.07); } }
+.loader__fill { height: 100%; width: 0; background: var(--brand-grad); box-shadow: 0 0 12px rgba(155,92,255,.8); animation: loadFill var(--ld) linear forwards; }
+@keyframes ldRocket {
+  0%, 4% { transform: translateY(0); animation-timing-function: cubic-bezier(.5,0,.9,.6); }
+  30% { transform: translateY(-110px); }
+  34% { transform: translateY(-110px); animation-timing-function: cubic-bezier(.4,0,.6,1); }
+  52%, 57% { transform: translateY(0); animation-timing-function: cubic-bezier(.3,0,.7,1); }
+  86% { transform: translateY(-150px) scale(1); opacity: 1; }
+  95%, 100% { transform: translateY(-160px) scale(.4); opacity: 0; }
+}
+@keyframes ldTrail {
+  0%, 4% { height: 0; opacity: 1; animation-timing-function: cubic-bezier(.5,0,.9,.6); }
+  30% { height: 110px; }
+  34% { height: 110px; animation-timing-function: cubic-bezier(.4,0,.6,1); }
+  52%, 57% { height: 0; animation-timing-function: cubic-bezier(.3,0,.7,1); }
+  86% { height: 150px; opacity: 1; }
+  100% { height: 150px; opacity: 0; }
+}
+@keyframes ldFlicker { to { transform: scaleY(.78); } }
+@keyframes ldFlash { 0%, 84% { opacity: 0; transform: scale(.2); } 90% { opacity: .9; } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes ldMark { 0%, 84% { opacity: 0; transform: scale(.7); } 94% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ldBrand { 0%, 88% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes ldLive { 0% { opacity: 1; } 31%, 100% { opacity: 0; } }
+@keyframes ldRew { 0% { opacity: 0; } 31% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes ldPlay { 0% { opacity: 0; } 55%, 100% { opacity: 1; } }
 @keyframes loadFill { to { width: 100%; } }
-@keyframes swapOut { 0%,69% { opacity: 1; } 70%,100% { opacity: 0; } }
-@keyframes swapIn { 0%,69% { opacity: 0; } 70%,100% { opacity: 1; } }
 
 /* ── Analyze section mockup ── */
 .rig__grid--ab { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }

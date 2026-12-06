@@ -318,22 +318,30 @@
   NRI18n.onChange(onLangChange);
 })();
 
-/* Preloader: rewind timecode counts down, flips to REPLAY, then fades out */
+/* Preloader: rocket launch → rewind (timecode counts down) → slow-motion REPLAY → logo, then fades out.
+   A click or any key skips it. Its length is --ld in styles.css. */
 (function () {
   var root = document.documentElement, loader = document.getElementById('loader');
   if (!loader || !root.classList.contains('is-loading')) return;
-  var tc = document.getElementById('loaderTc'), start = Date.now(), DUR = 1300;
+  var DUR = 1900, REW_FROM = .31, REW_TO = .55;           // share of DUR, as in the CSS keyframes
+  var tc = document.getElementById('loaderTc'), start = Date.now();
   var tick = setInterval(function () {
-    var p = Math.min(1, (Date.now() - start) / DUR);
-    tc.textContent = '−00:0' + (8.4 * (1 - p)).toFixed(1);
-    if (p >= 1) clearInterval(tick);
-  }, 50);
+    var p = (Date.now() - start) / DUR, r = Math.min(1, Math.max(0, (p - REW_FROM) / (REW_TO - REW_FROM)));
+    tc.textContent = '−00:0' + (2 * (1 - r)).toFixed(1);
+    if (p >= REW_TO) clearInterval(tick);
+  }, 40);
+  var done = false;
   function finish() {
+    if (done) return; done = true;
+    clearInterval(tick);
     loader.classList.add('is-done');
-    setTimeout(function () { root.classList.remove('is-loading'); }, 600);
+    document.removeEventListener('keydown', finish);
+    setTimeout(function () { root.classList.remove('is-loading'); }, 500);
   }
+  loader.addEventListener('click', finish);
+  document.addEventListener('keydown', finish);
   var loaded = document.readyState === 'complete', waited = false;
   function check() { if (loaded && waited) finish(); }
-  setTimeout(function () { waited = true; check(); }, 1900);
+  setTimeout(function () { waited = true; check(); }, DUR);
   if (!loaded) window.addEventListener('load', function () { loaded = true; check(); });
 })();

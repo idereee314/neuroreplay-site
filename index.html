@@ -20,15 +20,15 @@
 <meta property="og:locale:alternate" content="th_TH" />
 <meta property="og:site_name" content="NeuroReplay" />
 <meta property="og:url" content="https://www.neuroreplay.space/" />
-<meta property="og:image" content="https://www.neuroreplay.space/assets/og-mark.png" />
+<meta property="og:image" content="https://www.neuroreplay.space/assets/og-mark.png?v=2" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="NeuroReplay — Multi-camera Instant Replay software" />
 <meta name="twitter:description" content="Record multiple USB/RTSP cameras on Windows or Mac, rewind a live DVR buffer, slow-mo, telestrate, tag and export MP4. Built for combat sports and tournaments." />
-<meta name="twitter:image" content="https://www.neuroreplay.space/assets/og-mark.png" />
+<meta name="twitter:image" content="https://www.neuroreplay.space/assets/og-mark.png?v=2" />
 
-<link rel="icon" href="assets/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
+<link rel="icon" type="image/png" href="assets/neuroreplay-mark.png?v=2" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -113,14 +113,29 @@
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__in">
-    <div class="loader__logo">
-      <img src="assets/neuroreplay-mark.png" alt="" width="88" height="48" />
-      <span class="loader__ring"></span>
+    <div class="loader__sky">
+      <span class="loader__pad"></span>
+      <span class="loader__trail"></span>
+      <svg class="loader__rocket" viewBox="0 0 44 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="ldBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bda4ff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#9b8cff"/></linearGradient>
+          <linearGradient id="ldFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff4fd0" stop-opacity="0"/></linearGradient>
+          <linearGradient id="ldFin" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a2cff"/><stop offset="1" stop-color="#ff4fd0"/></linearGradient>
+        </defs>
+        <path class="loader__flame" d="M13 64 Q22 98 31 64Z" fill="url(#ldFlame)"/>
+        <path d="M10 44 L2 66 L11 61Z M34 44 L42 66 L33 61Z" fill="url(#ldFin)"/>
+        <path d="M22 2 C34 14 36 34 34 58 H10 C8 34 10 14 22 2Z" fill="url(#ldBody)"/>
+        <rect x="14" y="57" width="16" height="7" rx="2" fill="#5b7bff"/>
+        <circle cx="22" cy="28" r="6" fill="#0b0d1a" stroke="#9b5cff" stroke-width="2.5"/>
+      </svg>
+      <span class="loader__flash"></span>
+      <img class="loader__mark" src="assets/neuroreplay-mark.svg" alt="" width="110" height="60" />
     </div>
     <div class="loader__brand">Neuro<em>Replay</em></div>
     <div class="loader__state">
-      <span class="loader__rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b id="loaderTc">−00:08.4</b></span>
-      <span class="loader__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><b>REPLAY</b></span>
+      <span class="loader__live"><i></i><b>LIVE</b></span>
+      <span class="loader__rew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b id="loaderTc">−00:02.0</b></span>
+      <span class="loader__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><b>REPLAY · 0.5×</b></span>
     </div>
     <div class="loader__track"><div class="loader__fill"></div></div>
   </div>
