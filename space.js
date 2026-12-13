@@ -39,7 +39,7 @@
         var s = stars[i];
         var a = s.a * (reduce ? 1 : .78 + .22 * Math.sin(t * .0012 + s.tw));
         ctx.globalAlpha = a;
-        ctx.fillStyle = s.warm ? '#ff8a5c' : '#ecebe6';
+        ctx.fillStyle = s.warm ? '#b98cff' : '#fafbff';
         var len = streak * s.z;
         if (len > 1.2) {
           ctx.fillRect(s.x - s.r / 2, s.y - (vel > 0 ? 0 : len), s.r, len);
