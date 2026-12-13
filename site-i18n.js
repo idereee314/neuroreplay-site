@@ -535,17 +535,17 @@ NRI18n.addTranslations({
     kk: "Іске қосылғанда камераларды, ажыратымдылықтарды және IP-мекенжайларды қалпына келтіреді, ал жазу кезінде камераны ауыстыру не бағдарламадан шығу алдында қайта сұрайды.",
     th: "คืนค่ากล้อง ความละเอียด และที่อยู่ IP เมื่อเปิดโปรแกรม และถามยืนยันก่อนเปลี่ยนกล้องหรือปิดโปรแกรมระหว่างบันทึก"
   },
-  "Uzbek language added": {
-    ru: "Добавлен узбекский язык",
-    uz: "O‘zbek tili qo‘shildi",
-    kk: "Өзбек тілі қосылды",
-    th: "เพิ่มภาษาอุซเบกแล้ว"
+  "Kazakh and Thai added": {
+    ru: "Добавлены казахский и тайский",
+    uz: "Qozoq va tay tillari qo‘shildi",
+    kk: "Қазақ және тай тілдері қосылды",
+    th: "เพิ่มภาษาคาซัคและภาษาไทยแล้ว"
   },
-  "The app and the user manual now come in Mongolian, English, Russian and Uzbek.": {
-    ru: "Программа и руководство пользователя теперь на монгольском, английском, русском и узбекском.",
-    uz: "Dastur va foydalanuvchi qo‘llanmasi endi mo‘g‘ul, ingliz, rus va o‘zbek tillarida.",
-    kk: "Бағдарлама мен пайдаланушы нұсқаулығы енді моңғол, ағылшын, орыс және өзбек тілдерінде.",
-    th: "ตอนนี้โปรแกรมและคู่มือผู้ใช้มีภาษามองโกเลีย อังกฤษ รัสเซีย และอุซเบกแล้ว"
+  "The app now comes in 6 languages: Mongolian, English, Russian, Uzbek, Kazakh and Thai.": {
+    ru: "Программа теперь на 6 языках: монгольском, английском, русском, узбекском, казахском и тайском.",
+    uz: "Dastur endi 6 tilda: mo‘g‘ul, ingliz, rus, o‘zbek, qozoq va tay tillarida.",
+    kk: "Бағдарлама енді 6 тілде: моңғол, ағылшын, орыс, өзбек, қазақ және тай тілдерінде.",
+    th: "ตอนนี้โปรแกรมมี 6 ภาษา: มองโกเลีย อังกฤษ รัสเซีย อุซเบก คาซัค และไทย"
   },
   "AI referee signals": {
     ru: "AI-жесты судьи",
@@ -1399,11 +1399,11 @@ NRI18n.addTranslations({
     kk: "Қандай қолдау көрсетесіздер?",
     th: "มีบริการสนับสนุนอะไรบ้าง?"
   },
-  "Depending on your plan: email or priority support, match-day assistance, on-site setup and training. The app comes in 4 languages; support is in Mongolian, English and Russian.": {
-    ru: "В зависимости от пакета: поддержка по эл. почте или приоритетная, помощь в день соревнований, установка на месте и обучение. Программа на 4 языках; поддержка — на монгольском, английском и русском.",
-    uz: "Paketga qarab: e-pochta yoki ustuvor yordam, musobaqa kunida ko‘mak, joyida o‘rnatish va o‘qitish. Dastur 4 tilda; yordam mo‘g‘ul, ingliz va rus tillarida.",
-    kk: "Пакетке қарай: эл. пошта арқылы немесе басым қолдау, жарыс күні көмек, орнында орнату және оқыту. Бағдарлама 4 тілде; қолдау — моңғол, ағылшын және орыс тілдерінде.",
-    th: "ขึ้นอยู่กับแพ็กเกจ: ซัพพอร์ตทางอีเมลหรือแบบเร่งด่วน ความช่วยเหลือในวันแข่งขัน การติดตั้งในสถานที่ และการฝึกอบรม แอปมี 4 ภาษา ส่วนการซัพพอร์ตให้บริการเป็นภาษามองโกเลีย อังกฤษ และรัสเซีย"
+  "Depending on your plan: email or priority support, match-day assistance, on-site setup and training. The app comes in 6 languages; support is in Mongolian, English and Russian.": {
+    ru: "В зависимости от пакета: поддержка по эл. почте или приоритетная, помощь в день соревнований, установка на месте и обучение. Программа на 6 языках; поддержка — на монгольском, английском и русском.",
+    uz: "Paketga qarab: e-pochta yoki ustuvor yordam, musobaqa kunida ko‘mak, joyida o‘rnatish va o‘qitish. Dastur 6 tilda; yordam mo‘g‘ul, ingliz va rus tillarida.",
+    kk: "Пакетке қарай: эл. пошта арқылы немесе басым қолдау, жарыс күні көмек, орнында орнату және оқыту. Бағдарлама 6 тілде; қолдау — моңғол, ағылшын және орыс тілдерінде.",
+    th: "ขึ้นอยู่กับแพ็กเกจ: ซัพพอร์ตทางอีเมลหรือแบบเร่งด่วน ความช่วยเหลือในวันแข่งขัน การติดตั้งในสถานที่ และการฝึกอบรม แอปมี 6 ภาษา ส่วนการซัพพอร์ตให้บริการเป็นภาษามองโกเลีย อังกฤษ และรัสเซีย"
   },
 
   // ── CTA / footer
