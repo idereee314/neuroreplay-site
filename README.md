@@ -70,7 +70,7 @@ repo. It is **not** linked from any public page, carries `noindex, nofollow`, an
 is excluded from crawlers via `robots.txt`. Access is gated by Supabase login.
 The Ed25519 **private signing key never lives in this repo** — it's a Supabase
 secret (`NR_PRIVATE_KEY_B64`) used only by the `sign-license` edge function. The
-`SUPABASE_ANON` key in `admin/index.html` is the public client key by design.
+`SUPABASE_ANON` key in `admin/admin.js` is the public client key by design.
 Local Supabase temp files (`supabase/.temp/`) are git-ignored. See
 `admin/SETUP_GUIDE.md` and `admin/LICENSE_GENERATION_GUIDE.md`.
 

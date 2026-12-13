@@ -10,12 +10,6 @@ NRI18n.addTranslations({
     kk: "Орнату нұсқаулығы",
     th: "คู่มือการติดตั้ง"
   },
-  "System requirements": {
-    ru: "Системные требования",
-    uz: "Texnik talablar",
-    kk: "Жүйелік талаптар",
-    th: "ความต้องการของระบบ"
-  },
   "Competition guide": {
     ru: "Руководство для соревнований",
     uz: "Musobaqa qo‘llanmasi",

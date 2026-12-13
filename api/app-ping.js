@@ -5,16 +5,8 @@
 // Adds the approximate country / region / city from Vercel's geo headers (the
 // IP address is not stored) and upserts the run through the app_ping() RPC.
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://emopxwgbxwibchyiklpw.supabase.co';
-const SUPABASE_ANON = process.env.SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVtb3B4d2dieHdpYmNoeWlrbHB3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4MzA2NzIsImV4cCI6MjA5NTQwNjY3Mn0.NewSLFAHdKLk9p-leBVeRsOgP6LAWZao5aaurbm1JK8';
+const { UUID, geo, rpc } = require('./_lib');
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const header = (req, name) => {
-  const v = req.headers[name];
-  if (!v) return '';
-  try { return decodeURIComponent(String(v)); } catch (_) { return String(v); }
-};
 const isoOrNull = v => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
 
 module.exports = async (req, res) => {
@@ -33,16 +25,10 @@ module.exports = async (req, res) => {
     startedAt: isoOrNull(b.startedAt), lastAt: isoOrNull(b.lastAt),
     license: b.license && typeof b.license === 'object' ? b.license : {},
     counters: b.counters && typeof b.counters === 'object' ? b.counters : {},
-    country: header(req, 'x-vercel-ip-country').slice(0, 2),
-    region: header(req, 'x-vercel-ip-country-region').slice(0, 80),
-    city: header(req, 'x-vercel-ip-city').slice(0, 80),
+    ...geo(req),
   };
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/app_ping`, {
-      method: 'POST',
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p }),
-    });
+    const r = await rpc('app_ping', { p });
     if (r.ok) return done(204);
     // bad values (e.g. an unparsable number) → 400 so the app drops the record
     return done(r.status === 400 ? 400 : 502);
