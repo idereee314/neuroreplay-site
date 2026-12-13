@@ -31,7 +31,7 @@
   .doc ul, .doc ol { padding-left: 22px; margin: 10px 0 14px; }
   .doc li { margin: 6px 0; }
   .doc li b, .doc p b { color: var(--ink); font-weight: 600; }
-  .doc p a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .doc p a, .doc li a, .doc td a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
   code, kbd { font-family: var(--mono); font-size: .88em; }
   code { background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; color: var(--ink); }
   kbd { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)); border: 1px solid var(--line-2, rgba(255,255,255,.14)); border-bottom-width: 2px; padding: 1px 7px; border-radius: 6px; color: var(--ink); white-space: nowrap; }
@@ -45,6 +45,12 @@
   .tbl th { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); }
   .tbl td:first-child { white-space: nowrap; }
   .tbl td { color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 6px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .flow__box { padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 600; font-size: 14.5px; background: rgba(255,255,255,.03); }
+  .flow__box--main { border-color: var(--brand-b); }
+  .flow__link { font: 500 11.5px var(--mono); color: var(--brand-ink); letter-spacing: .04em; }
+  .flow__link::before { content: "⟷ "; }
+  .flow__off { margin-left: auto; font: 500 12px var(--mono); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--amber); }
   pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; overflow-x: auto; color: var(--ink); font: 400 14px var(--mono); }
   @media (max-width: 900px) {
     .help { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
@@ -63,7 +69,8 @@
     .help { display: block; padding: 0; }
     .doc section { margin-top: 22pt; break-inside: auto; }
     .doc h2 { break-after: avoid; font-size: 17pt; }
-    figure, .tbl tr, .note { break-inside: avoid; }
+    figure, .tbl tr, .note, .flow { break-inside: avoid; }
+    .flow, .flow__box { background: #fff; border-color: #c9ccd8; color: #14171f; }
     figure { border-color: #c9ccd8; }
     figcaption { background: #f3f4f8; color: #3a4152; }
     code, kbd { background: #eceef5; border-color: #c9ccd8; color: #14171f; }
@@ -93,6 +100,7 @@
 <main class="wrap help">
   <aside class="toc" aria-label="Contents">
     <h4><span data-mn>Агуулга</span><span data-en>Contents</span></h4>
+    <a href="#equipment"><span data-mn>Тоног төхөөрөмж</span><span data-en>Equipment</span></a>
     <a href="#before"><span data-mn>Өмнөх өдөр</span><span data-en>The day before</span></a>
     <a href="#roles"><span data-mn>Хэн юу хийх</span><span data-en>Who does what</span></a>
     <a href="#bout"><span data-mn>Оператор</span><span data-en>Operator</span></a>
@@ -115,6 +123,91 @@
         <a class="btn btn--ghost" href="help.html"><span data-mn>Бүрэн гарын авлага</span><span data-en>Full user guide</span></a>
       </div>
     </header>
+
+    <section id="equipment">
+      <h2><span class="n">00</span><span data-mn>Юу юу хэрэгтэй вэ</span><span data-en>What you need</span></h2>
+      <p data-mn>Доорх нь <b>нэг дэвжээ (мат)</b>-нд хэрэгтэй зүйлс. Дэвжээ бүр өөрийн компьютер, оператортой тул олон дэвжээтэй бол дэвжээний тоогоор үржүүлнэ.</p>
+      <p data-en>Everything below is for <b>one mat</b>. Each mat has its own computer and operator, so for more mats multiply by the number of mats.</p>
+      <table class="tbl">
+        <thead><tr><th><span data-mn>Төхөөрөмж</span><span data-en>Item</span></th><th><span data-mn>Тоо</span><span data-en>Qty</span></th><th><span data-mn>Тайлбар</span><span data-en>Notes</span></th></tr></thead>
+        <tbody>
+          <tr><td><span data-mn>Компьютер (зөөврийн)</span><span data-en>Computer (laptop)</span></td><td>1</td><td><span data-mn>Windows 10/11 (64-bit) эсвэл macOS 12+. 4 камерт: i5-12400 / Ryzen 5 5600, 16 GB RAM, 512 GB SSD — <a href="index.html#requirements">системийн шаардлага</a>. Цэнэглэгчид залгаатай байлга.</span><span data-en>Windows 10/11 (64-bit) or macOS 12+. For 4 cameras: i5-12400 / Ryzen 5 5600, 16 GB RAM, 512 GB SSD — see <a href="index.html#requirements">system requirements</a>. Keep it on the charger.</span></td></tr>
+          <tr><td><span data-mn>Камер</span><span data-en>Camera</span></td><td><span data-mn>2 (4 хүртэл)</span><span data-en>2 (up to 4)</span></td><td><span data-mn>USB вэбкамер (компьютер таньдаг ямар ч камер) эсвэл RTSP дэмждэг IP камер. 1080p, 25–30 fps. Камергүй бол <a href="index.html#pricing">манайхыг түрээслээрэй</a>.</span><span data-en>A USB webcam (any camera the computer recognises) or an IP camera with RTSP. 1080p, 25–30 fps. No cameras? <a href="index.html#pricing">Rent ours</a>.</span></td></tr>
+          <tr><td><span data-mn>Тавиур / штатив</span><span data-en>Stand / tripod</span></td><td>2</td><td><span data-mn>2.5–3 м өндөрт хүрдэг байх. Унахгүйн тулд хөлийг нь ачаалж эсвэл туузаар бэхэлнэ.</span><span data-en>Must reach 2.5–3 m. Weigh down or tape the base so it cannot tip over.</span></td></tr>
+          <tr><td><span data-mn>Кабель</span><span data-en>Cables</span></td><td><span data-mn>Камер бүрт 1</span><span data-en>1 per camera</span></td><td><span data-mn>USB: энгийн кабель ойролцоогоор 5 м хүртэл ажиллана — алс булангийн камерт <b>идэвхтэй (repeater) USB уртасгагч</b> хэрэглэнэ. IP камер: Cat5e/Cat6 LAN кабель + PoE свитч.</span><span data-en>USB: a plain cable works up to about 5 m — for the far-corner camera use an <b>active (repeater) USB extension</b>. IP cameras: Cat5e/Cat6 LAN cable + a PoE switch.</span></td></tr>
+          <tr><td><span data-mn>iPad / таблет</span><span data-en>iPad / tablet</span></td><td>1</td><td><span data-mn>Ерөнхий шүүгчид. Браузер дээр ажилладаг — юу ч суулгах шаардлагагүй.</span><span data-en>For the head referee. Runs in the browser — nothing to install.</span></td></tr>
+          <tr><td><span data-mn>Wi‑Fi роутер</span><span data-en>Wi‑Fi router</span></td><td><span data-mn>Заалд 1</span><span data-en>1 per venue</span></td><td><span data-mn>Компьютер, iPad нэг сүлжээнд холбогдоно. Live, replay-д интернэт хэрэггүй. Заалны нийтийн Wi‑Fi-аас тусдаа роутер илүү найдвартай.</span><span data-en>The computer and the iPad join the same network. Live and replay need no internet. A dedicated router is more reliable than the venue’s public Wi‑Fi.</span></td></tr>
+          <tr><td><span data-mn>Сунгах утас</span><span data-en>Power strip</span></td><td>1–2</td><td><span data-mn>Компьютер, роутер, идэвхтэй USB / PoE төхөөрөмжид. UPS байвал бүр сайн.</span><span data-en>For the computer, router and any active USB / PoE gear. A UPS is a plus.</span></td></tr>
+          <tr><td><span data-mn>Гадаад дэлгэц + HDMI</span><span data-en>External monitor + HDMI</span></td><td><span data-mn>Сонголттой</span><span data-en>Optional</span></td><td><span data-mn>Replay-г шүүгчид эсвэл үзэгчдэд том дэлгэцээр харуулахад.</span><span data-en>To show replays to the referees or the audience on a big screen.</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p data-mn><b>Дискний зай:</b> нэг камерт цагт ойролцоогоор 2 GB (өндөр чанарт 3.6 GB). Жишээ: 2 камер × 8 цаг ≈ нэг дэвжээнд өдөрт 32 GB (өндөр чанарт ≈ 58 GB).</p><p data-en><b>Disk space:</b> about 2 GB per camera per hour (3.6 GB at high quality). Example: 2 cameras × 8 hours ≈ 32 GB per mat per day (≈ 58 GB at high quality).</p></div>
+
+      <h3><span data-mn>Олон дэвжээтэй бол</span><span data-en>Several mats</span></h3>
+      <table class="tbl">
+        <thead><tr><th><span data-mn>Дэвжээ</span><span data-en>Mats</span></th><th><span data-mn>Компьютер</span><span data-en>Computers</span></th><th><span data-mn>Камер</span><span data-en>Cameras</span></th><th><span data-mn>Штатив</span><span data-en>Stands</span></th><th>iPad</th><th><span data-mn>Оператор</span><span data-en>Operators</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td></tr>
+          <tr><td>2</td><td>2</td><td>4</td><td>4</td><td>2</td><td>2</td></tr>
+          <tr><td>3</td><td>3</td><td>6</td><td>6</td><td>3</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <p data-mn>Wi‑Fi роутер бүх заалд нэг байхад хангалттай. Дэвжээ бүрийн iPad өөрийн компьютерийн хаяг, PIN-ээр холбогдоно.</p>
+      <p data-en>One Wi‑Fi router is enough for the whole venue. Each mat’s iPad connects with its own computer’s address and PIN.</p>
+
+      <h3><span data-mn>Дэвжээг хэрхэн угсрах вэ</span><span data-en>Setting up a mat</span></h3>
+      <ol data-mn>
+        <li>Хоёр штативыг дэвжээний <b>эсрэг хоёр буланд</b> (диагональ), матын захаас 1–2 м зайд тавина (<a href="index.html#setup">байрлалын зураг</a>).</li>
+        <li>Камерыг <b>2.5–3 м</b> өндөрт өргөж, матын төв рүү <b>15–30°</b> доош налуулж чиглүүлнэ.</li>
+        <li>Кабелийг шалаар операторын ширээ хүртэл татаж, хүн бүдрэхгүйн тулд туузаар наана.</li>
+        <li>Камер бүрийг компьютерийн <b>тусдаа USB порт</b>-д залгана (боломжтой бол бүгдийг нэг hub-д залгахгүй). IP камер бол PoE свитчид, свитчийг компьютерт холбоно.</li>
+        <li>NeuroReplay-г суулгаж лицензээ идэвхжүүлнэ. Цонх бүрт камераа сонгоод, бүгд <b>LIVE</b>, 25–30 fps харуулж байгааг шалгана.</li>
+        <li>Компьютер, iPad-ыг нэг Wi‑Fi-д холбож, <b>Тохиргоо</b>-нд харагдах хаягийг iPad-ын браузерт нээгээд PIN-ээ оруулна.</li>
+        <li>Үүний дараа 01-р хэсгийн шалгах жагсаалтаар бүгдийг туршина.</li>
+      </ol>
+      <ol data-en>
+        <li>Place the two stands at <b>opposite (diagonal) corners</b> of the mat, 1–2 m back from the edge (<a href="index.html#setup">layout diagram</a>).</li>
+        <li>Raise the cameras to <b>2.5–3 m</b> and tilt them <b>15–30°</b> down towards the centre of the mat.</li>
+        <li>Run the cables along the floor to the operator’s table and tape them down so no one trips.</li>
+        <li>Plug each camera into <b>its own USB port</b> on the computer (where possible, not all into one hub). IP cameras go into the PoE switch, and the switch into the computer.</li>
+        <li>Install NeuroReplay and activate the licence. Pick a camera in each tile and check that every one shows <b>LIVE</b> at 25–30 fps.</li>
+        <li>Connect the computer and the iPad to the same Wi‑Fi, open the address shown in <b>Settings</b> in the iPad’s browser and enter the PIN.</li>
+        <li>Then go through the checklist in section 01.</li>
+      </ol>
+
+      <h3 id="ipad-connect"><span data-mn>iPad-ыг холбох — интернэт хэрэггүй</span><span data-en>Connecting the iPad — no internet needed</span></h3>
+      <p data-mn>iPad компьютерээс шууд дүрсээ авдаг тул <b>интернэт огт шаардлагагүй</b>. Энгийн Wi‑Fi роутерыг асаагаад компьютер, iPad хоёулаа <b>нэг сүлжээнд</b> холбогдвол л болно. Заал интернэтгүй байсан ч live, replay хэвийн ажиллана.</p>
+      <p data-en>The iPad gets its picture straight from the computer, so <b>no internet is needed at all</b>. Switch on an ordinary Wi‑Fi router and connect both the computer and the iPad to <b>the same network</b> — that is all. Live and replay work even in a venue with no internet.</p>
+      <div class="flow" aria-hidden="true">
+        <span class="flow__box"><span data-mn>Камер</span><span data-en>Cameras</span></span>
+        <span class="flow__link">USB / LAN</span>
+        <span class="flow__box flow__box--main"><span data-mn>Компьютер</span><span data-en>Computer</span></span>
+        <span class="flow__link">Wi‑Fi / LAN</span>
+        <span class="flow__box">Wi‑Fi <span data-mn>роутер</span><span data-en>router</span></span>
+        <span class="flow__link">Wi‑Fi</span>
+        <span class="flow__box">iPad</span>
+        <span class="flow__off"><span data-mn>Интернэт — хэрэггүй</span><span data-en>Internet — not needed</span></span>
+      </div>
+      <ol data-mn>
+        <li><b>Роутерыг асаана.</b> Тэжээлд залгахад л хангалттай — интернэтийн (WAN / Internet) портод юу ч залгах шаардлагагүй. Wi‑Fi-ийн гэрэл асталт 1–2 минут хүлээнэ. Сүлжээний нэр, нууц үг ихэвчлэн роутерын ёроолын наалт дээр байдаг.</li>
+        <li><b>Компьютерийг роутерт холбоно.</b> Wi‑Fi-аар эсвэл илүү найдвартай нь — LAN кабелиар роутерын LAN портод залгана.</li>
+        <li><b>Windows дээр сүлжээг Private болгоно:</b> Settings → Network &amp; internet → Wi‑Fi (эсвэл Ethernet) → тухайн сүлжээ → Network profile type → <b>Private</b>. Анх удаа Windows NeuroReplay-д сүлжээ ашиглахыг зөвшөөрөх эсэхийг асуувал <b>Allow</b> дарна. «No internet» гэж бичигдэх нь хэвийн — тоохгүй.</li>
+        <li><b>NeuroReplay → Тохиргоо</b> хэсэгт <b>Control from iPad / phone</b>-ийг асаана. Доор нь <code>http://192.168.0.10:8765/?k=…</code> маягийн хаяг ба PIN гарч ирнэ.</li>
+        <li><b>iPad дээр:</b> Settings → Wi‑Fi → яг ижил роутерын сүлжээг сонгоно. «No Internet Connection» гэж гарвал хэвийн — салгахгүй. SIM-тэй iPad бол Cellular Data-г унтраавал iPad өөр сүлжээ рүү шилжихгүй.</li>
+        <li><b>Safari-г нээж</b>, Тохиргоонд харагдаж буй хаягийг яг тэр чигээр нь (<code>http://</code>-тэй) бичиж, PIN-ээ оруулна. <b>Удирдах PIN</b> — REC, TAG хийж чадна; <b>зөвхөн үзэх PIN</b> — зөвхөн live ба replay.</li>
+        <li>iPad дээр live гарч ирвэл бэлэн. Дараагийн удаа хаяг нь Safari-д хадгалагдсан байна.</li>
+      </ol>
+      <ol data-en>
+        <li><b>Switch on the router.</b> Just plug it into power — nothing needs to go into the internet (WAN / Internet) port. Wait 1–2 minutes for the Wi‑Fi light. The network name and password are usually on the sticker under the router.</li>
+        <li><b>Connect the computer to the router</b> — over Wi‑Fi, or more reliably with a LAN cable into one of the router’s LAN ports.</li>
+        <li><b>On Windows, set the network to Private:</b> Settings → Network &amp; internet → Wi‑Fi (or Ethernet) → your network → Network profile type → <b>Private</b>. If Windows asks whether to let NeuroReplay use the network, click <b>Allow</b>. “No internet” showing is normal — ignore it.</li>
+        <li><b>In NeuroReplay → Settings</b>, turn on <b>Control from iPad / phone</b>. An address like <code>http://192.168.0.10:8765/?k=…</code> and a PIN appear below it.</li>
+        <li><b>On the iPad:</b> Settings → Wi‑Fi → choose the very same router’s network. If it says “No Internet Connection”, that is normal — stay connected. On an iPad with a SIM, turn off Cellular Data so it does not drift to another network.</li>
+        <li><b>Open Safari</b>, type the address from Settings exactly as shown (with <code>http://</code>) and enter the PIN. <b>Control PIN</b> — can also REC and TAG; <b>view-only PIN</b> — watches live and replay only.</li>
+        <li>When live appears on the iPad you are done. Next time Safari remembers the address.</li>
+      </ol>
+      <div class="note"><p data-mn><b>iPad дээр дүрс гарахгүй бол:</b> ① iPad, компьютер яг нэг Wi‑Fi-д байгаа эсэх ② Windows сүлжээ Private эсэх ③ хаяг зөв бичигдсэн эсэх (<code>https</code> биш <code>http</code>) — шалгаад iPad дээр хуудсаа refresh хийнэ. Роутерыг унтрааж асаасан бол компьютерийн хаяг өөрчлөгдөж болзошгүй тул Тохиргооноос шинэ хаягийг дахин харна.</p><p data-en><b>No picture on the iPad?</b> Check ① the iPad and the computer are on exactly the same Wi‑Fi ② the Windows network is Private ③ the address is typed correctly (<code>http</code>, not <code>https</code>) — then refresh the page on the iPad. If the router was restarted, the computer’s address may have changed, so look up the new one in Settings.</p></div>
+    </section>
 
     <section id="before">
       <h2><span class="n">01</span><span data-mn>Тэмцээний өмнөх өдөр</span><span data-en>The day before</span></h2>

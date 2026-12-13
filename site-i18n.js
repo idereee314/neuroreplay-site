@@ -1741,5 +1741,11 @@ NRI18n.addTranslations({
     uz: "Ijaraga olish",
     kk: "Жалға алу",
     th: "เช่า"
-  }
+  },
+  "What one mat needs": { ru: "Что нужно на один татами", uz: "Bitta gilamga nima kerak", kk: "Бір татамиге не қажет", th: "เบาะหนึ่งผืนต้องใช้อะไรบ้าง" },
+  "1 computer": { ru: "<b>1</b> компьютер", uz: "<b>1</b> kompyuter", kk: "<b>1</b> компьютер", th: "คอมพิวเตอร์ <b>1</b> เครื่อง" },
+  "2 cameras + stands": { ru: "<b>2</b> камеры + штативы", uz: "<b>2</b> kamera + shtativ", kk: "<b>2</b> камера + штатив", th: "กล้อง <b>2</b> ตัว + ขาตั้ง" },
+  "1 iPad (referee)": { ru: "<b>1</b> iPad (для судьи)", uz: "<b>1</b> iPad (hakam uchun)", kk: "<b>1</b> iPad (төрешіге)", th: "iPad <b>1</b> เครื่อง (ผู้ตัดสิน)" },
+  "1 Wi‑Fi router — no internet needed": { ru: "<b>1</b> Wi‑Fi роутер — интернет не нужен", uz: "<b>1</b> Wi‑Fi router — internet kerak emas", kk: "<b>1</b> Wi‑Fi роутер — интернет қажет емес", th: "เราเตอร์ Wi‑Fi <b>1</b> ตัว — ไม่ต้องใช้อินเทอร์เน็ต" },
+  "Full list & connection guide →": { ru: "Полный список и схема подключения →", uz: "To‘liq ro‘yxat va ulash qo‘llanmasi →", kk: "Толық тізім және қосылу нұсқаулығы →", th: "รายการทั้งหมดและวิธีเชื่อมต่อ →" }
 });

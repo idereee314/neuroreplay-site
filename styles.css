@@ -351,6 +351,11 @@ section { padding: 104px 0; position: relative; }
 .tip b { display: block; font-family: var(--display); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .tip b .val { color: var(--cyan); }
 .tip span.t { font-size: 13.5px; color: var(--muted); }
+.kit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; box-shadow: var(--sh-1); }
+.kit__title { display: block; font-family: var(--display); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+.kit__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.kit__list li { font-size: 13.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.kit__list li b { color: var(--ink); }
 
 /* ── Comparison ── */
 .cmp-table { border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: var(--sh-2); }

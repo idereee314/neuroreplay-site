@@ -330,5 +330,124 @@ NRI18n.addTranslations({
     uz: "NeuroReplay musobaqa kuni uchun qo‘llanma — operatorlar va bosh hakam uchun: tayyorgarlik, yozib olish, takror, teglar, iPad va muammolarni hal qilish.",
     kk: "Операторлар мен бас төрешіге арналған NeuroReplay жарыс күнгі нұсқаулығы: дайындық тізімі, жазу, қайталау, белгілер, iPad және ақауларды жою.",
     th: "คู่มือ NeuroReplay สำหรับวันแข่งขัน สำหรับผู้ควบคุมและผู้ตัดสินหลัก: รายการตรวจสอบการเตรียมระบบ การบันทึก รีเพลย์ แท็ก iPad และการแก้ไขปัญหา"
+  },
+
+  /* ── 00 What you need (equipment) ── */
+  "Equipment": { ru: "Оборудование", uz: "Uskunalar", kk: "Жабдықтар", th: "อุปกรณ์" },
+  "What you need": { ru: "Что понадобится", uz: "Nimalar kerak", kk: "Не қажет", th: "สิ่งที่ต้องใช้" },
+  "Everything below is for one mat. Each mat has its own computer and operator, so for more mats multiply by the number of mats.": {
+    ru: "Всё ниже — для <b>одного татами</b>. У каждого татами свой компьютер и оператор, поэтому для нескольких татами умножьте на их количество.",
+    uz: "Quyidagilar <b>bitta gilam</b> uchun. Har bir gilamning o‘z kompyuteri va operatori bor, shuning uchun bir nechta gilam bo‘lsa, gilamlar soniga ko‘paytiring.",
+    kk: "Төмендегінің бәрі <b>бір татамиге</b> арналған. Әр татамидің өз компьютері мен операторы бар, сондықтан бірнеше татами болса, санына көбейтіңіз.",
+    th: "รายการด้านล่างทั้งหมดสำหรับ <b>เบาะหนึ่งผืน</b> เบาะแต่ละผืนมีคอมพิวเตอร์และผู้ควบคุมของตัวเอง หากมีหลายผืนให้คูณตามจำนวนเบาะ"
+  },
+  "Item": { ru: "Оборудование", uz: "Uskuna", kk: "Жабдық", th: "อุปกรณ์" },
+  "Qty": { ru: "Кол-во", uz: "Soni", kk: "Саны", th: "จำนวน" },
+  "Notes": { ru: "Примечание", uz: "Izoh", kk: "Ескертпе", th: "หมายเหตุ" },
+  "Computer (laptop)": { ru: "Компьютер (ноутбук)", uz: "Kompyuter (noutbuk)", kk: "Компьютер (ноутбук)", th: "คอมพิวเตอร์ (โน้ตบุ๊ก)" },
+  "Windows 10/11 (64-bit) or macOS 12+. For 4 cameras: i5-12400 / Ryzen 5 5600, 16 GB RAM, 512 GB SSD — see system requirements. Keep it on the charger.": {
+    ru: "Windows 10/11 (64-bit) или macOS 12+. Для 4 камер: i5-12400 / Ryzen 5 5600, 16 ГБ ОЗУ, 512 ГБ SSD — см. <a href=\"index.html#requirements\">системные требования</a>. Держите на зарядке.",
+    uz: "Windows 10/11 (64-bit) yoki macOS 12+. 4 kamera uchun: i5-12400 / Ryzen 5 5600, 16 GB RAM, 512 GB SSD — <a href=\"index.html#requirements\">tizim talablari</a>ga qarang. Quvvatlagichga ulangan holda saqlang.",
+    kk: "Windows 10/11 (64-bit) немесе macOS 12+. 4 камера үшін: i5-12400 / Ryzen 5 5600, 16 ГБ RAM, 512 ГБ SSD — <a href=\"index.html#requirements\">жүйелік талаптарды</a> қараңыз. Зарядтағышқа қосулы ұстаңыз.",
+    th: "Windows 10/11 (64-bit) หรือ macOS 12+ สำหรับกล้อง 4 ตัว: i5-12400 / Ryzen 5 5600, RAM 16 GB, SSD 512 GB — ดู <a href=\"index.html#requirements\">ความต้องการของระบบ</a> เสียบสายชาร์จไว้ตลอด"
+  },
+  "2 (up to 4)": { ru: "2 (до 4)", uz: "2 (4 tagacha)", kk: "2 (4-ке дейін)", th: "2 (สูงสุด 4)" },
+  "A USB webcam (any camera the computer recognises) or an IP camera with RTSP. 1080p, 25–30 fps. No cameras? Rent ours.": {
+    ru: "USB-веб-камера (любая, которую распознаёт компьютер) или IP-камера с RTSP. 1080p, 25–30 fps. Нет камер? <a href=\"index.html#pricing\">Арендуйте наши</a>.",
+    uz: "USB veb-kamera (kompyuter taniydigan istalgan kamera) yoki RTSP’li IP kamera. 1080p, 25–30 fps. Kamerangiz yo‘qmi? <a href=\"index.html#pricing\">Bizdagisini ijaraga oling</a>.",
+    kk: "USB веб-камера (компьютер танитын кез келген камера) немесе RTSP қолдайтын IP камера. 1080p, 25–30 fps. Камера жоқ па? <a href=\"index.html#pricing\">Біздікін жалға алыңыз</a>.",
+    th: "เว็บแคม USB (กล้องใดก็ได้ที่คอมพิวเตอร์รู้จัก) หรือกล้อง IP ที่รองรับ RTSP ความละเอียด 1080p, 25–30 fps ไม่มีกล้อง? <a href=\"index.html#pricing\">เช่ากล้องของเรา</a>"
+  },
+  "Stand / tripod": { ru: "Стойка / штатив", uz: "Stend / shtativ", kk: "Тұғыр / штатив", th: "ขาตั้ง / ขาตั้งกล้อง" },
+  "Must reach 2.5–3 m. Weigh down or tape the base so it cannot tip over.": {
+    ru: "Должен доставать до 2,5–3 м. Утяжелите или закрепите основание скотчем, чтобы он не упал.",
+    uz: "2,5–3 m balandlikka yetishi kerak. Ag‘darilmasligi uchun asosiga yuk qo‘ying yoki lenta bilan mahkamlang.",
+    kk: "2,5–3 м биіктікке жетуі керек. Құлап кетпес үшін табанына салмақ қойыңыз немесе скотчпен бекітіңіз.",
+    th: "ต้องสูงได้ 2.5–3 ม. ถ่วงน้ำหนักหรือเทปยึดฐานไว้เพื่อไม่ให้ล้ม"
+  },
+  "Cables": { ru: "Кабели", uz: "Kabellar", kk: "Кабельдер", th: "สายเคเบิล" },
+  "1 per camera": { ru: "1 на камеру", uz: "Har kameraga 1", kk: "Әр камераға 1", th: "กล้องละ 1" },
+  "USB: a plain cable works up to about 5 m — for the far-corner camera use an active (repeater) USB extension. IP cameras: Cat5e/Cat6 LAN cable + a PoE switch.": {
+    ru: "USB: обычный кабель работает примерно до 5 м — для камеры в дальнем углу используйте <b>активный (с усилителем) USB-удлинитель</b>. IP-камеры: LAN-кабель Cat5e/Cat6 + PoE-коммутатор.",
+    uz: "USB: oddiy kabel taxminan 5 m gacha ishlaydi — uzoq burchakdagi kamera uchun <b>faol (repeater) USB uzaytirgich</b> ishlating. IP kameralar: Cat5e/Cat6 LAN kabel + PoE kommutator.",
+    kk: "USB: қарапайым кабель шамамен 5 м-ге дейін жұмыс істейді — алыс бұрыштағы камераға <b>белсенді (repeater) USB ұзартқыш</b> қолданыңыз. IP камералар: Cat5e/Cat6 LAN кабелі + PoE коммутатор.",
+    th: "USB: สายธรรมดาใช้ได้ประมาณ 5 ม. — กล้องที่มุมไกลให้ใช้ <b>สายต่อ USB แบบแอคทีฟ (มีรีพีตเตอร์)</b> กล้อง IP: สาย LAN Cat5e/Cat6 + สวิตช์ PoE"
+  },
+  "iPad / tablet": { ru: "iPad / планшет", uz: "iPad / planshet", kk: "iPad / планшет", th: "iPad / แท็บเล็ต" },
+  "For the head referee. Runs in the browser — nothing to install.": {
+    ru: "Для главного судьи. Работает в браузере — ничего устанавливать не нужно.",
+    uz: "Bosh hakam uchun. Brauzerda ishlaydi — hech narsa o‘rnatish shart emas.",
+    kk: "Бас төрешіге арналған. Браузерде жұмыс істейді — ештеңе орнатудың қажеті жоқ.",
+    th: "สำหรับผู้ตัดสินหลัก ทำงานบนเบราว์เซอร์ — ไม่ต้องติดตั้งอะไร"
+  },
+  "Wi‑Fi router": { ru: "Wi‑Fi роутер", uz: "Wi‑Fi router", kk: "Wi‑Fi роутер", th: "เราเตอร์ Wi‑Fi" },
+  "1 per venue": { ru: "1 на зал", uz: "Zalga 1", kk: "Залға 1", th: "1 ต่อสนาม" },
+  "The computer and the iPad join the same network. Live and replay need no internet. A dedicated router is more reliable than the venue’s public Wi‑Fi.": {
+    ru: "Компьютер и iPad подключаются к одной сети. Для эфира и повтора интернет не нужен. Отдельный роутер надёжнее общего Wi‑Fi зала.",
+    uz: "Kompyuter va iPad bitta tarmoqqa ulanadi. Jonli efir va takror uchun internet kerak emas. Alohida router zalning umumiy Wi‑Fi’sidan ishonchliroq.",
+    kk: "Компьютер мен iPad бір желіге қосылады. Тікелей эфир мен қайталауға интернет қажет емес. Бөлек роутер залдың ортақ Wi‑Fi-ынан сенімдірек.",
+    th: "คอมพิวเตอร์และ iPad เชื่อมต่อเครือข่ายเดียวกัน ภาพสดและรีเพลย์ไม่ต้องใช้อินเทอร์เน็ต เราเตอร์แยกเฉพาะเชื่อถือได้มากกว่า Wi‑Fi สาธารณะของสนาม"
+  },
+  "Power strip": { ru: "Удлинитель", uz: "Uzaytirgich (rozetka)", kk: "Ұзартқыш (розетка)", th: "ปลั๊กพ่วง" },
+  "For the computer, router and any active USB / PoE gear. A UPS is a plus.": {
+    ru: "Для компьютера, роутера и активного USB / PoE-оборудования. ИБП — большой плюс.",
+    uz: "Kompyuter, router va faol USB / PoE uskunalari uchun. UPS bo‘lsa, yanada yaxshi.",
+    kk: "Компьютер, роутер және белсенді USB / PoE жабдықтары үшін. UPS болса, тіпті жақсы.",
+    th: "สำหรับคอมพิวเตอร์ เราเตอร์ และอุปกรณ์ USB / PoE แบบแอคทีฟ มี UPS จะดียิ่งขึ้น"
+  },
+  "External monitor + HDMI": { ru: "Внешний монитор + HDMI", uz: "Tashqi monitor + HDMI", kk: "Сыртқы монитор + HDMI", th: "จอภายนอก + HDMI" },
+  "Optional": { ru: "По желанию", uz: "Ixtiyoriy", kk: "Қалауыңызша", th: "ไม่บังคับ" },
+  "To show replays to the referees or the audience on a big screen.": {
+    ru: "Чтобы показывать повторы судьям или зрителям на большом экране.",
+    uz: "Takrorlarni hakamlar yoki tomoshabinlarga katta ekranda ko‘rsatish uchun.",
+    kk: "Қайталауларды төрешілерге немесе көрермендерге үлкен экранда көрсету үшін.",
+    th: "สำหรับแสดงรีเพลย์ให้ผู้ตัดสินหรือผู้ชมบนจอใหญ่"
+  },
+  "Disk space: about 2 GB per camera per hour (3.6 GB at high quality). Example: 2 cameras × 8 hours ≈ 32 GB per mat per day (≈ 58 GB at high quality).": {
+    ru: "<b>Место на диске:</b> около 2 ГБ на камеру в час (3,6 ГБ при высоком качестве). Пример: 2 камеры × 8 часов ≈ 32 ГБ на татами в день (≈ 58 ГБ при высоком качестве).",
+    uz: "<b>Disk joyi:</b> har bir kamera uchun soatiga taxminan 2 GB (yuqori sifatda 3,6 GB). Misol: 2 kamera × 8 soat ≈ bir gilamga kuniga 32 GB (yuqori sifatda ≈ 58 GB).",
+    kk: "<b>Дискідегі орын:</b> бір камераға сағатына шамамен 2 ГБ (жоғары сапада 3,6 ГБ). Мысалы: 2 камера × 8 сағат ≈ бір татамиге күніне 32 ГБ (жоғары сапада ≈ 58 ГБ).",
+    th: "<b>พื้นที่ดิสก์:</b> ประมาณ 2 GB ต่อกล้องต่อชั่วโมง (3.6 GB ที่คุณภาพสูง) ตัวอย่าง: กล้อง 2 ตัว × 8 ชั่วโมง ≈ 32 GB ต่อเบาะต่อวัน (≈ 58 GB ที่คุณภาพสูง)"
+  },
+  "Several mats": { ru: "Несколько татами", uz: "Bir nechta gilam", kk: "Бірнеше татами", th: "หลายเบาะ" },
+  "Mats": { ru: "Татами", uz: "Gilamlar", kk: "Татами", th: "เบาะ" },
+  "Computers": { ru: "Компьютеры", uz: "Kompyuterlar", kk: "Компьютерлер", th: "คอมพิวเตอร์" },
+  "Stands": { ru: "Штативы", uz: "Shtativlar", kk: "Штативтер", th: "ขาตั้ง" },
+  "Operators": { ru: "Операторы", uz: "Operatorlar", kk: "Операторлар", th: "ผู้ควบคุม" },
+  "One Wi‑Fi router is enough for the whole venue. Each mat’s iPad connects with its own computer’s address and PIN.": {
+    ru: "Одного Wi‑Fi роутера достаточно на весь зал. iPad каждого татами подключается по адресу и PIN своего компьютера.",
+    uz: "Butun zal uchun bitta Wi‑Fi router yetarli. Har bir gilamning iPad’i o‘z kompyuterining manzili va PIN’i orqali ulanadi.",
+    kk: "Бүкіл залға бір Wi‑Fi роутер жеткілікті. Әр татамидің iPad-ы өз компьютерінің мекенжайы мен PIN арқылы қосылады.",
+    th: "เราเตอร์ Wi‑Fi ตัวเดียวเพียงพอสำหรับทั้งสนาม iPad ของแต่ละเบาะเชื่อมต่อด้วยที่อยู่และ PIN ของคอมพิวเตอร์เบาะนั้น"
+  },
+  "Camera": { ru: "Камера", uz: "Kamera", kk: "Камера", th: "กล้อง" },
+  "Computer": { ru: "Компьютер", uz: "Kompyuter", kk: "Компьютер", th: "คอมพิวเตอร์" },
+  "router": { ru: "роутер", uz: "router", kk: "роутер", th: "เราเตอร์" },
+  "Internet — not needed": { ru: "Интернет — не нужен", uz: "Internet — kerak emas", kk: "Интернет — қажет емес", th: "อินเทอร์เน็ต — ไม่จำเป็น" },
+  "Connecting the iPad — no internet needed": { ru: "Подключение iPad — интернет не нужен", uz: "iPad’ni ulash — internet kerak emas", kk: "iPad-ты қосу — интернет қажет емес", th: "การเชื่อมต่อ iPad — ไม่ต้องใช้อินเทอร์เน็ต" },
+  "The iPad gets its picture straight from the computer, so no internet is needed at all. Switch on an ordinary Wi‑Fi router and connect both the computer and the iPad to the same network — that is all. Live and replay work even in a venue with no internet.": {
+    ru: "iPad получает изображение напрямую с компьютера, поэтому <b>интернет вообще не нужен</b>. Включите обычный Wi‑Fi роутер и подключите компьютер и iPad к <b>одной сети</b> — этого достаточно. Эфир и повтор работают даже в зале без интернета.",
+    uz: "iPad tasvirni to‘g‘ridan-to‘g‘ri kompyuterdan oladi, shuning uchun <b>internet umuman kerak emas</b>. Oddiy Wi‑Fi routerni yoqing va kompyuter hamda iPad’ni <b>bitta tarmoqqa</b> ulang — shuning o‘zi yetarli. Internet bo‘lmagan zalda ham jonli efir va takror ishlaydi.",
+    kk: "iPad бейнені тікелей компьютерден алады, сондықтан <b>интернет мүлде қажет емес</b>. Қарапайым Wi‑Fi роутерді қосып, компьютер мен iPad-ты <b>бір желіге</b> қосыңыз — болды. Интернеті жоқ залда да тікелей эфир мен қайталау жұмыс істейді.",
+    th: "iPad รับภาพจากคอมพิวเตอร์โดยตรง จึง <b>ไม่ต้องใช้อินเทอร์เน็ตเลย</b> เพียงเปิดเราเตอร์ Wi‑Fi ธรรมดา แล้วเชื่อมทั้งคอมพิวเตอร์และ iPad เข้า <b>เครือข่ายเดียวกัน</b> — เท่านั้นเอง ภาพสดและรีเพลย์ใช้ได้แม้ในสนามที่ไม่มีอินเทอร์เน็ต"
+  },
+  "Switch on the router. Just plug it into power — nothing needs to go into the internet (WAN / Internet) port. Wait 1–2 minutes for the Wi‑Fi light. The network name and password are usually on the sticker under the router. Connect the computer to the router — over Wi‑Fi, or more reliably with a LAN cable into one of the router’s LAN ports. On Windows, set the network to Private: Settings → Network & internet → Wi‑Fi (or Ethernet) → your network → Network profile type → Private. If Windows asks whether to let NeuroReplay use the network, click Allow. “No internet” showing is normal — ignore it. In NeuroReplay → Settings, turn on Control from iPad / phone. An address like http://192.168.0.10:8765/?k=… and a PIN appear below it. On the iPad: Settings → Wi‑Fi → choose the very same router’s network. If it says “No Internet Connection”, that is normal — stay connected. On an iPad with a SIM, turn off Cellular Data so it does not drift to another network. Open Safari, type the address from Settings exactly as shown (with http://) and enter the PIN. Control PIN — can also REC and TAG; view-only PIN — watches live and replay only. When live appears on the iPad you are done. Next time Safari remembers the address.": {
+    ru: "<li><b>Включите роутер.</b> Достаточно подключить питание — в порт интернета (WAN / Internet) ничего вставлять не нужно. Подождите 1–2 минуты, пока загорится индикатор Wi‑Fi. Имя сети и пароль обычно на наклейке снизу роутера.</li><li><b>Подключите компьютер к роутеру</b> — по Wi‑Fi или надёжнее LAN-кабелем в LAN-порт роутера.</li><li><b>В Windows сделайте сеть частной:</b> Settings → Network &amp; internet → Wi‑Fi (или Ethernet) → ваша сеть → Network profile type → <b>Private</b>. Если Windows спросит, разрешить ли NeuroReplay доступ к сети, нажмите <b>Allow</b>. Надпись «Нет интернета» — это нормально.</li><li><b>В NeuroReplay → Настройки</b> включите <b>Control from iPad / phone</b>. Ниже появятся адрес вида <code>http://192.168.0.10:8765/?k=…</code> и PIN.</li><li><b>На iPad:</b> Settings → Wi‑Fi → выберите сеть того же роутера. Если пишет «No Internet Connection» — это нормально, не отключайтесь. На iPad с SIM-картой выключите Cellular Data, чтобы он не переключился на другую сеть.</li><li><b>Откройте Safari</b>, введите адрес из Настроек точно как показано (с <code>http://</code>) и введите PIN. <b>PIN управления</b> — может также REC и TAG; <b>PIN только для просмотра</b> — только эфир и повтор.</li><li>Когда на iPad появился эфир — готово. В следующий раз Safari запомнит адрес.</li>",
+    uz: "<li><b>Routerni yoqing.</b> Faqat elektrga ulang — internet (WAN / Internet) portiga hech narsa ulash shart emas. Wi‑Fi chirog‘i yonguncha 1–2 daqiqa kuting. Tarmoq nomi va paroli odatda router tagidagi stikerda bo‘ladi.</li><li><b>Kompyuterni routerga ulang</b> — Wi‑Fi orqali yoki ishonchliroq: LAN kabel bilan routerning LAN portiga.</li><li><b>Windows’da tarmoqni Private qiling:</b> Settings → Network &amp; internet → Wi‑Fi (yoki Ethernet) → tarmog‘ingiz → Network profile type → <b>Private</b>. Windows NeuroReplay’ga tarmoqdan foydalanishga ruxsat so‘rasa, <b>Allow</b> bosing. «No internet» yozuvi chiqishi normal — e’tibor bermang.</li><li><b>NeuroReplay → Sozlamalar</b>da <b>Control from iPad / phone</b>ni yoqing. Ostida <code>http://192.168.0.10:8765/?k=…</code> ko‘rinishidagi manzil va PIN paydo bo‘ladi.</li><li><b>iPad’da:</b> Settings → Wi‑Fi → aynan shu routerning tarmog‘ini tanlang. «No Internet Connection» chiqsa normal — uzmang. SIM’li iPad’da boshqa tarmoqqa o‘tib ketmasligi uchun Cellular Data’ni o‘chiring.</li><li><b>Safari’ni oching</b>, Sozlamalardagi manzilni aynan ko‘rsatilganidek (<code>http://</code> bilan) yozing va PIN kiriting. <b>Boshqaruv PIN</b> — REC va TAG ham qila oladi; <b>faqat ko‘rish PIN</b> — faqat jonli efir va takror.</li><li>iPad’da jonli efir paydo bo‘lsa — tayyor. Keyingi safar Safari manzilni eslab qoladi.</li>",
+    kk: "<li><b>Роутерді қосыңыз.</b> Тек тоққа қосу жеткілікті — интернет (WAN / Internet) портына ештеңе қосудың қажеті жоқ. Wi‑Fi шамы жанғанша 1–2 минут күтіңіз. Желі атауы мен құпиясөз әдетте роутер астындағы жапсырмада болады.</li><li><b>Компьютерді роутерге қосыңыз</b> — Wi‑Fi арқылы немесе сенімдірек: LAN кабелімен роутердің LAN портына.</li><li><b>Windows-та желіні Private етіңіз:</b> Settings → Network &amp; internet → Wi‑Fi (немесе Ethernet) → желіңіз → Network profile type → <b>Private</b>. Windows NeuroReplay-ге желіні пайдалануға рұқсат сұраса, <b>Allow</b> басыңыз. «No internet» деп жазылуы қалыпты — мән бермеңіз.</li><li><b>NeuroReplay → Баптаулар</b> бөлімінде <b>Control from iPad / phone</b> қосыңыз. Астында <code>http://192.168.0.10:8765/?k=…</code> сияқты мекенжай мен PIN шығады.</li><li><b>iPad-та:</b> Settings → Wi‑Fi → дәл сол роутердің желісін таңдаңыз. «No Internet Connection» шықса қалыпты — ажыратпаңыз. SIM-і бар iPad басқа желіге ауысып кетпес үшін Cellular Data-ны өшіріңіз.</li><li><b>Safari ашып</b>, Баптаулардағы мекенжайды дәл көрсетілгендей (<code>http://</code>-мен) жазып, PIN енгізіңіз. <b>Басқару PIN</b> — REC пен TAG те жасай алады; <b>тек көру PIN</b> — тек тікелей эфир мен қайталау.</li><li>iPad-та тікелей эфир шықса — дайын. Келесі жолы Safari мекенжайды есте сақтайды.</li>",
+    th: "<li><b>เปิดเราเตอร์</b> เพียงเสียบปลั๊กไฟ — ไม่ต้องเสียบอะไรที่พอร์ตอินเทอร์เน็ต (WAN / Internet) รอ 1–2 นาทีจนไฟ Wi‑Fi ติด ชื่อเครือข่ายและรหัสผ่านมักอยู่บนสติกเกอร์ใต้เราเตอร์</li><li><b>เชื่อมคอมพิวเตอร์กับเราเตอร์</b> — ผ่าน Wi‑Fi หรือให้เสถียรกว่าคือใช้สาย LAN เสียบพอร์ต LAN ของเราเตอร์</li><li><b>บน Windows ตั้งเครือข่ายเป็น Private:</b> Settings → Network &amp; internet → Wi‑Fi (หรือ Ethernet) → เครือข่ายของคุณ → Network profile type → <b>Private</b> หาก Windows ถามว่าจะให้ NeuroReplay ใช้เครือข่ายหรือไม่ ให้กด <b>Allow</b> ข้อความ “No internet” เป็นเรื่องปกติ — ไม่ต้องสนใจ</li><li><b>ใน NeuroReplay → การตั้งค่า</b> เปิด <b>Control from iPad / phone</b> จะมีที่อยู่แบบ <code>http://192.168.0.10:8765/?k=…</code> และ PIN แสดงด้านล่าง</li><li><b>บน iPad:</b> Settings → Wi‑Fi → เลือกเครือข่ายของเราเตอร์ตัวเดียวกัน หากขึ้นว่า “No Internet Connection” เป็นเรื่องปกติ — ไม่ต้องตัดการเชื่อมต่อ iPad ที่มีซิมให้ปิด Cellular Data เพื่อไม่ให้สลับไปเครือข่ายอื่น</li><li><b>เปิด Safari</b> พิมพ์ที่อยู่จากการตั้งค่าให้ตรงทุกตัว (มี <code>http://</code>) แล้วใส่ PIN <b>PIN ควบคุม</b> — กด REC และ TAG ได้ด้วย; <b>PIN ดูอย่างเดียว</b> — ดูภาพสดและรีเพลย์เท่านั้น</li><li>เมื่อภาพสดขึ้นบน iPad ก็เสร็จเรียบร้อย ครั้งต่อไป Safari จะจำที่อยู่ไว้</li>"
+  },
+  "No picture on the iPad? Check ① the iPad and the computer are on exactly the same Wi‑Fi ② the Windows network is Private ③ the address is typed correctly (http, not https) — then refresh the page on the iPad. If the router was restarted, the computer’s address may have changed, so look up the new one in Settings.": {
+    ru: "<b>Нет изображения на iPad?</b> Проверьте: ① iPad и компьютер в одной и той же сети Wi‑Fi ② сеть Windows — Private ③ адрес введён верно (<code>http</code>, не <code>https</code>) — затем обновите страницу на iPad. Если роутер перезагружали, адрес компьютера мог измениться — посмотрите новый в Настройках.",
+    uz: "<b>iPad’da tasvir yo‘qmi?</b> Tekshiring: ① iPad va kompyuter aynan bitta Wi‑Fi’da ② Windows tarmog‘i Private ③ manzil to‘g‘ri yozilgan (<code>https</code> emas, <code>http</code>) — so‘ng iPad’da sahifani yangilang. Router qayta yoqilgan bo‘lsa, kompyuter manzili o‘zgargan bo‘lishi mumkin — Sozlamalardan yangisini qarang.",
+    kk: "<b>iPad-та бейне жоқ па?</b> Тексеріңіз: ① iPad пен компьютер дәл бір Wi‑Fi-да ② Windows желісі Private ③ мекенжай дұрыс жазылған (<code>https</code> емес, <code>http</code>) — содан кейін iPad-та бетті жаңартыңыз. Роутер қайта қосылса, компьютер мекенжайы өзгеруі мүмкін — Баптаулардан жаңасын қараңыз.",
+    th: "<b>ไม่มีภาพบน iPad?</b> ตรวจสอบ ① iPad และคอมพิวเตอร์อยู่บน Wi‑Fi เดียวกัน ② เครือข่าย Windows เป็น Private ③ พิมพ์ที่อยู่ถูกต้อง (<code>http</code> ไม่ใช่ <code>https</code>) — แล้วรีเฟรชหน้าบน iPad หากรีสตาร์ทเราเตอร์ ที่อยู่ของคอมพิวเตอร์อาจเปลี่ยน ให้ดูที่อยู่ใหม่ในการตั้งค่า"
+  },
+  "Setting up a mat": { ru: "Как собрать татами", uz: "Gilamni qanday sozlash", kk: "Татамиді қалай орнату", th: "การติดตั้งเบาะหนึ่งผืน" },
+  "Place the two stands at opposite (diagonal) corners of the mat, 1–2 m back from the edge (layout diagram). Raise the cameras to 2.5–3 m and tilt them 15–30° down towards the centre of the mat. Run the cables along the floor to the operator’s table and tape them down so no one trips. Plug each camera into its own USB port on the computer (where possible, not all into one hub). IP cameras go into the PoE switch, and the switch into the computer. Install NeuroReplay and activate the licence. Pick a camera in each tile and check that every one shows LIVE at 25–30 fps. Connect the computer and the iPad to the same Wi‑Fi, open the address shown in Settings in the iPad’s browser and enter the PIN. Then go through the checklist in section 01.": {
+    ru: "<li>Поставьте два штатива в <b>противоположные (диагональные) углы</b> татами, в 1–2 м от края (<a href=\"index.html#setup\">схема</a>).</li><li>Поднимите камеры на <b>2,5–3 м</b> и наклоните на <b>15–30°</b> вниз, к центру татами.</li><li>Проложите кабели по полу к столу оператора и закрепите скотчем, чтобы никто не споткнулся.</li><li>Подключите каждую камеру в <b>отдельный USB-порт</b> компьютера (по возможности не все в один хаб). IP-камеры — в PoE-коммутатор, а коммутатор — в компьютер.</li><li>Установите NeuroReplay и активируйте лицензию. Выберите камеру в каждом окне и убедитесь, что все показывают <b>LIVE</b> и 25–30 fps.</li><li>Подключите компьютер и iPad к одному Wi‑Fi, откройте в браузере iPad адрес из <b>Настроек</b> и введите PIN.</li><li>Затем пройдите чек-лист из раздела 01.</li>",
+    uz: "<li>Ikkita shtativni gilamning <b>qarama-qarshi (diagonal) burchaklari</b>ga, chetidan 1–2 m nariga qo‘ying (<a href=\"index.html#setup\">joylashuv sxemasi</a>).</li><li>Kameralarni <b>2,5–3 m</b> balandlikka ko‘taring va gilam markaziga qarab <b>15–30°</b> pastga egib qo‘ying.</li><li>Kabellarni pol bo‘ylab operator stoligacha torting va hech kim qoqilmasligi uchun lenta bilan yopishtiring.</li><li>Har bir kamerani kompyuterning <b>alohida USB portiga</b> ulang (iloji bo‘lsa, hammasini bitta hubga emas). IP kameralar PoE kommutatorga, kommutator esa kompyuterga ulanadi.</li><li>NeuroReplay’ni o‘rnating va litsenziyani faollashtiring. Har bir oynada kamerani tanlang va hammasi <b>LIVE</b>, 25–30 fps ko‘rsatayotganini tekshiring.</li><li>Kompyuter va iPad’ni bitta Wi‑Fi’ga ulang, <b>Sozlamalar</b>da ko‘rsatilgan manzilni iPad brauzerida oching va PIN’ni kiriting.</li><li>So‘ngra 01-bo‘limdagi tekshiruv ro‘yxatidan o‘ting.</li>",
+    kk: "<li>Екі штативті татамидің <b>қарама-қарсы (диагональ) бұрыштарына</b>, шетінен 1–2 м қашықтыққа қойыңыз (<a href=\"index.html#setup\">орналасу сызбасы</a>).</li><li>Камераларды <b>2,5–3 м</b> биіктікке көтеріп, татами ортасына қарай <b>15–30°</b> төмен еңкейтіңіз.</li><li>Кабельдерді еденмен оператор үстеліне дейін тартып, ешкім сүрінбес үшін скотчпен жапсырыңыз.</li><li>Әр камераны компьютердің <b>жеке USB портына</b> қосыңыз (мүмкіндігінше бәрін бір хабқа емес). IP камералар PoE коммутаторға, коммутатор компьютерге қосылады.</li><li>NeuroReplay орнатып, лицензияны белсендіріңіз. Әр терезеде камераны таңдап, бәрі <b>LIVE</b> және 25–30 fps көрсетіп тұрғанын тексеріңіз.</li><li>Компьютер мен iPad-ты бір Wi‑Fi-ға қосып, <b>Баптауларда</b> көрсетілген мекенжайды iPad браузерінде ашып, PIN енгізіңіз.</li><li>Содан кейін 01 бөлімдегі тексеру тізімінен өтіңіз.</li>",
+    th: "<li>วางขาตั้งสองตัวที่ <b>มุมตรงข้ามกัน (แนวทแยง)</b> ของเบาะ ห่างจากขอบ 1–2 ม. (<a href=\"index.html#setup\">แผนผัง</a>)</li><li>ยกกล้องขึ้นสูง <b>2.5–3 ม.</b> และเอียงลง <b>15–30°</b> ไปทางกลางเบาะ</li><li>เดินสายไปตามพื้นถึงโต๊ะผู้ควบคุม แล้วติดเทปไว้เพื่อไม่ให้ใครสะดุด</li><li>เสียบกล้องแต่ละตัวเข้า <b>พอร์ต USB แยกกัน</b> บนคอมพิวเตอร์ (ถ้าเป็นไปได้ อย่าเสียบทั้งหมดในฮับเดียว) กล้อง IP เสียบเข้าสวิตช์ PoE แล้วต่อสวิตช์เข้าคอมพิวเตอร์</li><li>ติดตั้ง NeuroReplay และเปิดใช้งานไลเซนส์ เลือกกล้องในแต่ละช่อง และตรวจว่าทุกตัวแสดง <b>LIVE</b> ที่ 25–30 fps</li><li>เชื่อมคอมพิวเตอร์และ iPad กับ Wi‑Fi เดียวกัน เปิดที่อยู่ที่แสดงใน <b>การตั้งค่า</b> บนเบราว์เซอร์ของ iPad แล้วใส่ PIN</li><li>จากนั้นทำตามรายการตรวจสอบในหัวข้อ 01</li>"
   }
 });
